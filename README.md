@@ -1,78 +1,83 @@
-# Rubicon – Build 17 (C64-Crack)
+# Rubicon – Build 17 (C64 crack)
 
-Eigener Crack von **Rubicon** (21st Century Entertainment, 1991) für den Commodore 64.
-Grundlage sind die archivierten PAL-Abbilder beider Diskettenseiten aus der
-C64 Preservation Project 10th Anniversary Collection. Der ursprüngliche Ladeweg und
-die Schutzabfragen (CIA-/Timer-, Loaderbyte- und Prüfsummenabhängigkeiten) sind
-ersetzt. Das Spiel lädt mit Krills IRQ-Lader, alle 56 Spielsegmente liegen als normale,
-Dali-gepackte Dateien auf zwei Standard-D64 mit 35 Spuren.
+A from-scratch crack of **Rubicon** (21st Century Entertainment, 1991) for the
+Commodore 64. It is built from the archived PAL images of both disk sides from the
+C64 Preservation Project 10th Anniversary Collection. The original loading path and
+the protection checks (CIA/timer, loader-byte and checksum dependencies) are replaced.
+The game loads with Krill's IRQ loader, and all 56 game segments are stored as normal,
+Dali-packed files on two standard 35-track D64 images.
 
-Fremde Crackimplementierungen oder Internet-Tipps zur Protection wurden nicht verwendet.
+No other group's crack implementation and no protection tips from the internet were used.
 
-## Disketten
+## Disks
 
-| Datei | Inhalt |
-|-------|--------|
-| `Disketten/Rubicon_Build17_Seite_A_35T.d64` | Disk A: Startprogramm, Trainermenü, DOCS, Spielsegmente |
-| `Disketten/Rubicon_Build17_Seite_B_35T.d64` | Disk B (bytegleich zur Build-15-Disk B) |
-| `DOCS.prg` | Die fünfseitige Kurzanleitung als eigenständiges Programm |
+| File | Content |
+|------|---------|
+| `Disketten/Rubicon_Build17_Seite_A_35T.d64` | Disk A: start program, trainer menu, DOCS, game segments |
+| `Disketten/Rubicon_Build17_Seite_B_35T.d64` | Disk B (byte-identical to the build 15 disk B) |
+| `DOCS.prg` | The five-page short manual as a standalone program |
 
-**Start:** Disk A einlegen, `LOAD"RUBICON",8,1` und `RUN`, Joystick in Port 2.
-Bei `INSERT SIDE B` die Disk B einlegen, das Spiel setzt dann von selbst fort.
+**Start:** insert disk A, `LOAD"RUBICON",8,1` and `RUN`, joystick in port 2.
+At `INSERT SIDE B` insert disk B; the game continues by itself.
 
-## Trainer und Hotkeys
+## Trainer and hotkeys
 
-- Startmenü: 1/2/3 schalten unendliche Leben, unendliche Energie und den
-  Level-1-Jetpack-Bonus (alle anfangs OFF). D öffnet die Anleitung.
-- ← (Pfeil links oben): Levelskip, der letzte Level führt ins Ending.
-- F1: Energie einmalig auffüllen.
-- F3: Unverwundbarkeit ein/aus, bleibt über Levelwechsel erhalten.
+- Start menu: 1/2/3 toggle infinite lives, infinite energy and the level 1 jetpack
+  bonus (all OFF at start). D opens the manual.
+- ← (left arrow, top left): level skip; the last level leads to the ending.
+- F1: refill energy once.
+- F3: toggle invulnerability; it persists across level changes.
 
-Die vollständige Beschreibung mit Dateiliste, Speicherbereichen, Schutzanpassungen
-und Prüfumfang steht in [`README_DE.txt`](README_DE.txt).
+The full description with file list, memory ranges, protection changes and test scope
+is in [`README_EN.txt`](README_EN.txt) (German original: `README_DE.txt`).
 
-## Nachbau
+## Rebuilding
 
-Das Verzeichnis `Nachbau/` erzeugt beide Build-17-D64 bytegenau aus den enthaltenen
-dekodierten Spielsegmenten, dem gespeicherten Startzustand und den Quellen.
+The `Nachbau/` (rebuild) folder recreates both build 17 D64 images byte for byte from
+the included decoded game segments, the stored initial state and the sources.
 
-Voraussetzungen: Python 3, C-Compiler, make, perl, awk, cc65 und ACME. Die Quellen von
-Dali, Krill und py65 liegen samt Lizenzen bei. VICE/c1541 ist optional.
+Requirements: Python 3, a C compiler, make, perl, awk, cc65 and ACME. The Dali, Krill
+and py65 sources are included with their licenses. VICE/c1541 is optional.
 
 ```sh
 cd Nachbau
 python3 verify_package.py
-python3 rebuild.py --work /absoluter/neuer/arbeitsordner
+python3 rebuild.py --work /absolute/new/work/folder
 ```
 
-Werkzeugpfade lassen sich mit `--ca65`, `--ld65`, `--ar65`, `--acme` und `--c1541`
-angeben, `--help` zeigt alle Optionen. Der Arbeitsordner muss neu sein und außerhalb
-des Repos liegen. Details: `Nachbau/README_DE.txt` und `Nachbau/THIRD_PARTY_NOTICES.md`.
+Tool paths can be set with `--ca65`, `--ld65`, `--ar65`, `--acme` and `--c1541`;
+`--help` lists all options. The work folder must be new and outside the repository.
+Details: `Nachbau/README_EN.txt` and `Nachbau/THIRD_PARTY_NOTICES_EN.md`.
 
-## Aufbau des Repos
+## Repository layout
 
-| Pfad | Inhalt |
-|------|--------|
-| `Disketten/` | Freigegebene Build-17-Images |
-| `Nachbau/` | Quellen, Eingaben, Drittkomponenten und Skripte für den bytegenauen Nachbau |
-| `Nachweise/Freigabe/` | Abnahme- und Prüfberichte von Build 17 |
-| `Historie/Verworfene_Gruppierung_Build16/` | Verworfener Gruppierungsversuch aus Build 16 |
-| `Trainervergleich/` | Vergleich mit Trainermenüs anderer Releases (nur Bildschirmfotos und Notizen) |
-| `Originale/` | Herkunftsangaben und Hashes der Originalabbilder (Abbilder selbst nicht enthalten) |
-| `MANIFEST.json`, `SHA256SUMS`, `PATH_MAP.json` | Paketmanifest, Prüfsummen und Zuordnung der Belegpfade |
+The folder names are German because the package manifests, checksums and rebuild
+scripts reference them; renaming would break byte-exact verification.
 
-## Nicht im Repo enthalten
+| Path | Meaning | Contents |
+|------|---------|----------|
+| `Disketten/` | disks | Released build 17 images |
+| `Nachbau/` | rebuild | Sources, inputs, third-party components and scripts for the byte-exact rebuild |
+| `Nachweise/Freigabe/` | evidence / approval | Acceptance and test reports for build 17 |
+| `Historie/Verworfene_Gruppierung_Build16/` | history / dropped grouping | Dropped file-grouping attempt from build 16 |
+| `Trainervergleich/` | trainer comparison | Comparison with trainer menus of other releases (screenshots and notes only) |
+| `Originale/` | originals | Provenance and hashes of the original images (images not included) |
+| `MANIFEST.json`, `SHA256SUMS`, `PATH_MAP.json` | | Package manifest, checksums and evidence path mapping |
 
-Die Originalabbilder (G64/NBZ), das Build-13-Archiv und der umfangreiche
-Arbeitsbestand unter `Nachweise/workspace` (VICE-Aufzeichnungen, ca. 200 MB) bleiben
-lokal. `SHA256SUMS` und `MANIFEST.json` listen deshalb auch Dateien, die hier fehlen.
+A few historical notes (`*_DE.txt` in `Historie/` and `Nachweise/`) remain in German.
+
+## Not included in this repository
+
+The original disk images (G64/NBZ), the build 13 archive and the large evidence
+workspace under `Nachweise/workspace` (VICE recordings, about 200 MB) are kept locally.
+`SHA256SUMS` and `MANIFEST.json` therefore also list files that are missing here.
 
 ## Credits
 
-- Originalspiel: 21st Century Entertainment, 1991.
+- Original game: 21st Century Entertainment, 1991.
 - Loader by Krill (r194, Gunnar Ruthenberg).
-- Dali von Tobias Bindhammer, basierend auf Salvador von Emmanuel Marty.
-- Drittkomponenten behalten ihre eigenen Lizenzen (`Nachbau/licenses`, `Nachbau/third_party`).
+- Dali by Tobias Bindhammer, based on Salvador by Emmanuel Marty.
+- Third-party components keep their own licenses (`Nachbau/licenses`, `Nachbau/third_party`).
 
-Dieses Repo enthält keine Lizenz für das Originalspiel. Es ist ein Hobby- und
-Erhaltungsprojekt.
+This repository contains no license grant for the original game. It is a
+preservation and hobby project.
