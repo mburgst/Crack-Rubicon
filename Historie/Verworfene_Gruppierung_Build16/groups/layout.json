@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "source_build": 15,
+  "build": 16,
+  "file_format": "Ordinary visible DOS PRGs; one Dali stream per file; no IFFL or hidden sectors",
+  "files": [
+    {
+      "name": "03-0",
+      "kind": "original",
+      "members": [
+        "03-0"
+      ]
+    },
+    {
+      "name": "03-1",
+      "kind": "original",
+      "members": [
+        "03-1"
+      ]
+    },
+    {
+      "name": "03-2",
+      "kind": "original",
+      "members": [
+        "03-2"
+      ]
+    },
+    {
+      "name": "03-3",
+      "kind": "original",
+      "members": [
+        "03-3"
+      ]
+    },
+    {
+      "name": "03-4",
+      "kind": "original",
+      "members": [
+        "03-4"
+      ]
+    },
+    {
+      "name": "04-0",
+      "kind": "original",
+      "members": [
+        "04-0"
+      ]
+    },
+    {
+      "name": "04-1",
+      "kind": "original",
+      "members": [
+        "04-1"
+      ]
+    },
+    {
+      "name": "05-0",
+      "kind": "original",
+      "members": [
+        "05-0"
+      ]
+    },
+    {
+      "name": "05-1",
+      "kind": "original",
+      "members": [
+        "05-1"
+      ]
+    },
+    {
+      "name": "06-0",
+      "kind": "original",
+      "members": [
+        "06-0"
+      ]
+    },
+    {
+      "name": "06-1",
+      "kind": "direct_fill",
+      "members": [
+        "06-1",
+        "06-2"
+      ],
+      "expected_holes": [
+        [
+          6974,
+          7040
+        ]
+      ],
+      "hole_action": "expired old overlay; unused in new06"
+    },
+    {
+      "name": "07-0",
+      "kind": "original",
+      "members": [
+        "07-0"
+      ]
+    },
+    {
+      "name": "08-0",
+      "kind": "original",
+      "members": [
+        "08-0"
+      ]
+    },
+    {
+      "name": "08-1",
+      "kind": "original",
+      "members": [
+        "08-1"
+      ]
+    },
+    {
+      "name": "A1-0",
+      "kind": "direct_fill",
+      "members": [
+        "A1-0",
+        "A1-1"
+      ],
+      "expected_holes": [
+        [
+          44799,
+          44800
+        ]
+      ],
+      "hole_action": "save before logical call; restore after load"
+    },
+    {
+      "name": "A1-1",
+      "kind": "original",
+      "members": [
+        "A1-5"
+      ]
+    },
+    {
+      "name": "A1-2",
+      "kind": "original",
+      "members": [
+        "A1-6"
+      ]
+    },
+    {
+      "name": "A1-3",
+      "kind": "scatter",
+      "members": [
+        "A1-2",
+        "A1-3",
+        "A1-4"
+      ],
+      "stage_start": 5632
+    },
+    {
+      "name": "A2-0",
+      "kind": "original",
+      "members": [
+        "A2-0"
+      ]
+    },
+    {
+      "name": "A2-1",
+      "kind": "original",
+      "members": [
+        "A2-1"
+      ]
+    },
+    {
+      "name": "B1-0",
+      "kind": "direct_fill",
+      "members": [
+        "B1-2",
+        "B1-0"
+      ],
+      "expected_holes": [
+        [
+          44799,
+          44800
+        ]
+      ],
+      "hole_action": "save before logical call; restore after load"
+    },
+    {
+      "name": "B1-1",
+      "kind": "original",
+      "members": [
+        "B1-1"
+      ]
+    },
+    {
+      "name": "B1-2",
+      "kind": "original",
+      "members": [
+        "B1-3"
+      ]
+    },
+    {
+      "name": "B2-0",
+      "kind": "original",
+      "members": [
+        "B2-0"
+      ]
+    },
+    {
+      "name": "B2-1",
+      "kind": "original",
+      "members": [
+        "B2-1"
+      ]
+    },
+    {
+      "name": "C1-0",
+      "kind": "direct_fill",
+      "members": [
+        "C1-6",
+        "C1-0"
+      ],
+      "expected_holes": [
+        [
+          44799,
+          44800
+        ]
+      ],
+      "hole_action": "save before logical call; restore after load"
+    },
+    {
+      "name": "C1-1",
+      "kind": "original",
+      "members": [
+        "C1-1"
+      ]
+    },
+    {
+      "name": "C1-2",
+      "kind": "original",
+      "members": [
+        "C1-2"
+      ]
+    },
+    {
+      "name": "C1-3",
+      "kind": "scatter",
+      "members": [
+        "C1-3",
+        "C1-4",
+        "C1-5"
+      ],
+      "stage_start": 5632
+    },
+    {
+      "name": "C2-0",
+      "kind": "original",
+      "members": [
+        "C2-0"
+      ]
+    },
+    {
+      "name": "C2-1",
+      "kind": "original",
+      "members": [
+        "C2-1"
+      ]
+    },
+    {
+      "name": "D1-0",
+      "kind": "original",
+      "members": [
+        "D1-0"
+      ]
+    },
+    {
+      "name": "D1-1",
+      "kind": "original",
+      "members": [
+        "D1-1"
+      ]
+    },
+    {
+      "name": "D1-2",
+      "kind": "original",
+      "members": [
+        "D1-2"
+      ]
+    },
+    {
+      "name": "D1-3",
+      "kind": "original",
+      "members": [
+        "D1-3"
+      ]
+    },
+    {
+      "name": "D2-0",
+      "kind": "original",
+      "members": [
+        "D2-0"
+      ]
+    },
+    {
+      "name": "D2-1",
+      "kind": "original",
+      "members": [
+        "D2-1"
+      ]
+    },
+    {
+      "name": "E1-0",
+      "kind": "direct_fill",
+      "members": [
+        "E1-3",
+        "E1-0"
+      ],
+      "expected_holes": [
+        [
+          44772,
+          44800
+        ]
+      ],
+      "hole_action": "save all28 bytes before logical call; restore after load"
+    },
+    {
+      "name": "E1-1",
+      "kind": "original",
+      "members": [
+        "E1-1"
+      ]
+    },
+    {
+      "name": "E1-2",
+      "kind": "original",
+      "members": [
+        "E1-2"
+      ]
+    },
+    {
+      "name": "E2-0",
+      "kind": "original",
+      "members": [
+        "E2-0"
+      ]
+    },
+    {
+      "name": "E2-1",
+      "kind": "original",
+      "members": [
+        "E2-1"
+      ]
+    }
+  ],
+  "wrapper_start": 5177,
+  "wrapper_limit": 5486,
+  "mini_stage_start": 5632,
+  "mini_stage_max_end_exclusive": 6031,
+  "counts_low_nibble": {
+    "03": 5,
+    "04": 2,
+    "05": 2,
+    "06": 2,
+    "07": 1,
+    "08": 2,
+    "A1": 4,
+    "A2": 2,
+    "B1": 3,
+    "B2": 2,
+    "C1": 4,
+    "C2": 2,
+    "D1": 4,
+    "D2": 2,
+    "E1": 3,
+    "E2": 2
+  },
+  "expected_b_files": 42,
+  "expected_b_blocks": 590,
+  "original_payloads": 51
+}

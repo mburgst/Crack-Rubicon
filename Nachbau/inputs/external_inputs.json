@@ -1,0 +1,159 @@
+{
+  "scope": "Additional inputs for original extraction; not needed by the supported rebuild.py entry point",
+  "files": [
+    {
+      "workspace_relative_path": "rubicon_project/originals/c64pp_rubicon_s1.g64",
+      "role": "Original side A used for local capture/extraction",
+      "bytes": 278234,
+      "sha256": "0cf0bce05399f8c231ca2f94f1e6f54ebb0f521b55697d205165adb732ccc01a",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/originals/c64pp_rubicon_s2.g64",
+      "role": "Original side B used for local extraction",
+      "bytes": 278234,
+      "sha256": "0c0ab740d46f4adbf0567411f108c02ec41edbd541529feeab22ed1f53836bd1",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis/original_side_b_request_ram.bin",
+      "role": "Captured original C64 decoder/table input for offline unpacking",
+      "bytes": 65536,
+      "sha256": "b2fc1f68125a8f780a8073a42a4da242ecb5a46d62fc6ad3ad385369f7b61026",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis/original_getready_drive_ram.bin",
+      "role": "Captured 1541 code/key input for chain extraction",
+      "bytes": 2048,
+      "sha256": "35abaf168d4b9ebc9e0fc3566dc0cc98178447cfab96fd4ff3a8417234d5c85b",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s1/index_01.bin",
+      "role": "Already extracted original packed stream for s1_01",
+      "bytes": 4699,
+      "sha256": "0f45c504657ba4a700c396a110c8ca0d588b22b8e80e0ba53253ce56346a8d3f",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s1/index_02.bin",
+      "role": "Already extracted original packed stream for s1_02",
+      "bytes": 10677,
+      "sha256": "7d9d5f63839c1d2aefdbeaec6b2f29562e2674f6f97f3c3526466d7949ae59d0",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_03.bin",
+      "role": "Already extracted original packed stream for s2_03",
+      "bytes": 17809,
+      "sha256": "eb3982fef88066aaae6cc9e83ba31c1b0c95003e4d300cf2d8a798932fbcadb1",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_04.bin",
+      "role": "Already extracted original packed stream for s2_04",
+      "bytes": 1866,
+      "sha256": "5028af196098b132ca26bf4ef53fb1f32dbf862497d8a7faadd9ab9266e42df6",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_05.bin",
+      "role": "Already extracted original packed stream for s2_05",
+      "bytes": 1139,
+      "sha256": "c4f3af01cec642670eaa0d3d17d22c559bac0d076f74302e4b0f7790e0dbe30a",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_06.bin",
+      "role": "Already extracted original packed stream for s2_06",
+      "bytes": 4984,
+      "sha256": "1c2f26144710afc90b1adaccb0637505d3e0651b286d1c6c81133bebe6058338",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_07.bin",
+      "role": "Already extracted original packed stream for s2_07",
+      "bytes": 4527,
+      "sha256": "82ad59e39e924e8ad7e7641a176cad6ad93c0ddb9de8d1243f15439e65cc5116",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_08.bin",
+      "role": "Already extracted original packed stream for s2_08",
+      "bytes": 17489,
+      "sha256": "cd79a72cf196212f8cceaf6c0496bb844f0f7663041776bfce5d567c7339d23d",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_09.bin",
+      "role": "Already extracted original packed stream for s2_09",
+      "bytes": 17324,
+      "sha256": "5f5145080c37757d8083fc15331fe5fd859ce73b67145d4f455b3c6cd14cb0cd",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_10.bin",
+      "role": "Already extracted original packed stream for s2_10",
+      "bytes": 5798,
+      "sha256": "d04533a1c75dbdb84c90cb571aac7840fc9c742fb74f30e473867e232afc03a9",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_11.bin",
+      "role": "Already extracted original packed stream for s2_11",
+      "bytes": 17769,
+      "sha256": "fcc791771d2816be620b9fbd1ebc70161a3cafa10ef04ff839bc44a4f3f1a2c7",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_12.bin",
+      "role": "Already extracted original packed stream for s2_12",
+      "bytes": 5720,
+      "sha256": "875a2e70d05a8cb15c0628cf39ee4b89d447db1d60179bb2f17667f5bc95ddfa",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_13.bin",
+      "role": "Already extracted original packed stream for s2_13",
+      "bytes": 17391,
+      "sha256": "7f24253ce490d69ecff246d1d9476b0b842f3bdbaad8ff21a964ccf9b1628a6b",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_14.bin",
+      "role": "Already extracted original packed stream for s2_14",
+      "bytes": 5689,
+      "sha256": "efef01d636f8b4876ea810114874a154e66103f24e2f8edede1b8929057904ec",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_15.bin",
+      "role": "Already extracted original packed stream for s2_15",
+      "bytes": 13199,
+      "sha256": "8aa3d7686924d6965ade93b2071fc5face524ac02cc696934c1fe88eac859cd4",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_16.bin",
+      "role": "Already extracted original packed stream for s2_16",
+      "bytes": 5760,
+      "sha256": "fe9d67be476238f3507c515afe8123278ec18007ae58b8447d39e225efdbe834",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_17.bin",
+      "role": "Already extracted original packed stream for s2_17",
+      "bytes": 18756,
+      "sha256": "d17d650db7434e5313a211e8d65f17b289ddfd2b5158eea48e91f7bf76360a5e",
+      "included": false
+    },
+    {
+      "workspace_relative_path": "rubicon_project/analysis_disk/loader_files/s2/index_18.bin",
+      "role": "Already extracted original packed stream for s2_18",
+      "bytes": 5853,
+      "sha256": "92c9fbc5ec600b0bb0456ff4daae3b767528067ff475112a0ab6adf1e0cf71ba",
+      "included": false
+    }
+  ]
+}

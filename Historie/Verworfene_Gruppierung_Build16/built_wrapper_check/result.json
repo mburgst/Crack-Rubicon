@@ -1,0 +1,1437 @@
+{
+  "build": 16,
+  "success": true,
+  "case_count": 200,
+  "cases": [
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 0,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 1,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 2,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 3,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "A1",
+      "seed": 255,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 5545
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 0,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 1,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 2,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 3,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "B1",
+      "seed": 255,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 0,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 1,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 2,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 3,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "C1",
+      "seed": 255,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 6198
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 0,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 1,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 2,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 3,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "D1",
+      "seed": 255,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 465
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 0,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 1,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 2,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 3,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 0,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 4,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 8,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 12,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 64,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 68,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 72,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    },
+    {
+      "selector": "E1",
+      "seed": 255,
+      "initial_I_D_V_bits": 76,
+      "passed": true,
+      "helper_cycles_without_loader": 843
+    }
+  ],
+  "tested_actual_wrapper_sha256": "558c9f18f1992758db5a137810dad202bdcfdccfa359f09a3b947c87d2aa0acf",
+  "tested_actual_wrapper_bytes": 163,
+  "same_wrapper_embedded_in_built05_1": true,
+  "unchanged_hotkey318_sha256": "09f3c21223e5cde9becd19b80cade9295e9572dda70120063e18bd8a01dec662",
+  "actual_built_group_manifest_sha256": "bcfd2c1fe28704c139a32399bded744e74101a268d60fecca15cbcdb76c98632",
+  "all_original_final_payload_bytes_equal": true,
+  "aeff_preserved_for_all_selectors": true,
+  "all_28_e_gap_bytes_preserved": true,
+  "I_D_V_preserved": true,
+  "returned_registers": {
+    "A": 128,
+    "X": 255,
+    "Y": 255,
+    "C": 1,
+    "N": 1,
+    "Z": 0
+  },
+  "stack_at_existing_call_entry": 29,
+  "stack_at_original_resume": 31,
+  "only_existing_two_byte_return_frame_changed": true,
+  "additional_stack_bytes": 0,
+  "helper_zero_page_or_io_writes": false,
+  "hotkey_module_unchanged": true,
+  "mini_stage_start": 5632,
+  "a_stage_end_exclusive": 5962,
+  "c_stage_end_exclusive": 6031,
+  "both_ministages_fully_overwritten_by_subsequent_original_x2_targets": true,
+  "scope": "Isolated6502 helper with actual built PRG outputs and an RTS adapter stub. Not a native IRQ/loader/game test.",
+  "native_execution": false,
+  "full_playthrough": false
+}

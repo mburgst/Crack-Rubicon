@@ -1,0 +1,13 @@
+al 00080D .boot
+al 003F5F .boot_end
+al 00089A .boot_error
+al 000891 .copy_done
+al 00083B .install_done
+al 0009BE .menu_docs_error_wait
+al 0009AE .menu_docs_load_error
+al 0009A4 .menu_docs_ready
+al 0009A7 .menu_docs_returned
+al 0009F2 .menu_flags
+al 00092D .menu_open_docs
+al 0008B0 .redraw_menu
+al 0008F0 .trainer_menu_wait

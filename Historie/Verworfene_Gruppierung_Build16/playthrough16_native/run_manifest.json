@@ -1,0 +1,37 @@
+{
+  "scope": "Fresh Build16 coldstart, natural five-level route with normal F3 hotkey; final result pending",
+  "created_utc": "2026-11-29T01:52:44.150599+00:00",
+  "images": {
+    "a": {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/rubicon_a_candidate.d64",
+      "sha256": "8766fb6d4472cbe3c1d8e5de1cd87e2e15705446bd32a8ee60d2884d00c5347d",
+      "bytes": 174848
+    },
+    "b": {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/rubicon_b_candidate.d64",
+      "sha256": "7e8d744b63a5a4842450b1b6d881e8404ffb1209803456c3fe347ee8b85f03aa",
+      "bytes": 174848
+    }
+  },
+  "native_group_check": {
+    "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/invulnerability/disc_b_review/native16_complete/result.json",
+    "sha256": "0b7fec2831d220cd735415d2a5482c37221e32b7de8ba68b040aa4dc47c0e9d0",
+    "positive_confirmation": "/root/invulnerability before startup"
+  },
+  "controller": {
+    "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/gameplay_controller.py",
+    "sha256": "f32cb3deb11b60bb96e4bc52f3599e4fbc5d16a5c1bdb987db07d3d70ccee345"
+  },
+  "port": 6596,
+  "fresh_coldstart": true,
+  "external_snapshot_restores": 0,
+  "startup_trainers": 0,
+  "intended_hotkey": "F3 once ON",
+  "forbidden_gameplay_inputs": [
+    "LEFT ARROW levelskip",
+    "F1 energy"
+  ],
+  "gameplay_rewinds": 0,
+  "completion": "stopped_superseded_by_user_instruction",
+  "result": "result.json"
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Four unchanged G64/NBZ files from one preservation collection; no new physical flux capture or independent authentication claimed",
+  "files": [
+    {
+      "source_url": "https://archive.org/download/C64_Preservation_Project_10th_Anniversary_Collection/C64_Preservation_Project_10th_Anniversary_Collection_G64.zip/c64pp-g64-zip/r/rubicon_s1%5B21st_century_entertainment_1991%5D%28pal%29.zip",
+      "filename": "c64pp_rubicon_s1.g64",
+      "size": 278234,
+      "sha256": "0cf0bce05399f8c231ca2f94f1e6f54ebb0f521b55697d205165adb732ccc01a",
+      "zip_member": "rubicon_s1[21st_century_entertainment_1991](pal).g64"
+    },
+    {
+      "source_url": "https://archive.org/download/C64_Preservation_Project_10th_Anniversary_Collection/C64_Preservation_Project_10th_Anniversary_Collection_G64.zip/c64pp-g64-zip/r/rubicon_s2%5B21st_century_entertainment_1991%5D%28pal%29.zip",
+      "filename": "c64pp_rubicon_s2.g64",
+      "size": 278234,
+      "sha256": "0c0ab740d46f4adbf0567411f108c02ec41edbd541529feeab22ed1f53836bd1",
+      "zip_member": "rubicon_s2[21st_century_entertainment_1991](pal).g64"
+    },
+    {
+      "source_url": "https://archive.org/download/C64_Preservation_Project_10th_Anniversary_Collection/C64_Preservation_Project_10th_Anniversary_Collection.zip/c64pp/weak_bits/rubicon_s1%5B21st_century_entertainment_1991%5D%28pal%29.nbz",
+      "filename": "c64pp_rubicon_s1.nbz",
+      "size": 138668,
+      "sha256": "07652af13342ee81fd4e4399fe24f7a9fb021a0005c6392c5ba602bc1d57e09c",
+      "zip_member": "c64pp/weak_bits/rubicon_s1[21st_century_entertainment_1991](pal).nbz"
+    },
+    {
+      "source_url": "https://archive.org/download/C64_Preservation_Project_10th_Anniversary_Collection/C64_Preservation_Project_10th_Anniversary_Collection.zip/c64pp/weak_bits/rubicon_s2%5B21st_century_entertainment_1991%5D%28pal%29.nbz",
+      "filename": "c64pp_rubicon_s2.nbz",
+      "size": 262124,
+      "sha256": "ca66af5432002fb42ba052df8e6a67a1fefb664b9361f318aa08223f3d92cfa6",
+      "zip_member": "c64pp/weak_bits/rubicon_s2[21st_century_entertainment_1991](pal).nbz"
+    }
+  ]
+}

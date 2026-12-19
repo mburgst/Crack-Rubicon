@@ -1,0 +1,18 @@
+{
+  "scope": "Prepared source identity, native group gate still pending; no emulator launched",
+  "images": {
+    "a": {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/rubicon_a_candidate.d64",
+      "sha256": "8766fb6d4472cbe3c1d8e5de1cd87e2e15705446bd32a8ee60d2884d00c5347d",
+      "bytes": 174848
+    },
+    "b": {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/rubicon_b_candidate.d64",
+      "sha256": "7e8d744b63a5a4842450b1b6d881e8404ffb1209803456c3fe347ee8b85f03aa",
+      "bytes": 174848
+    }
+  },
+  "trainer_menu_wait": 2288,
+  "menu_flags": 2546,
+  "native_group_gate_passed": false
+}

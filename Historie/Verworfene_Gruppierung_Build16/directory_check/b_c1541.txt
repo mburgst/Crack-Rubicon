@@ -1,0 +1,92 @@
+OPENCBM: opening dynamic library libopencbm.so failed!
+D64 disk image recognised: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/directory_check/rubicon_b_candidate.d64, 35 tracks.
+Unit 8 drive 0: D64 disk image attached: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/directory_check/rubicon_b_candidate.d64.
+0 "rubicon b       " ru 2a
+17   "03-0"             prg 
+34   "03-1"             prg 
+2    "03-2"             prg 
+7    "03-3"             prg 
+8    "03-4"             prg 
+6    "04-0"             prg 
+1    "04-1"             prg 
+2    "05-0"             prg 
+5    "05-1"             prg 
+10   "06-0"             prg 
+9    "06-1"             prg 
+17   "07-0"             prg 
+10   "08-0"             prg 
+39   "08-1"             prg 
+47   "a1-0"             prg 
+10   "a1-1"             prg 
+6    "a1-2"             prg 
+1    "a1-3"             prg 
+19   "a2-0"             prg 
+3    "a2-1"             prg 
+48   "b1-0"             prg 
+5    "b1-1"             prg 
+13   "b1-2"             prg 
+19   "b2-0"             prg 
+3    "b2-1"             prg 
+47   "c1-0"             prg 
+12   "c1-1"             prg 
+5    "c1-2"             prg 
+1    "c1-3"             prg 
+20   "c2-0"             prg 
+2    "c2-1"             prg 
+11   "d1-0"             prg 
+3    "d1-1"             prg 
+8    "d1-2"             prg 
+26   "d1-3"             prg 
+19   "d2-0"             prg 
+3    "d2-1"             prg 
+46   "e1-0"             prg 
+6    "e1-1"             prg 
+17   "e1-2"             prg 
+19   "e2-0"             prg 
+4    "e2-1"             prg 
+74 blocks free.
+reading file `03-0' from unit 8
+reading file `03-1' from unit 8
+reading file `03-2' from unit 8
+reading file `03-3' from unit 8
+reading file `03-4' from unit 8
+reading file `04-0' from unit 8
+reading file `04-1' from unit 8
+reading file `05-0' from unit 8
+reading file `05-1' from unit 8
+reading file `06-0' from unit 8
+reading file `06-1' from unit 8
+reading file `07-0' from unit 8
+reading file `08-0' from unit 8
+reading file `08-1' from unit 8
+reading file `a1-0' from unit 8
+reading file `a1-1' from unit 8
+reading file `a1-2' from unit 8
+reading file `a1-3' from unit 8
+reading file `a2-0' from unit 8
+reading file `a2-1' from unit 8
+reading file `b1-0' from unit 8
+reading file `b1-1' from unit 8
+reading file `b1-2' from unit 8
+reading file `b2-0' from unit 8
+reading file `b2-1' from unit 8
+reading file `c1-0' from unit 8
+reading file `c1-1' from unit 8
+reading file `c1-2' from unit 8
+reading file `c1-3' from unit 8
+reading file `c2-0' from unit 8
+reading file `c2-1' from unit 8
+reading file `d1-0' from unit 8
+reading file `d1-1' from unit 8
+reading file `d1-2' from unit 8
+reading file `d1-3' from unit 8
+reading file `d2-0' from unit 8
+reading file `d2-1' from unit 8
+reading file `e1-0' from unit 8
+reading file `e1-1' from unit 8
+reading file `e1-2' from unit 8
+reading file `e2-0' from unit 8
+reading file `e2-1' from unit 8
+validating in unit 8 ...
+00, OK,00,00
+Unit 8 drive 0: D64 disk image detached: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/directory_check/rubicon_b_candidate.d64.

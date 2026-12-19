@@ -1,0 +1,22 @@
+EINORDNUNG DES BEREITS AUFGEZEICHNETEN QUELLNACHBAUS
+
+rebuild_work/rebuild_result.json dokumentiert den tatsächlich ausgeführten
+sauberen Nachbau von Build17. Sein ursprünglicher Inhalt und die dabei
+ausgeführten Quellen werden unverändert aufbewahrt.
+
+Der Nachbau hat Dali und Krill aus den enthaltenen Quellen gebaut, alle
+56 dekodierten Originalsegmente erneut gepackt, beide endgültigen Images
+bytegenau reproduziert und sämtliche 59 sichtbaren Dateien mit c1541
+zurückgelesen und verglichen. Er hat keinen Emulator gestartet und das
+Spiel nicht durchgespielt.
+
+Das Textfeld adapter_verification verweist auf separate native Belege.
+Dieser Verweis ist keine vom Nachbau selbst ausgeführte Adapterprüfung.
+Die frischen Build17-Kaltstarts mit Flags00/C1 und die 16887 verglichenen
+Enginebytes werden in startup17_check gesondert dokumentiert. Ebenso wird
+der vollständige Spieldurchgang separat geführt und durch Root bewertet.
+
+Maßgeblich für den aktuellen Freigabeumfang ist root_acceptance.json mit
+den konkret gebundenen Hashes und Belegdateien, nicht ein beiläufiger
+Verweis im historischen Nachbaubericht. Der Paketbau prüft zusätzlich,
+dass dessen Buildnummer und beide Imagehashes genau Build17 entsprechen.

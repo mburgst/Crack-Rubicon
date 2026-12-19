@@ -1,0 +1,193 @@
+{
+  "build_number": 16,
+  "candidate_only": true,
+  "full_playthrough": false,
+  "loader": "Krill r194, Dali v0.3, IRQ loading",
+  "trainers": {
+    "default": "all_off",
+    "flags_address": 953,
+    "lives": 1,
+    "jetpack": 64,
+    "energy": 128,
+    "ram_patches": [
+      {
+        "option": "energy",
+        "selector": "02",
+        "flag": 128,
+        "source": "s1_02_segment_03_0506_1000.bin",
+        "address": 1846,
+        "before": "a4 35 f0 55 a4 33 88 d0 07",
+        "after": "a9 00 85 35 85 36 4c 8f 07",
+        "reason": "Consume pending damage without reducing energy or changing its display. The separate direct-death path through $37 is retained. The existing respawn repair is retained.",
+        "source_sha256": "0b9c9d8c42fd7a87a3b3e8388958556cd12eddfa80ce221729433bccd52f2063",
+        "untrained_build_sha256": "07cffbe6ce1cf76f2f13375258be7ed11cd161433391d3edb99ab886fc96928d",
+        "trained_ram_sha256": "9db4d29c034af3f23c6c7ff0dd64be2fe0e093561b7b3f302036b4fe42a43f31",
+        "application": "After all normal segments of this logical load return successfully",
+        "additional_disk_files": 0,
+        "additional_disk_blocks": 0
+      },
+      {
+        "option": "jetpack",
+        "selector": "A2",
+        "flag": 64,
+        "source": "s2_10_segment_00_156e_3000.bin",
+        "address": 9531,
+        "before": "db",
+        "after": "da",
+        "reason": "At the completed phase-3 transition $DA is zero. Preserve that completed-state value instead of remaining kills $DB, allowing the ordinary jetpack pickup. Same opcode length and timing as the successful original path.",
+        "source_sha256": "bb719fce9145e461b7802386cf7928b5b87955ea2f84034827f823d42a8b9f48",
+        "untrained_build_sha256": "bb719fce9145e461b7802386cf7928b5b87955ea2f84034827f823d42a8b9f48",
+        "trained_ram_sha256": "cf86923cb79e163fd3d0a8aee1dd7a49e57a04bf467417161244f7a2cebe92a0",
+        "application": "After all normal segments of this logical load return successfully",
+        "additional_disk_files": 0,
+        "additional_disk_blocks": 0
+      }
+    ],
+    "additional_disk_files": 0,
+    "additional_disk_blocks": 0
+  },
+  "low_start": 288,
+  "low_end_exclusive": 954,
+  "adapter_bytes": 158,
+  "boot_bytes": 7602,
+  "base_packed_bytes": 9318,
+  "disks": {
+    "A": {
+      "image": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/rubicon_a_candidate.d64",
+      "sha256": "8766fb6d4472cbe3c1d8e5de1cd87e2e15705446bd32a8ee60d2884d00c5347d",
+      "tracks": 35,
+      "bytes": 174848,
+      "files": 5,
+      "used_blocks": 131,
+      "free_blocks": 533
+    },
+    "B": {
+      "image": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/rubicon_b_candidate.d64",
+      "sha256": "7e8d744b63a5a4842450b1b6d881e8404ffb1209803456c3fe347ee8b85f03aa",
+      "tracks": 35,
+      "bytes": 174848,
+      "files": 42,
+      "used_blocks": 590,
+      "free_blocks": 74
+    }
+  },
+  "hotkeys": {
+    "segment": "s2_05_segment_01_1000_12fb.bin",
+    "start": 4859,
+    "end_exclusive": 5177,
+    "bytes": 318,
+    "sha256": "09f3c21223e5cde9becd19b80cade9295e9572dda70120063e18bd8a01dec662",
+    "symbols": {
+      "current_keys": 4861,
+      "d2_body_guard": 5119,
+      "d2_pit_guard": 5092,
+      "e2_grab_guard": 5133,
+      "e2_timer_guard": 5148,
+      "hotkeys_end": 5065,
+      "hotkeys_scan": 4864,
+      "hotkeys_start": 4859,
+      "invulnerability_end": 5177,
+      "invulnerability_filter": 5065,
+      "invulnerability_start": 5065,
+      "invulnerable_flag": 4859,
+      "pressed_edges": 4862,
+      "previous_keys": 4860,
+      "skip_pending": 4863
+    },
+    "purpose": "Edge-triggered LEFT ARROW/F1/F3 and flag-controlled hazard guards",
+    "additional_disk_files": 0
+  },
+  "group_wrapper": {
+    "start": 5177,
+    "end_exclusive": 5340,
+    "bytes": 163,
+    "sha256": "558c9f18f1992758db5a137810dad202bdcfdccfa359f09a3b947c87d2aa0acf",
+    "symbols": {
+      "group_resume": 5302,
+      "group_wrapper": 5177,
+      "group_wrapper_end": 5340,
+      "groups_loaded": 5207,
+      "restore_selector": 5202,
+      "scatter_a_last": 5249,
+      "scatter_c_last": 5263
+    },
+    "carrier": "05-1",
+    "additional_disk_files": 0,
+    "additional_stack_bytes": 0,
+    "mini_stage_start": 5632,
+    "mini_stage_max_end_exclusive": 6031,
+    "original_resume": 6331,
+    "native_verified": false
+  },
+  "b_grouping": {
+    "files_before": 51,
+    "files_after": 42,
+    "blocks_before": 594,
+    "blocks_after": 590,
+    "additional_disk_files": 0,
+    "manifest": "b_group_manifest.json",
+    "native_verified": false,
+    "unchanged_hotkey_bytes": 318,
+    "count_table_hex": "01 81 05 02 02 02 01 02 04 42 03 02 04 02 04 02 03 02"
+  },
+  "docs": {
+    "name": "DOCS",
+    "standalone_basic_load": true,
+    "menu_key": "D",
+    "bytes": 1870,
+    "sha256": "b0cf8435d2705d0e0d4afcb1220ba997b4fc3e7a52e48535cb4cc68f1d5dc50a"
+  },
+  "automatic_diskchange": {
+    "krill_method": "retry loadcompd with side-specific filename",
+    "base_patches": [
+      {
+        "address": 7377,
+        "before": "ff",
+        "after": "0f",
+        "reason": "Show only INSERT SIDE B, not PRESS FIRE."
+      },
+      {
+        "address": 7564,
+        "before": "ad f0 dc",
+        "after": "4c 8e 20",
+        "reason": "At completed slide-in install the one-shot successful03-0 hook, then preserve original memory preparation."
+      },
+      {
+        "address": 8334,
+        "before": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+        "after": "a9 20 8d 60 03 a9 4c 8d 5e 03 4c 9b 1d a9 03 8d 60 03 a9 ee 8d 5e 03 a9 00 8d 15 d0 4c 5e 03",
+        "reason": "Temporary31-byte no-extra-stack hook: retain prompt during retry, restore original adapter instruction and hide sprites after03-0 success; overwritten naturally by03-3."
+      },
+      {
+        "address": 7367,
+        "before": "20 20 01",
+        "after": "20 00 e2",
+        "reason": "Group logical02 into one ordinary Dali file 02-0 at 8000..C1F7. The E200 helper redirects the existing call's return frame through an IRQ-safe scatter copy and then resumes at original1CCA with the original stack depth and loader ABI. The helper restores temporary A000..C1F7 bytes after copying; IRQ vector FFFE/FFFF and title music remain untouched."
+      }
+    ],
+    "native_verified": false
+  },
+  "boot_unpacked_bytes": 14176,
+  "engine_group": {
+    "disk_file": "02-0",
+    "original_segments": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "stage_start": 32768,
+    "stage_end_exclusive": 49655,
+    "packed_bytes": 9649,
+    "unpacked_sha256": "189b57dd02b051221a1d1e3cbc3ee5e2ca523a70efa5899204b1f0726ba43631",
+    "codec_verification": {
+      "equal": true,
+      "actual_sha256": "189b57dd02b051221a1d1e3cbc3ee5e2ca523a70efa5899204b1f0726ba43631",
+      "cpu_instructions": 244805,
+      "cpu_cycles": 822678,
+      "lax_zp_count": 2911,
+      "scope": "Generic Dali codec only; payload never executed; flat 64KiB RAM, no VIC/CIA/IRQ or bank switching validation."
+    },
+    "helper_bytes": 186
+  }
+}

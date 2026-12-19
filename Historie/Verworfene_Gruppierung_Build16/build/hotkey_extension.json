@@ -1,0 +1,26 @@
+{
+  "segment": "s2_05_segment_01_1000_12fb.bin",
+  "start": 4859,
+  "end_exclusive": 5177,
+  "bytes": 318,
+  "sha256": "09f3c21223e5cde9becd19b80cade9295e9572dda70120063e18bd8a01dec662",
+  "symbols": {
+    "current_keys": 4861,
+    "d2_body_guard": 5119,
+    "d2_pit_guard": 5092,
+    "e2_grab_guard": 5133,
+    "e2_timer_guard": 5148,
+    "hotkeys_end": 5065,
+    "hotkeys_scan": 4864,
+    "hotkeys_start": 4859,
+    "invulnerability_end": 5177,
+    "invulnerability_filter": 5065,
+    "invulnerability_start": 5065,
+    "invulnerable_flag": 4859,
+    "pressed_edges": 4862,
+    "previous_keys": 4860,
+    "skip_pending": 4863
+  },
+  "purpose": "Edge-triggered LEFT ARROW/F1/F3 and flag-controlled hazard guards",
+  "additional_disk_files": 0
+}

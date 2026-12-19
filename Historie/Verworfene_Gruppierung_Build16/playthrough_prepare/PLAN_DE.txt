@@ -1,0 +1,127 @@
+BUILD16: VORBEREITUNG EINES EIGENEN NATÜRLICHEN GESAMTDURCHGANGS
+
+Status: nur vorbereitet, noch kein Build16-Emulator gestartet.
+Start erst mit exakten A/B-Hashes des Buildverantwortlichen UND positivem
+unabhängigem nativen Gruppencheck. Source-Images bleiben unangetastet.
+Eigene PTY, VICE-Port6596, eigener Ausgabepfad; normale Joystick-/Tastatureingaben.
+Frischer Kaltstart von privaten A/B-Kopien. Kein alter Spielstand wird geladen.
+Im Spiel einmal F3 ON, keine F1-Taste, keine Linkspfeil-Taste, keine Starttrainer.
+Keine Gameplay-Rewinds; Fehler und Abweichungen werden vollständig protokolliert.
+
+Controller: ../gameplay_controller.py
+Die zehn vorhandenen gegnerspezifischen Eingabefunktionen sind bytegleich zum
+Vorbild gameplay15_controller.py. Neue generische Funktionen setzen ausschließlich
+normalen Input, beobachten Speicher/CPU, hängen Medien an oder speichern Belege.
+Externer undump ist entfernt. Interne normale Input-Roundtrips bleiben mit
+Bytegleichheits- und CPU-Zeit-Audits des vorhandenen vice_input.py dokumentiert.
+
+NEUE NÜTZLICHE BEFEHLE
+{"until_pc":"0x119d","budget":60000000,"tag":"original_menu"}
+Begrenzt normale Ausführung mit einem read-only Breakpoint und entfernt diesen.
+{"checkpoint":"level1_final_boss_defeated"}
+Speichert unveränderten Zustand/PNG/Register, ohne Zeitfortschritt oder Restore.
+pattern hat zusätzlich stop_player_x_at_least, stop_player_x_at_most,
+stop_player_y, stop_counter_negative und stop_zp (z.B.{"0xf4":8,"0xf5":8}).
+Alle sind lesende Abbruchbedingungen, keine Schreiboperationen.
+
+KALTSTART UND MEDIEN
+VICE: -pal -warp -seed1 -drive8type1541; A normal angeschlossen.
+BASIC-Start durch -keybuf 'load"*",8,1\nrun\n' -keybuf-delay3.
+Boot-Trainermenüadresse aus frisch gebauter boot.lbl lesen. Keine Trainer wählen.
+SPACE normal drücken/loslassen. Danach ursprünglicher Einstieg$1C71;
+automatischen Disk-B-Prompt vollständig zeigen, dann private B-Datei an Laufwerk8.
+Keine Fire-Eingabe zum Diskwechsel. Originalmenü$119D abwarten.
+Fire zum Start, Get-ready$05FB, loslassen, Fire zum Spiel, L1-Einstieg$177D.
+Neutral ca200k, normal F3-Matrixposition(0,5) kurz drücken/loslassen.
+$12FB muss1 sein; $03B9 muss0 bleiben. Zu jedem natürlichen Levelwechsel lesen.
+
+LEVEL1: ALS ORIENTIERUNG DIE TATSÄCHLICHE ROOT-BUILD15-ROUTE
+Genauer lokaler Auszug: root15_level1_reference.json. Zeiten nicht blind abspielen.
+P0/$177D: Rechts+Feuer20k/Rechts10k; normale Welle bis P1/9er-Kamerasperre.
+P1/$1A97: auf X≈68 zurück, rechts drehen. Root verwendete Bodenfeuer40k/10k
+und später Hoch+Feuer40k/Hoch10k; hohe Schüsse für den aktiven Zielbereich.
+P2/$1D9F: Rechts+Feuer40k/Rechts10k bis P3, Kamera29.
+P3/$224F: zurück auf X≈65, rechts drehen; normales Feuer40k/10k durch Bonuswelle.
+Jetpackflag$38 beobachten. Root15 erhielt hier kein Jetpack; bei tatsächlich
+erhaltenem Jetpack muss die Flugsteuerung statt des Sprungcontrollers gelten.
+P4/$254E: normal weiter bis Kamera49, links X≈20; hohe normale Sprungschüsse.
+P5/$283C: Rechts+Feuer durch Feuerstellen bis Kamera184/P6.
+P6/$2A0D: X16..32, rechtsgerichtet. Ohne Jetpack blue_orb mit min_energy0;
+bei Budgetende aktuell beobachten/fortsetzen. Root benötigte ungefähr6.7M.
+P7/$156F→$2C46: normal Rechts+Feuer durch weiße Welle und Helikopter.
+P8/$180C: Arena Kamera202, rechtsgerichtetes Bodenfeuer; Gegnerbudget$F9=23
+bis0. Unveränderten Boss0-Zustand sichern, natürliche Todesanimation/Walkout,
+normalen Level2-Lader und echten nächsten Spielstart dokumentieren.
+
+LEVEL2/3
+Maßgeblich ../..//integration_hotkeys/playthrough_phase_guide.txt.
+Zusätzliche Root15-Laufbeobachtung bereits eingearbeitet: Level2/P3/$26FE
+hat ein EIGENES Kameragate167/$A7. Vorher bringen selbst100 Feuerpaare0Treffer.
+Level3: Leftfire-P3/P5, Highfire-P4, exaktReihe8-P6, Climbzonen und Pickups.
+Jeden wirklichen Endgegner0-Zustand und die natürlichen Levelwechsel sichern.
+
+LEVEL4: LADEN/LOSLASSEN NACH REGULÄREM PICKUP
+Boden Y195/$C3. Bis Pickup normale Feuerflanken, danach Schuss beim LOSLASSEN.
+Ladung$88>=30 und kein aktiver Schuss$17 für Schaden5. Richtung bei Loslassen.
+P0/$2453: Introobjekte normal rechts passieren, danach$17A5-Welle leeren.
+P1/$1AD0: Aufnahme X82..98, Y>=176. Falls rechts, normal zurück zuX97.
+P1/$2704: bewegliche Plattform normal rechts; F3-ON-Lauf bestätigte Fortsetzung.
+P2/$299A bei Kamera59: level4_columns min_energy0. Natürlicher Übergang P3.
+P3/$1E0E: weiter bis Kamera136; Welle leeren, ggf. neutral warten bis Objekt
+FD in$A8..$EB. Root-Agent brauchte nach Kamerastopp noch ungefähr0.95M.
+P4/$22BA: rechts des von links kommenden Objekts bleiben, nach links drehen,
+voll laden/loslassen. $F8=4 muss unterlaufen (>=128); ein voller Treffer reicht.
+P5/$1FDB: normale Bewegung durch Hindernisse bis Kamera188; mit F3ON keine
+Schadensvermeidung nötig, Bewegungs-/Animationsbedingungen bleiben erhalten.
+P6/$17B5: auf X≈24 zurück/rechts drehen, gewöhnliche Welle leeren.
+P6/$17DB: Außenpunkte mit kleinen Boden-Ladefeuern16/0,40k/20k. Erst wenn
+ALLE$F4..$F9==8, den Kern mit hohen Schüssen (Zeile<11) angreifen.
+Build13-Kernfolge: Feuer300k, Hoch+Feuer60k, neutral120k; wiederholen/aktuell
+prüfen. $ED=15 braucht Unterlauf, nicht nur0. Tote Animation normal abwarten.
+P7/$1B57: rechts annähern bis Kamera203/Lock und BossFD≈110; links halten.
+level4_final_boss min_energy0 übernimmt normale Ladung/Loslassen/Seitenschritte.
+Boss$F8=45 unterlaufen lassen; natürliche Todesanimation/Level5-Wechsel sichern.
+
+LEVEL5: VORHANDENE CONTROLLER UND TATSÄCHLICHE ON-GATES
+P0/$2BD4: X18/rechts; level5_first_boss min_energy0. Stehend loslassen, Reihe12!
+P1/$182A: Rechts+Feuer40k/Rechts10k; bei Kamera41 und leerer Welle folgt$27A2.
+P1/$27A2: zurück auf X16..32/rechts drehen; level5_second_boss min_energy0.
+P2/$2A32: normal X>=48 erreichen. $2731 und$26B6 sind gesperrte Animationen:
+neutral warten (ON-Referenz≈1.776M+228k), dann echter Boss$223A.
+P2/$223A: zurück X≈20/rechts; level5_arc_boss min_energy0. Schusszeilen8..10.
+P2/$24A0: normal abwarten →P3/$2567→$1CE3; kein künstliches Überspringen.
+P3/$1CE3→$2017: normal annähern/rechts, level5_alternating_input min_energy0.
+Controller liest echten Handgriffzustand$7A und wechselt getrennt Links/Rechts.
+Echter Ausstieg$1936 stellt Y=$BB her und$F1=$20 ist nun finaler Bosszähler.
+P3/$1936: einige normale Schritte rechts für Abstand, danach LINKS drehen.
+Volle Duck-Ladefeuer18/2,300k/60k; sieben Schaden5-Treffer lassen$F1 unterlaufen.
+Root13 traf bei X112, Kamera73. Vollständige Todesanimation startet automatischen
+Walkout$196D. Neutral lassen bis natürlichem letzten Ausgang$0E4B/$0646.
+
+ENDING, HIGHSCORE, MENÜ
+Unveränderten letzten Boss-Unterlauf speichern. Keine Spieleingaben nötig,
+bis Originalending$5E00 mit07/08-Laden, fünf Bildaufrufen$5ED5 und letztem
+Feuer-Wartepunkt$5EBF. Bildaufrufe nacheinander mit read-only Checkpoints sichern.
+Finalen sichtbaren Ending-Schirm nach etwas normaler Bildzeit speichern.
+Normales Fire, bei$5ECB wieder loslassen; Originalmenü lädt03/04.
+Highscore-Eingabewartepunkt$111A erreichen, tatsächlichen Bildschirm sichern.
+{"highscore_name":true} wählt PLAYER-Leerzeichen durch normale Up/Down/Right-
+Eingaben. Danach Fire bis$1A2B, loslassen, normal$111D und$119D erreichen.
+Neutralen erneuten Menüumlauf plus lesbaren finalen Screenshot sichern.
+Ending/Name/Menü verwenden ZP anders: keine Rohbytes als Gameplay-HP interpretieren.
+
+ABSCHLUSSNACHWEIS
+Alle fünf durch normalen Fortgang erreichten Level, tatsächliche Gegnerdefeats,
+natürliche Ladevorgänge, fünf Endingbilder, Name und reguläre Menürückkehr.
+Exakte frische A/B-Hashes, Controllerhash, unveränderte private Medien,
+normale Inputaudits; keine externe Restore-/RAM-/CPU-Schreibanweisung.
+Fehler, Todesfälle, Unterbrechungen und offene Grenzen ausdrücklich benennen.
+Full-playthrough-Flag erst nach tatsächlichem Ende und Prüfung der Belege setzen.
+
+QUELLEN (LOKAL)
+integration_hotkeys/playthrough15_active/session.monitor.jsonl (nurL1-Präfix gelesen)
+integration_hotkeys/invulnerability/native15_specials/run/session.monitor.jsonl
+integration/gameplay_candidate13_level4_route/session.monitor.jsonl
+integration/gameplay_candidate13_level5_route/session.monitor.jsonl
+integration/later_overlay_audit/d2_early_play.md; d2_late_play.md; e2_input_rules.md
+integration/gameplay_reference/capture_ending.py; capture_highscore_menu.py

@@ -1,0 +1,79 @@
+--- a/loader/Makefile
++++ b/loader/Makefile
+@@ -4,13 +4,13 @@
+ ifeq ($(NOWORKINGCOPY),0)
+ VERSION            = $(shell $(SVNVERSION) | tr -d [:cntrl:])
+ else
+-VERSION            = $(shell $(GREP) -oP 'VERSION_STRING "\K[^"]+' ./version.inc)
++VERSION            = $(shell $(AWK) -F'"' 'NF>1{print $$2}' ./version.inc)
+ endif
+ 
+ CD                 = cd
+ PRINTF             = printf
+ MKDIR              = mkdir
+-GREP               = grep
++AWK               = awk
+ ZIP                = zip -9 --must-match
+ ZIP_NO_PATHS       = $(ZIP) -j
+ ifneq ($(VERSION),)
+--- a/loader/src/Makefile
++++ b/loader/src/Makefile
+@@ -35,7 +35,7 @@
+ ifneq ($(wildcard ../../.svn/format),)
+ VERSION      = $(shell $(SVNVERSION) | tr -d [:cntrl:])
+ else
+-VERSION      = $(shell $(GREP) -oP 'VERSION_STRING "\K[^"]+' ../version.inc)
++VERSION      = $(shell $(AWK) -F'"' 'NF>1{print $$2}' ../version.inc)
+ endif
+ 
+ CD           = cd
+@@ -47,7 +47,7 @@
+ RM           = rm -f
+ MKDIR        = mkdir
+ RMDIR        = rmdir
+-GREP         = grep
++AWK         = awk
+ 
+ AS           = ca65
+ LD           = ld65
+--- a/loader/src/drives/drivecode1541.s
++++ b/loader/src/drives/drivecode1541.s
+@@ -52,7 +52,7 @@
+ 
+ LINKTRACK41            = .lobyte(decode2 + 1)
+ LINKSECTOR41           = .lobyte(decode6 + 1); LINKSECTOR41 = TEMP = BLOCKSIZE
+-TEMP                   = LINKSECTOR41
++TEMP                   = .lobyte(checksum + 1)
+ BLOCKSIZE              = TEMP
+ GENSPECLIMIT           = .lobyte(decode1 + 1)
+ CURRSTEPSPEEDLOW       = .lobyte(decode4 + 1)
+@@ -417,7 +417,7 @@
+            ;clc
+             jsr exectrseek
+             cpx #($80 | SINGLESTEPSPEED) - 1
+-            beq nostepwait; stepping to adjacent track: branch when second half-track step has been issued
++            beq initlinktb; stepping to adjacent track: branch when second half-track step has been issued
+ 
+             stx TIMER; reset track-step timer
+             txa
+--- a/loader/src/drives/drivecode1571.s
++++ b/loader/src/drives/drivecode1571.s
+@@ -835,7 +835,17 @@
+             SKIPBYTE
+ :           dey
+             ldx #$80 | SINGLESTEPSPEED
+-            jsr trackstep
++
++            ; Release goof fix by Lord Crass, 2026-11-05:
++            ; Crossing disk sides requires a normal seek, not an adjacent-track step.
++            tya
++            clc
++            adc CURRTRACK71
++            sbc MAXTRACK_A
++            sbc MAXTRACK_A; zero if the tracks are on different sides
++            bne notsidecrs
++            ldx #$80 | (MINSTEPSPEED + 1)
++notsidecrs: jsr trackstep
+ nostep:
+             ; calculate block index in host memory
+             sec

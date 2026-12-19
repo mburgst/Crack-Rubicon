@@ -1,0 +1,12 @@
+	SETUP_LZ_DST	= $1
+	INPLACE	= $1
+	depack_end	= $419	; unused
+	lz_len_hi	= $f5
+	lz_src	= $f3
+	success	= $20d
+	CONFIG_ZP_ADDR	= $f0
+	entry	= $200	; unused
+	lz_bits	= $f0
+	LZ_BITS_LEFT	= $0
+	depack	= $300	; ?
+	lz_dst	= $f1

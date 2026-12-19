@@ -1,0 +1,767 @@
+{
+  "schema": "rubicon-final17-root-acceptance-v1",
+  "build": 17,
+  "status": "accepted",
+  "accepted_by": "/root",
+  "accepted_utc": "2026-11-29T02:44:52.278844+00:00",
+  "media_sha256": {
+    "A": "7a4c667b83dfcdce8c09806ff5a7c8fc81283df9ef63438ac4b6996610b44e4a",
+    "B": "38fb978b32704fec31125e625e143b1645856e59cc409bfcf88528d8f767229f"
+  },
+  "full_playthrough": true,
+  "completed_levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ending_and_menu_reviewed": true,
+  "unresolved_release_blockers": [],
+  "playthrough_trainer_scope": {
+    "menu_trainers": "OFF throughout",
+    "F3": "One ordinary keypress switches ON; retained through all five levels",
+    "F1_refills": 0,
+    "left_arrow_skips": 0,
+    "gameplay_rewinds": 0,
+    "external_gameplay_snapshot_imports": 0,
+    "observed_deaths": 0,
+    "untrained_build17_completion_claimed": false
+  },
+  "accepted_outcomes": [
+    "Fresh cold start of the exact final ungrouped images",
+    "All five final bosses defeated through original positive-budget to zero/underflow paths",
+    "All four normal next-level ready/start sequences",
+    "All five original ending-picture routines return at their distinct actual PCs",
+    "Original PLAYER-space name selection, FIRE acceptance and original name commit at04F9",
+    "Original menu119D and a further uninterrupted neutral menu execution slice",
+    "Source and private images unchanged after orderly emulator shutdown"
+  ],
+  "input_evidence": {
+    "audits": 3645,
+    "register_clock_observations": 7451,
+    "named_cpu_checkpoints": 74,
+    "auxiliary_hp_progress_snapshots": 8,
+    "auxiliary_hp_snapshots_used_as_cpu_checkpoint_proof": false,
+    "source": "native_run_review.json"
+  },
+  "disk_layout": {
+    "tracks_each": 35,
+    "bytes_each": 174848,
+    "A_files": 8,
+    "A_used_blocks": 133,
+    "A_free_blocks": 531,
+    "B_files": 51,
+    "B_used_blocks": 594,
+    "B_free_blocks": 70,
+    "all_files_visible_in_standard_dos_directory": true,
+    "additional_A_or_B_grouping": false,
+    "grouping_reason": "Only2 A blocks and4 B blocks were saved; additional copy/preservation helpers rejected under the user constraint",
+    "boot_dali_sfx_saved_blocks": 26
+  },
+  "fresh_startup_scope": {
+    "flags": [
+      0,
+      193
+    ],
+    "cold_starts": 2,
+    "engine_bytes_compared_each": 16887,
+    "four_individual_02_files": true,
+    "automatic_disk_change_without_fire": true,
+    "docs_menu_and_return": true
+  },
+  "clean_reproduction": {
+    "both_images_byte_identical": true,
+    "all56_dali_streams_byte_identical": true,
+    "all59_directory_files_exact": true,
+    "rebuild_itself_did_not_run_an_emulator": true
+  },
+  "historical_evidence_use": {
+    "build15_hotkeys": "Focused key/held-key/skip/restart evidence reused only for the identical318-byte module and identical entire B image; not a full-playthrough claim",
+    "build15_special_hazards": "Eight native ON/OFF/progression branches, identical B image; separate from the final full route",
+    "standalone_docs": "Identical1870-byte DOCS payload tested through five pages and return to BASIC; current17 menu integration tested anew",
+    "build13_untrained_full_route": "Preserved as a separate accepted historical untrained run; not substituted for an untrained17 run",
+    "build16_grouping": "Rejected historical experiment; not used as current17 loading/full-route acceptance"
+  },
+  "retained_harness_limitations": {
+    "historical_hotkey_raw_assertions_all_passed": false,
+    "historical_hotkey_native_scope_passed": true,
+    "historical_raw_issues_documented_in": "integration_hotkeys/hotkey_native15/SUMMARY.txt",
+    "root_inspector_scope_correction": "The first read-only inspection incorrectly required an immediate r command before auxiliary hp_* dumps as well. Those eight progress dumps have no same-cycle register read. The scope was corrected to all 74 named acceptance checkpoints, each still fully compared against its immediate actual register record. No emulator rerun or evidence mutation occurred."
+  },
+  "route_limits": [
+    "F3-assisted run; it is not an untrained Build17 playthrough.",
+    "A Level3 phase4 intermediate enemy followed its original escape/forward gate with HP7; this is not recorded as a kill. All five level-final bosses met their original defeat conditions.",
+    "Original enemy-wave escape paths may also remove ordinary enemies; the run does not assert every enemy was killed.",
+    "No physical C64, NTSC or every possible input route was tested.",
+    "The prior Build13 untrained full-playthrough evidence is a separate historical result, not substituted for this Build17 run.",
+    "One host tool-runtime reset occurred during a read-only poll in Level2; the same live PTY/VICE process continued, without gameplay restore or lost emulator time."
+  ],
+  "environment": {
+    "emulator": "VICE3.9/x64sc",
+    "video": "PAL",
+    "drive": "1541 True Drive, device8 traps disabled",
+    "physical_hardware_tested": false,
+    "NTSC_tested": false,
+    "audio_quality_listening_tested": false,
+    "music_scope": "Native IRQ calls and SID writes during loading/waiting were recorded separately; original music code retained"
+  },
+  "record_integrity": "Earlier build/rebuild/plan reports retain their original pre-playthrough status. This separate post-run Root acceptance is authoritative for these exact images. Raw emulator evidence is unchanged.",
+  "evidence": [
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/native_run_review.json",
+      "bytes": 73360,
+      "sha256": "e844095934b224be71fb72df97b49e699fdc80d5f7e9bbe65cca25a1095d0689"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/visual_review.json",
+      "bytes": 3264,
+      "sha256": "ad884cd77a746ae6b96ab2d87aae3fc99f98365ccb2f6bcc8f5d5f5a300f3474"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/README_BUILD17_DE.txt",
+      "bytes": 17161,
+      "sha256": "0da21f9f6a67305075d4fe4c636024ed9d824f7cebc914279ea4d7aeaf52832a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/README_BUILD17_DE.txt",
+      "bytes": 17161,
+      "sha256": "0da21f9f6a67305075d4fe4c636024ed9d824f7cebc914279ea4d7aeaf52832a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/capacity_analysis.json",
+      "bytes": 15279,
+      "sha256": "d9c718540181f7f338de92466fc1fb1e8a36cf4c957798687711ef3f1f766ea1"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/analyze_capacity.py",
+      "bytes": 3712,
+      "sha256": "5412546e318fa2fbdeedea7ae5f87d452dfe307eb23c218201b96cbc23656890"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/review_native_run.py",
+      "bytes": 16854,
+      "sha256": "65541f62de9a29d1d013cc58894dc99e76d67becd10e372e36a868759201ec72"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/package_release.py",
+      "bytes": 10140,
+      "sha256": "63304be6c636ff888083f6d06e4909c3a745fd53af8785df6347b69254d085f4"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/REBUILD_SCOPE_DE.txt",
+      "bytes": 1235,
+      "sha256": "dbcc41bda624226fca05d2afd7e1fbfc4d835234e28867a24dc5da9d5e6406ae"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final17/rebuild_work/rebuild_result.json",
+      "bytes": 97477,
+      "sha256": "5a7af764580b1a11c372d4242d07c90e60f2fd151182b85feb84be6c6899d919"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/build/build_result.json",
+      "bytes": 5361,
+      "sha256": "39b6f8258489627a86a0efad90393ac2009d3327506b39ce95252ffe6f0fc2e2"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/build/source_changes.json",
+      "bytes": 4862,
+      "sha256": "dab07693d4cdff0f3475a57d6af402a6cae099a90eac85f7777c5eaef9caf282"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/build/patch_manifest.json",
+      "bytes": 10933,
+      "sha256": "4fd66d2cf57bb33952df7fb586a424c380d41e6d5eb79db5f96b0f670a702175"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/build/base_patch_manifest.json",
+      "bytes": 767,
+      "sha256": "df53ed8b37f78ed9ec697af5b5bf81cb6539072859af1c2fc9b28c5beb033607"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/build/segment_mapping.json",
+      "bytes": 36429,
+      "sha256": "9a31d8308d9a5f891f6fa49e2cdd3ed45df51dfe0475bbc7af7e8d516e56e56f"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/directory_check/result.json",
+      "bytes": 12023,
+      "sha256": "39688ad87369081a553a264146b2d35a19beb476fa7a9a723255d1fe23457bab"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/invulnerability/startup17_check/recording_integrity.json",
+      "bytes": 8905,
+      "sha256": "6ec8df46a613dd433a512bf498b58455dc262726a2701c2ea4c66b39fe9829a0"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/invulnerability/startup17_check/native_off/result.json",
+      "bytes": 5199,
+      "sha256": "5505aa9640a026abeacfb53232319dc58bbc9b87350d6252c662d82e53629bbe"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/invulnerability/startup17_check/native_c1/result.json",
+      "bytes": 3946,
+      "sha256": "abdff48afa60d1446cb1ad8aafde9a82cfabbe19eb9959ae4d0f7e0a17a49b9a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/native_result.json",
+      "bytes": 8663,
+      "sha256": "1ed226a16867c3f80f9be2ffa9a5b59b705c622e6d7ac0312e528abb72b134e6"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/SUMMARY.txt",
+      "bytes": 5724,
+      "sha256": "e49de2c77395864ea055daa754820b0dc0abf9c29f72aeb12a26c2222fb6f9d7"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/invulnerability/native15_specials/native_results.json",
+      "bytes": 3402,
+      "sha256": "d15c3716be95b51e9bd3762ebddc88bc0864544f1ee11afe588c3981d0fb6167"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/docs/native_run14/result.json",
+      "bytes": 5018,
+      "sha256": "0b6806cb9a0dd8c54495bdc2ac5b83404e9bb1d68c30a69c926ab7f5ec8cf0a2"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/diskchange/native15/result.json",
+      "bytes": 32198,
+      "sha256": "4cb7a71f664f69a9508728a59527f377a1182b8b48225682694d37479e3907e2"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_final13/root_acceptance.json",
+      "bytes": 6062,
+      "sha256": "b9fe18683f0f488a6b199db7857d6fe50c6a796a229f7f6562aec2138ee54225"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/release_staging_13/package/reports/trainer_comparison/comparison.json",
+      "bytes": 6237,
+      "sha256": "f715d7dd2f26d98fb233f60b6f8190500dea7dea7888cdbdd7d94540b9842766"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/run_manifest.json",
+      "bytes": 1404,
+      "sha256": "061deae9fea2218f736f781096b068f58a799f75df05cfb491cb62ab509977d5"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/session.monitor.jsonl",
+      "bytes": 14701970,
+      "sha256": "f6c727f1e6a6e86f6734af93c36d881dbb75283ebbb8f70e934cdf03a0c1e70d"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/emulator.monitor.jsonl",
+      "bytes": 28540003,
+      "sha256": "c04696be750c00275c6c8d83c61619c67d0e7bbef818bd1970636c4000eb6083"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/emulator.log",
+      "bytes": 1471672,
+      "sha256": "8ae1395cb1b833f66e86a4e274be864562bf2dcb32c5d5dbdbb6d47775d58863"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/input-state/inputs.jsonl",
+      "bytes": 13859326,
+      "sha256": "1e81f5ebf045554c926e1784fb67274dfc04e93484602b8b383c68700d64ef34"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/keyboard-input/inputs.jsonl",
+      "bytes": 14860,
+      "sha256": "6228cbb454ce4c1ce4dff6fda607e4403333769448419dcc5806f3feebf3d3b6"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/route_notes.jsonl",
+      "bytes": 529,
+      "sha256": "82c4d0ebabd4d3fe6375820d32c3a7450b8598bfb8eb27ba29c86e664ef9b0ff"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/transcript_audit.json",
+      "bytes": 16013,
+      "sha256": "0d6c7896183bb46028ce7d27886f28e6437828f0d14e4a2a092ab4bab1101a8e"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/visual_review.json",
+      "bytes": 4392,
+      "sha256": "86079d09f10f9ce98f1748a33e454e33614a77d96f8242941e6ab125e1fb1e30"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/gameplay_controller.py",
+      "bytes": 59627,
+      "sha256": "9baf095bac7e989f8036d8d0f6de1040b9242721df4188945f5cca09c984c7d9"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough_prepare/audit_run.py",
+      "bytes": 6880,
+      "sha256": "f0639fa0842b94fe97a7c2e168583d5afc3aaee33513caef54892ea4d711c209"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough_prepare/finalize_evidence.py",
+      "bytes": 10867,
+      "sha256": "7f8da7a6d19889946d50ededfc8e2ab148854487857737d52b7c334e9bb5425c"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/result.json",
+      "bytes": 63901,
+      "sha256": "d6ec6b85c8f93b70a692171337ec256a5faaef9c534aa3314279635a95894a23"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/tools/vice_input.py",
+      "bytes": 11569,
+      "sha256": "ed8b3a5f82bca63090991c9764ff0a9f93149525bc5827ab6805b26549cf1848"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/build/hotkeys.bin",
+      "bytes": 318,
+      "sha256": "09f3c21223e5cde9becd19b80cade9295e9572dda70120063e18bd8a01dec662"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/000_trainer_menu.vsf",
+      "bytes": 193261,
+      "sha256": "c14ee906d3f64416e05d2f5cf962f8fe23de4761e0171300b9ca64d176b6c605"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/010_waiting_for_side_b.vsf",
+      "bytes": 193261,
+      "sha256": "35d2a156cd5e0b15e35f3584a703bbcaa40c206c1cb67bf4cb1eac7307ed2d5a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/020_original_menu.vsf",
+      "bytes": 193261,
+      "sha256": "bfc562fbde9c6255e1e674f809e549331bae5bc1b85a7452c693b883b72b84f0"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/025_level1_ready.vsf",
+      "bytes": 193261,
+      "sha256": "c90b2b647fc5a3426312efaf214abd97439e62325e59cbb68b0b1153c3401ffa"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/030_level1_start_f3_on.vsf",
+      "bytes": 193261,
+      "sha256": "5559c25fc0c0d6465bd26c118f0df8907f37fc416603f17915bdcf85c3682f3b"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/040_level1_eye_entry.vsf",
+      "bytes": 193261,
+      "sha256": "83716e9192a8bffc259a76180c181bd54cb56154a842c0140bc67d96b1e01723"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/050_level1_bonus_entry.vsf",
+      "bytes": 193261,
+      "sha256": "147a51217c43ba5d6a585e547d6c5ea2da3e6bc44f7f8130b87dcb628cc4a05b"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/060_level1_dragon_entry.vsf",
+      "bytes": 193261,
+      "sha256": "38139a4285af93064b8c74d055d2bac8570cfde19840589bc3d6bf1982365cb8"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/070_level1_dragon_defeat.vsf",
+      "bytes": 193261,
+      "sha256": "15460278ac67c9f891104ba043e55954f16129645d84179de88e7b8bafddbccc"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/080_level1_orb_entry.vsf",
+      "bytes": 193261,
+      "sha256": "89d0c0a2e881aaa52b80240968ad8a287d17c2c1f43a4471e11f49d262b61a18"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/090_level1_orb_after.vsf",
+      "bytes": 193261,
+      "sha256": "c3aca74e012a2ef334764d1b65f086454add66f634295792e7256eb150f5ff85"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/100_level1_final_boss_entry.vsf",
+      "bytes": 193261,
+      "sha256": "4c35e65a0e335de48d7c5be1e4697ca1e9917168c269b1c2e8e94584cb0a5fdc"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/110_level1_final_boss_defeated.vsf",
+      "bytes": 193261,
+      "sha256": "8db61723755f66f3e565d3d85c94d3faced26c900c07a5d3d5de254ae0417e08"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/120_level2_ready.vsf",
+      "bytes": 193261,
+      "sha256": "0d95bbe491e9d3e2eeb6e453eddfd59bcea993e492407e5f7c8dca916504ad55"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/130_level2_start.vsf",
+      "bytes": 193261,
+      "sha256": "8b22956e2ed4d9eda1f6a11292e8cd702b1a13b199a29ad5c9ed9b3d8831cb97"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/140_level2_first_boss_defeat.vsf",
+      "bytes": 193261,
+      "sha256": "663af97ef25bf62f0e898d0aad241a52998be56cc428b0f04a73fe12eabb8e14"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/150_level2_vehicle_boss_defeat.vsf",
+      "bytes": 193261,
+      "sha256": "cca5e599887f6b53ce330ca4d4721d56fb43fe4ea3b7c7e6967f7000ca241823"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/160_level2_phase5_boss_defeat.vsf",
+      "bytes": 193261,
+      "sha256": "a33acdde7ab56cbaff6fca59b7fdc630c5cf17d1b995628e7a544ae097bf33db"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/170_level2_before_final_boss.vsf",
+      "bytes": 193261,
+      "sha256": "37cb6b1b0998ebfdb3e16c612db2dbb36599b5a532df494eb64245279caeb91c"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/180_level2_final_boss_defeated.vsf",
+      "bytes": 193261,
+      "sha256": "2c83b0a0901f17ee99f453c226656f939f56824d12f4a5d9dc17e642a90fbe0f"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/190_level3_ready.vsf",
+      "bytes": 193261,
+      "sha256": "ea1e75fc8aaa9b6287e2ae41ef97a360d12b61f298e26fc3afc2e2ab71387e1a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/200_level3_start.vsf",
+      "bytes": 193261,
+      "sha256": "d4626d9b17aecbc542329954096e3c357a84b49faee173c2880ec24fade1c2de"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/210_level3_first_boss_defeat.vsf",
+      "bytes": 193261,
+      "sha256": "e30fb771360410e53d326de0b1a984813d592342669e5bdc7659ec9674db3969"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/220_level3_first_climb.vsf",
+      "bytes": 193261,
+      "sha256": "447b8bbbf2f57da2b4964d47046e139fb2394177c4762bc6e1d0b393b7d2a23f"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/230_level3_left_wave_after.vsf",
+      "bytes": 193261,
+      "sha256": "5bafbea15b47106fca597dd32fe43168285b32ebc5b76953090e1a04189913ce"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/240_level3_high_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "6db8d5ef08947be3eea7c3c5c09d1f36f11e5f531c25457a951992519ea81eef"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/250_level3_left_duel_after.vsf",
+      "bytes": 193261,
+      "sha256": "d29608713e6697c090890145c01f6794724f6b9d563388bf4401075a3b4de3a0"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/260_level3_row8_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "513cc780e1dfbd782dc2035d5619bc80518ec711015b613284bb8e602a3191e9"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/270_level3_phase7_hits.vsf",
+      "bytes": 193261,
+      "sha256": "0cf3a82bf1bbf87da9e0d997e4ce23a44c844895e8f3fbe638c92a481914cafa"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/280_level3_wave_after.vsf",
+      "bytes": 193261,
+      "sha256": "b1b1fb5cb7ce3869aba1ddc7b337c58391359f3ba4d20cb117a93113f49af647"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/290_level3_second_climb.vsf",
+      "bytes": 193261,
+      "sha256": "6f8c0b4e64c2754c760db630274b26af279fcb5d9a6a7049ab783839b9692636"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/300_level3_final_boss_entry.vsf",
+      "bytes": 193261,
+      "sha256": "7e4337de31aa0f0ced12aecf76ba5fe6aa23c1fd41b05ee543b08205ff866f7b"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/310_level3_final_boss_defeated.vsf",
+      "bytes": 193261,
+      "sha256": "075a6e291cdbaab629853e3180745166e181b61479253e6631751cfbe699cff6"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/320_level4_ready.vsf",
+      "bytes": 193261,
+      "sha256": "da97b24b84f27a27a5b4c67ae5fe16b0b9a9de9a1408f3446de88a66207dacbd"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/330_level4_start.vsf",
+      "bytes": 193261,
+      "sha256": "34c706beba8241a20a0a7eff6a6ca51f3b631b4b88183491f89dde25179e7f2d"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/340_level4_columns_entry.vsf",
+      "bytes": 193261,
+      "sha256": "417d747cd6c1800225a80955e12fbaf600fd5d3ed378493f9797dc16728f2988"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/350_level4_columns_after.vsf",
+      "bytes": 193261,
+      "sha256": "d6be0e51b0fb663b755e449e5a21ee7792583f689f5cd147e792d4420d7dbf19"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/360_level4_phase4_entry.vsf",
+      "bytes": 193261,
+      "sha256": "ea9fc7266ba1aa69d9ddd44002a93a2b87d5d482895c7969004de5f83d994f83"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/370_level4_wrap_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "02b6687295430b0ce94d77c2675a8b6f8d99859bac36858aa0ae0e09f90c5aa6"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/380_level4_core_open.vsf",
+      "bytes": 193261,
+      "sha256": "686b9a5056776a93c2a65d8e8f4d10b3c492ad66cc644b70684162596ad1b301"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/390_level4_core_defeat.vsf",
+      "bytes": 193261,
+      "sha256": "c8ec8011dd6aca9c6485779299679de91a8865aa67c7f64d3cfa15b26b704068"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/400_level4_final_boss_entry.vsf",
+      "bytes": 193261,
+      "sha256": "050b82e2e5b5deb566804e0f5aec842d02a60cfbda0754663c469c15c831c3ea"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/410_level4_final_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "aa43cda332af79637d6b4c9e6566c28b69172f80ad54b87e516dfd82d300ba02"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/420_level5_ready.vsf",
+      "bytes": 193261,
+      "sha256": "b6ebac313c3d078df7f6fef3b9432a997cc0cddef4fdfb36e39de60897dd41e1"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/430_level5_start.vsf",
+      "bytes": 193261,
+      "sha256": "063679f2df3a66bea7ec10d9dcd46eba2b0cd33ec27804765e892de0b7cf783c"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/440_level5_first_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "194ac4ed2ffb1be00a523194cf0ecca3ab4201e422ab6b402a707c3192986a0c"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/450_level5_second_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "87ef27ce9871cdaba84c66c4d0893b768d90aa8acfabcbd80e5248f4e773376c"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/460_level5_arc_boss_after.vsf",
+      "bytes": 193261,
+      "sha256": "796ed88eaaf9eb192ac8d05ef9ce4d32ca5bc461097bc01f3166c099c3db4366"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/470_level5_handhold_entry.vsf",
+      "bytes": 193261,
+      "sha256": "0047caf0a0e035803a884d34ee25f635e3148024e8a30bf10dff6dad65dcfacd"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/475_level5_handhold_after.vsf",
+      "bytes": 193261,
+      "sha256": "1b6ca2ec685e13e7fe5e57a8dc85d0c5f56cb776f76ee3d2eaad20d11cd3e729"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/480_level5_final_boss_entry.vsf",
+      "bytes": 193261,
+      "sha256": "c83d2051146676ebdd8fe850827f45c4851bbfb70ec39c3ae3c0b689b336d699"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/490_level5_final_boss_defeated.vsf",
+      "bytes": 193261,
+      "sha256": "73e7a2b172eb5715904b4fd9e640a5ef8811a4683dcd817b305e8a78ab3b2594"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/500_ending_entry.vsf",
+      "bytes": 193261,
+      "sha256": "c526f258e13f9b3dfbcfd30e83f7166d269ba9dd50398868fd887bfc98c888c8"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/505_ending_opening_wait.vsf",
+      "bytes": 193261,
+      "sha256": "aaaf93a9d95db42f7a806a2e13405bf8c3ee48c12e717b1bbd057d3237a48ee3"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/506_ending_opening_visible.vsf",
+      "bytes": 193261,
+      "sha256": "45a5e8b4d1ce391a6c7b242a50a4efed5f1deb26a98de98a07ef4ad5d5d61bb5"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/510_ending_picture1_return.vsf",
+      "bytes": 193261,
+      "sha256": "8a6f954659cd5e408067766abe0994356749fa003a95857ceeb7d71cd7e0cccb"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/511_ending_picture1_visible.vsf",
+      "bytes": 193261,
+      "sha256": "dee4bb37cb74214558a0dba9c7cb306878b2db8abb29a06f6df88c2bedd8f5cf"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/520_ending_picture2_return.vsf",
+      "bytes": 193261,
+      "sha256": "cd7d97a517fed452ab4dadfcdb345b640660329ce4b084f8e846b4f527c3d503"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/521_ending_picture2_visible.vsf",
+      "bytes": 193261,
+      "sha256": "3f68944af268f4450289cd6c54e620dcd89b95af4d2ccf743d255c92e9805992"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/530_ending_picture3_return.vsf",
+      "bytes": 193261,
+      "sha256": "f1115def14f86bf6d5b325b00c67d289361813d53fa823ca7905e017c9e8d865"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/531_ending_picture3_visible.vsf",
+      "bytes": 193261,
+      "sha256": "54ff88b0f0a3144ac056e101ce007df0187e32613dc407ea4b0185f6d62e18fc"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/540_ending_picture4_return.vsf",
+      "bytes": 193261,
+      "sha256": "e62799a11c3e41e0a06b571d0192e3d52ec8e67b28bd36c15f72a770635b816a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/541_ending_picture4_visible.vsf",
+      "bytes": 193261,
+      "sha256": "b85ce02760e7e87fe218fdd5b3ed6cf7fb3e64914d8f50441564ec8d13e9af5a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/550_ending_picture5_return.vsf",
+      "bytes": 193261,
+      "sha256": "c8233311d052443a29cea9177f8727cedfd115f0a1e4fc16e34513857eea11ce"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/551_ending_picture5_visible.vsf",
+      "bytes": 193261,
+      "sha256": "a726e9c6398bbbeffac2c30e2fe9fa46855c75d1e5dca38c829759dd06dffd05"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/560_ending_fire_exit.vsf",
+      "bytes": 193261,
+      "sha256": "72e40ec56c115be6ffe7466c915e1dfd581c761ae73b56ca2ad32678fa49e6f8"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/570_highscore_prompt.vsf",
+      "bytes": 193261,
+      "sha256": "6b4b94ba6ba3e01fb2c97da7806fe92ec0b66cde53bf8b790fbe4926f682b6a1"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/572_highscore_prompt_input_boundary.vsf",
+      "bytes": 193261,
+      "sha256": "a17865df1446a0aca95bfac66291556a8b760591bfec37f69e0bfb03bb63d0d6"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/571_highscore_prompt_visible.vsf",
+      "bytes": 193261,
+      "sha256": "4a3c407f1adf62f2c75ad950da2b6214ec0c6c0a7b1198b3eecf7b49326db9b4"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/580_highscore_selected.vsf",
+      "bytes": 193261,
+      "sha256": "dde358c40de20384a155224131fc0bf4d4d31a4a44c8208b66421c202e0ff9aa"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/590_highscore_fire_accepted.vsf",
+      "bytes": 193261,
+      "sha256": "6e1c3408c07913b35da75a97d248aacaab7944671b28d26603d11b8999387bb5"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/600_highscore_committed.vsf",
+      "bytes": 193261,
+      "sha256": "3dd78a8888558c2a41b8dcefc66c3ef4524b7a0c7d1fa94000664cfc642eca4e"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/610_menu_return.vsf",
+      "bytes": 193261,
+      "sha256": "80fea9ade440a8dcc281f91fe2d5416e5dd07ebfdef5b042b396acda92062729"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/620_menu_neutral_loop.vsf",
+      "bytes": 193261,
+      "sha256": "5d3560e8b0922427a8ac04508dcaf130e344060c78ad7c6bdf92586c1d40fce3"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_034_0336000.vsf",
+      "bytes": 193261,
+      "sha256": "44fc75ea34956a2ef3e7d0c92a81a18cb3e0c67f5e93deaea23d7e9d60cbf507"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_029_0615000.vsf",
+      "bytes": 193261,
+      "sha256": "43f85019bcf04d74a695dc8481c3c707ec21350220fd57e1d4b3ddca70187e33"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_024_0912000.vsf",
+      "bytes": 193261,
+      "sha256": "5d804e8cbf3e2978e9d173457d05a9cb7f063b574ccd838118a51aa47d93ef11"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_019_1236000.vsf",
+      "bytes": 193261,
+      "sha256": "60844be875bfa6a420183bd8550242dd62413fc254f39ae96dc7fe0681a64647"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_014_1539000.vsf",
+      "bytes": 193261,
+      "sha256": "b15e36231dabbbff76fec88fb50e91d9cb00540bb1a347c2811d86353cc04706"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_009_1818000.vsf",
+      "bytes": 193261,
+      "sha256": "53534f4ac9fd2445da82a235274b29b8c3c9253308850ef0b59785e4ff6a127f"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_004_2133000.vsf",
+      "bytes": 193261,
+      "sha256": "8a622c2cb71d856551f35ad5ae423cc24c1b263b515c2eec1e684bd9f9113b7c"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/hp_255_2421000.vsf",
+      "bytes": 193261,
+      "sha256": "e6e920b9ba1b237d5b0181e69dbb356238ceb5a87fbe953627632248ed90adda"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/511_ending_picture1_visible.png",
+      "bytes": 9322,
+      "sha256": "4811e77ca5362eacf2edb32caf0e9c38e62b95e8fdd067299f99b1fab4eea772"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/521_ending_picture2_visible.png",
+      "bytes": 12122,
+      "sha256": "42a5a2cee9015d2f987037ee7fd39fd3bcd1f400cc797d393a5ad7070b2f3e8a"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/531_ending_picture3_visible.png",
+      "bytes": 9703,
+      "sha256": "654e2e04867f276cf5889317d64de75da94b7fa1b73b83f7c35a7dc8d02cb1cf"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/541_ending_picture4_visible.png",
+      "bytes": 13914,
+      "sha256": "d665263aec776e7e2d9932f4c3f8cf77f0d455668cb9c5d369bba2feecf4eaa7"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/551_ending_picture5_visible.png",
+      "bytes": 9682,
+      "sha256": "12bc90e82aaf81ce996ebeec07670849cfd4626171679be595d40e619d037d10"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/571_highscore_prompt_visible.png",
+      "bytes": 1587,
+      "sha256": "2b6e540aff8ce23b28f0c66da4b5cf7860f0a42e946acad35ba5a693105e0d0d"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/580_highscore_selected.png",
+      "bytes": 1744,
+      "sha256": "dacebc2059fc80353604039d52eb4adb08dbafe18cc123902de3101742ef965b"
+    },
+    {
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_final17/playthrough17_native/620_menu_neutral_loop.png",
+      "bytes": 6578,
+      "sha256": "e51f4ba8c827ad576c591c6b6d2021c64e82b456ff00dbcdc3869eaa5d6742ee"
+    }
+  ]
+}

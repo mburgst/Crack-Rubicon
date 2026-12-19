@@ -1,0 +1,3 @@
+al 00080D .docs_boot
+al 000859 .docs_payload
+al 000F4D .docs_prg_end

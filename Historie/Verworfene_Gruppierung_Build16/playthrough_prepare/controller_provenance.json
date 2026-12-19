@@ -1,0 +1,60 @@
+{
+  "scope": "Preparation only; no emulator started",
+  "source": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/gameplay15_controller.py",
+  "source_sha256": "570f82c969811774ee0612317770aba9f9e1d7531e7cf651be95455bd95f94b2",
+  "controller": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/gameplay_controller.py",
+  "controller_sha256": "f32cb3deb11b60bb96e4bc52f3599e4fbc5d16a5c1bdb987db07d3d70ccee345",
+  "syntax_valid": true,
+  "inherited_gameplay_functions": {
+    "blue_orb": {
+      "identical": true,
+      "sha256": "a304bc8082f8eb093e1f2101ba8fdf249cb8423aa7a66db724cf431f03037ab3"
+    },
+    "vehicle_final_boss": {
+      "identical": true,
+      "sha256": "c0c06745b5b016f6ecac72ad735d5c28c8378f10b0b5a3e0f4dd66130e17d0ac"
+    },
+    "level3_row8_boss": {
+      "identical": true,
+      "sha256": "c2bc32edac1ac5b34ca5706843576f706d3ad2c64a008b91d1530ba319a66d75"
+    },
+    "level3_wave": {
+      "identical": true,
+      "sha256": "72c8c395b1bb8353b9a9084016e4bc245e9905a4e35b319f41c7f2c2b7a11051"
+    },
+    "level4_columns": {
+      "identical": true,
+      "sha256": "2ce45d321fff872ae5a6b159513032513d27d6843bff144da29474040e9640b5"
+    },
+    "level4_final_boss": {
+      "identical": true,
+      "sha256": "68f7623c85fa31567dc35dc028568b555d8a0bdcca479be34d8ef9e4b14b41f6"
+    },
+    "level5_first_boss": {
+      "identical": true,
+      "sha256": "f7209607efbcda551cad9ccd7ac11f7c3446954d6b311f93a03eb97d9b49a420"
+    },
+    "level5_second_boss": {
+      "identical": true,
+      "sha256": "3f7f42024caa7da03752f2ef7512c01c4637ef272a97fcb2e2c2fdd33267db1c"
+    },
+    "level5_arc_boss": {
+      "identical": true,
+      "sha256": "3fc1986fe7663f2a4af66deedc199450a9bda076091814b5cfd8aa8244604d5e"
+    },
+    "level5_alternating_input": {
+      "identical": true,
+      "sha256": "7ef77f228a0f06b9d5f892c7777ae5518ffaed848785cbdfdf3f9da63692a7c9"
+    }
+  },
+  "changes": [
+    "Default port6596",
+    "No external undump or game-memory/CPU-write command",
+    "New read-only execution checkpoint and immutable evidence commands",
+    "Ordinary disk attach/detach for the startup side change",
+    "Additional read-only position/zero-page/underflow pattern stops",
+    "Original seven-character highscore name chosen by normal joystick directions; no memory writes"
+  ],
+  "old_routes_changed": false,
+  "emulator_started": false
+}

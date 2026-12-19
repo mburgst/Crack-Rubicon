@@ -1,0 +1,41 @@
+{
+  "scope": "Replacement BASE-only patch proposal; bounded CPU model and subsequent native IRQ/load visual verification are separate.",
+  "source": "integration_hotkeys/entry_reference/entry_ram.bin",
+  "source_sha256": "7869a285ea61c2fef60b9ec86beaf45c6371ed80c86d826c77df971b2c33e9b9",
+  "patches": [
+    {
+      "address": 7377,
+      "before": "ff",
+      "after": "0f",
+      "reason": "Show only INSERT SIDE B, not PRESS FIRE."
+    },
+    {
+      "address": 7564,
+      "before": "ad f0 dc",
+      "after": "4c 8e 20",
+      "reason": "At completed slide-in install the one-shot successful03-0 hook, then preserve original memory preparation."
+    },
+    {
+      "address": 8334,
+      "before": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "after": "a9 20 8d 60 03 a9 4c 8d 5e 03 4c 9b 1d a9 03 8d 60 03 a9 ee 8d 5e 03 a9 00 8d 15 d0 4c 5e 03",
+      "reason": "Temporary31-byte no-extra-stack hook: retain prompt during retry, restore original adapter instruction and hide sprites after03-0 success; overwritten naturally by03-3."
+    }
+  ],
+  "guards": {
+    "adapter_sha256": "dc2f94c4fb9fec3b7b81dd9319e61da530ced0304d6e6613ecdac4717a51d09c",
+    "loaded_segment": 862,
+    "original_loaded_instruction": "ee 9b 03",
+    "retry_branch_verified": true,
+    "hook_start": 8334,
+    "hook_end_exclusive": 8365,
+    "hook_bytes": 31,
+    "pre_hook_load_ranges_do_not_overlap": true,
+    "next_original_selector": "03",
+    "temporary_hook_erased_by": "03-3"
+  },
+  "unchanged": "Krill resident/drivecode; adapter source and final restored instruction; original1D9B..1DD4 preparation; sprite data; disk IDs and filenames; stack depth.",
+  "integration": "Replace the prior diskchange/base_patches.json with this complete patch list. Do not append a second patch at1D8C. Rebuild BASE; preserve ordinary files/IDs.",
+  "runtime_writes": "Install changes only adapter035E opcode and0360 operand high; success restores both, writesD015=0, then jumps to restored INC. Operand low035F remains9B.",
+  "visual_caveat": "Native test still required. Expected prompt visible through failed03-0 attempts and removed after the first successful03-0 before03-2."
+}

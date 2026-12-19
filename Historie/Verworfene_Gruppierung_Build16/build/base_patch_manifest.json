@@ -1,0 +1,26 @@
+[
+  {
+    "address": 7377,
+    "before": "ff",
+    "after": "0f",
+    "reason": "Show only INSERT SIDE B, not PRESS FIRE."
+  },
+  {
+    "address": 7564,
+    "before": "ad f0 dc",
+    "after": "4c 8e 20",
+    "reason": "At completed slide-in install the one-shot successful03-0 hook, then preserve original memory preparation."
+  },
+  {
+    "address": 8334,
+    "before": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+    "after": "a9 20 8d 60 03 a9 4c 8d 5e 03 4c 9b 1d a9 03 8d 60 03 a9 ee 8d 5e 03 a9 00 8d 15 d0 4c 5e 03",
+    "reason": "Temporary31-byte no-extra-stack hook: retain prompt during retry, restore original adapter instruction and hide sprites after03-0 success; overwritten naturally by03-3."
+  },
+  {
+    "address": 7367,
+    "before": "20 20 01",
+    "after": "20 00 e2",
+    "reason": "Group logical02 into one ordinary Dali file 02-0 at 8000..C1F7. The E200 helper redirects the existing call's return frame through an IRQ-safe scatter copy and then resumes at original1CCA with the original stack depth and loader ABI. The helper restores temporary A000..C1F7 bytes after copying; IRQ vector FFFE/FFFF and title music remain untouched."
+  }
+]

@@ -1,0 +1,6 @@
+al 0046F4 .docs_end
+al 004000 .docs_entry
+al 004088 .docs_exit
+al 004050 .docs_key_wait
+al 0040AC .docs_page_index
+al 00401B .docs_redraw

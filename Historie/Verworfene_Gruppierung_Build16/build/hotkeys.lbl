@@ -1,0 +1,15 @@
+al 0012FD .current_keys
+al 0013FF .d2_body_guard
+al 0013E4 .d2_pit_guard
+al 00140D .e2_grab_guard
+al 00141C .e2_timer_guard
+al 0013C9 .hotkeys_end
+al 001300 .hotkeys_scan
+al 0012FB .hotkeys_start
+al 001439 .invulnerability_end
+al 0013C9 .invulnerability_filter
+al 0013C9 .invulnerability_start
+al 0012FB .invulnerable_flag
+al 0012FE .pressed_edges
+al 0012FC .previous_keys
+al 0012FF .skip_pending

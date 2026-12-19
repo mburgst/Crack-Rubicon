@@ -1,0 +1,164 @@
+ca65 V2.18 - Debian 2.19-2
+Main file   : /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/engine_group.s
+Current file: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/engine_group.s
+
+000000r 1               ; Transient functional engine-group copier, assembled as part of stage2.
+000000r 1               .include "disc_a_packing/engine_group.s"
+000000r 2               ; One-time logical02 grouping helper, built entirely from local analysis.
+000000r 2               ; Parent wrapper includes this source from integration_hotkeys/.
+000000r 2               ;
+000000r 2               ; Enter ONLY through patched original JSR at $1CC7. Replace its existing
+000000r 2               ; return address with engine_loaded-1, then tail-JMP to the original low
+000000r 2               ; adapter. This adds no stack depth during the live title-music IRQ load.
+000000r 2               ; The adapter's ordinary RTS consumes that original frame. After scatter,
+000000r 2               ; JMP $1CCA therefore has exactly the original post-load stack pointer.
+000000r 2               ;
+000000r 2               ; Required adapter changes, otherwise identical: logical02 count $84->$81;
+000000r 2               ; energy trainer STA target $0736->$B42F in the staged engine3 payload.
+000000r 2               ; Keep the visible group named 02-0 with the current filename adapter.
+000000r 2               ;
+000000r 2               ; No SEI/CLI/PHP/PHA/JSR or zero-page scratch. The adapter preserves $7E/F.
+000000r 2               ; The helper itself preserves I, V, D and the IRQ vector at $FFFE/$FFFF.
+000000r 2               ; It returns A=$80, X=Y=$FF, C=1, N=1, Z=0 through the fixed continuation.
+000000r 2               
+000000r 2               .setcpu "6502"
+000000r 2               .include "engine_group_layout.inc"
+000000r 3               ; Logical02: normal Dali PRG, decompressed in order 2,0,3,1 at $8000.
+000000r 3               ENGINE_GROUP_ENTRY     = $e200
+000000r 3               ENGINE_GROUP_LIMIT     = $e400
+000000r 3               ENGINE_ORIGINAL_CALL   = $1cc7
+000000r 3               ENGINE_ORIGINAL_RESUME = $1cca
+000000r 3               
+000000r 3               ENGINE_FINAL_2 = $8000
+000000r 3               ENGINE_SIZE_2  = $2000
+000000r 3               ENGINE_STAGE_0 = ENGINE_FINAL_2 + ENGINE_SIZE_2
+000000r 3               ENGINE_FINAL_0 = $3000
+000000r 3               ENGINE_SIZE_0  = $11ff
+000000r 3               ENGINE_STAGE_3 = ENGINE_STAGE_0 + ENGINE_SIZE_0
+000000r 3               ENGINE_FINAL_3 = $0506
+000000r 3               ENGINE_SIZE_3  = $0afa
+000000r 3               ENGINE_STAGE_1 = ENGINE_STAGE_3 + ENGINE_SIZE_3
+000000r 3               ENGINE_FINAL_1 = $fb00
+000000r 3               ENGINE_SIZE_1  = $04fe
+000000r 3               ENGINE_STAGE_END = ENGINE_STAGE_1 + ENGINE_SIZE_1
+000000r 3               
+000000r 3               ENGINE_ENERGY_STAGE = ENGINE_STAGE_3 + ($0736 - ENGINE_FINAL_3)
+000000r 3               ENGINE_RESTORE_START = $a000
+000000r 3               ENGINE_RESTORE_SIZE = ENGINE_STAGE_END - ENGINE_RESTORE_START
+000000r 3               
+000000r 3               .assert ENGINE_STAGE_0 = $a000, error, "Unexpected segment0 staging"
+000000r 3               .assert ENGINE_STAGE_3 = $b1ff, error, "Unexpected segment3 staging"
+000000r 3               .assert ENGINE_STAGE_1 = $bcf9, error, "Unexpected segment1 staging"
+000000r 3               .assert ENGINE_STAGE_END = $c1f7, error, "Unexpected engine group endpoint"
+000000r 3               .assert ENGINE_ENERGY_STAGE = $b42f, error, "Energy adapter destination must match group staging"
+000000r 3               .assert ENGINE_FINAL_1 + ENGINE_SIZE_1 = $fffe, error, "Copy must preserve live IRQ vector"
+000000r 3               .assert ENGINE_STAGE_END <= $d000, error, "Grouped load would cross visible I/O"
+000000r 3               
+000000r 2               .segment "CODE"
+000000r 2               .org ENGINE_GROUP_ENTRY
+00E200  2               .export engine_group_start, engine_loaded, engine_group_end
+00E200  2               .export engine_copy_setup, engine_copy_read, engine_copy_write
+00E200  2               .export engine_restore_read, engine_restore_write, engine_group_return
+00E200  2               .export engine_copy_segment, engine_left_lo, engine_left_hi
+00E200  2               .export engine_sources_lo, engine_sources_hi, engine_destinations_lo, engine_destinations_hi
+00E200  2               .export engine_lengths_lo, engine_lengths_hi, engine_restore_pattern
+00E200  2               
+00E200  2               engine_group_start:
+00E200  2  BA                   tsx
+00E201  2  A9 11                lda #<(engine_loaded-1)
+00E203  2  9D 01 01             sta $0101,x
+00E206  2  A9 E2                lda #>(engine_loaded-1)
+00E208  2  9D 02 01             sta $0102,x
+00E20B  2  A2 30                ldx #'0'
+00E20D  2  A0 32                ldy #'2'
+00E20F  2  4C 20 01             jmp $0120
+00E212  2               
+00E212  2               engine_loaded:
+00E212  2  A9 00                lda #0
+00E214  2  8D A2 E2             sta engine_copy_segment
+00E217  2               engine_copy_setup:
+00E217  2  AE A2 E2             ldx engine_copy_segment
+00E21A  2  BD A5 E2             lda engine_sources_lo,x
+00E21D  2  8D 41 E2             sta engine_copy_read+1
+00E220  2  BD A8 E2             lda engine_sources_hi,x
+00E223  2  8D 42 E2             sta engine_copy_read+2
+00E226  2  BD AB E2             lda engine_destinations_lo,x
+00E229  2  8D 44 E2             sta engine_copy_write+1
+00E22C  2  BD AE E2             lda engine_destinations_hi,x
+00E22F  2  8D 45 E2             sta engine_copy_write+2
+00E232  2  BD B1 E2             lda engine_lengths_lo,x
+00E235  2  8D A3 E2             sta engine_left_lo
+00E238  2  BD B4 E2             lda engine_lengths_hi,x
+00E23B  2  8D A4 E2             sta engine_left_hi
+00E23E  2  A0 00                ldy #0
+00E240  2               engine_copy_read:
+00E240  2  B9 FF FF             lda $ffff,y
+00E243  2               engine_copy_write:
+00E243  2  99 FF FF             sta $ffff,y
+00E246  2  C8                   iny
+00E247  2  D0 06                bne engine_copy_no_wrap
+00E249  2  EE 42 E2             inc engine_copy_read+2
+00E24C  2  EE 45 E2             inc engine_copy_write+2
+00E24F  2               engine_copy_no_wrap:
+00E24F  2  CE A3 E2             dec engine_left_lo
+00E252  2  D0 EC                bne engine_copy_read
+00E254  2  CE A4 E2             dec engine_left_hi
+00E257  2  D0 E7                bne engine_copy_read
+00E259  2  EE A2 E2             inc engine_copy_segment
+00E25C  2  AD A2 E2             lda engine_copy_segment
+00E25F  2  C9 03                cmp #3
+00E261  2  90 B4                bcc engine_copy_setup
+00E263  2               
+00E263  2                       ; Restore the exact original BASE bytes in temporary A000..C1F6.
+00E263  2                       ; The whole 8695-byte region was checked to repeat 13 0B 19.
+00E263  2  A9 00                lda #<ENGINE_RESTORE_START
+00E265  2  8D 7F E2             sta engine_restore_write+1
+00E268  2  A9 A0                lda #>ENGINE_RESTORE_START
+00E26A  2  8D 80 E2             sta engine_restore_write+2
+00E26D  2  A9 F7                lda #<ENGINE_RESTORE_SIZE
+00E26F  2  8D A3 E2             sta engine_left_lo
+00E272  2  A9 22                lda #>(ENGINE_RESTORE_SIZE+$ff)
+00E274  2  8D A4 E2             sta engine_left_hi
+00E277  2  A2 00                ldx #0
+00E279  2  A0 00                ldy #0
+00E27B  2               engine_restore_read:
+00E27B  2  BD B7 E2             lda engine_restore_pattern,x
+00E27E  2               engine_restore_write:
+00E27E  2  99 FF FF             sta $ffff,y
+00E281  2  E8                   inx
+00E282  2  E0 03                cpx #3
+00E284  2  90 02                bcc engine_restore_index_ready
+00E286  2  A2 00                ldx #0
+00E288  2               engine_restore_index_ready:
+00E288  2  C8                   iny
+00E289  2  D0 03                bne engine_restore_no_wrap
+00E28B  2  EE 80 E2             inc engine_restore_write+2
+00E28E  2               engine_restore_no_wrap:
+00E28E  2  CE A3 E2             dec engine_left_lo
+00E291  2  D0 E8                bne engine_restore_read
+00E293  2  CE A4 E2             dec engine_left_hi
+00E296  2  D0 E3                bne engine_restore_read
+00E298  2               
+00E298  2               engine_group_return:
+00E298  2  A2 FF                ldx #$ff
+00E29A  2  A0 FF                ldy #$ff
+00E29C  2  A9 80                lda #$80
+00E29E  2  38                   sec
+00E29F  2  4C CA 1C             jmp ENGINE_ORIGINAL_RESUME
+00E2A2  2               
+00E2A2  2  00           engine_copy_segment: .byte 0
+00E2A3  2  00           engine_left_lo: .byte 0
+00E2A4  2  00           engine_left_hi: .byte 0
+00E2A5  2  00 FF F9     engine_sources_lo: .byte <ENGINE_STAGE_0, <ENGINE_STAGE_3, <ENGINE_STAGE_1
+00E2A8  2  A0 B1 BC     engine_sources_hi: .byte >ENGINE_STAGE_0, >ENGINE_STAGE_3, >ENGINE_STAGE_1
+00E2AB  2  00 06 00     engine_destinations_lo: .byte <ENGINE_FINAL_0, <ENGINE_FINAL_3, <ENGINE_FINAL_1
+00E2AE  2  30 05 FB     engine_destinations_hi: .byte >ENGINE_FINAL_0, >ENGINE_FINAL_3, >ENGINE_FINAL_1
+00E2B1  2  FF FA FE     engine_lengths_lo: .byte <ENGINE_SIZE_0, <ENGINE_SIZE_3, <ENGINE_SIZE_1
+00E2B4  2               ; DEC-low first, so a partial first page requires ceil(length/256).
+00E2B4  2  12 0B 05     engine_lengths_hi: .byte >(ENGINE_SIZE_0+$ff), >(ENGINE_SIZE_3+$ff), >(ENGINE_SIZE_1+$ff)
+00E2B7  2  13 0B 19     engine_restore_pattern: .byte $13,$0b,$19
+00E2BA  2               engine_group_end:
+00E2BA  2               .assert engine_group_start = ENGINE_GROUP_ENTRY, lderror, "Helper start changed"
+00E2BA  2               .assert engine_group_end <= ENGINE_GROUP_LIMIT, lderror, "Helper exceeds staged E000..E3FF image"
+00E2BA  2               
+00E2BA  1               

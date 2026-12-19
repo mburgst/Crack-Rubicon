@@ -1,0 +1,123 @@
+{
+  "source_build": 15,
+  "copied_source_files": [
+    {
+      "path": "build.py",
+      "build15_sha256": "a5cfd97a9b38d53dfc1b62629ed219ed89d49aab21bc46c56a20374803039ec6"
+    },
+    {
+      "path": "adapter.s",
+      "build15_sha256": "aafc2ed1a31781e695de9701c89269af9d9a743b4d5f3cd3319f68db6fa35bf9"
+    },
+    {
+      "path": "stage2.s",
+      "build15_sha256": "eb1d7093c0db4a9580d522405213b08d52ce497183f8459020f30b1ae717619c"
+    },
+    {
+      "path": "boot.s",
+      "build15_sha256": "630ab9c0581ad91be295cbe4684e829ae2be6d2903d616c628960d6271442693"
+    },
+    {
+      "path": "trainer_config.inc",
+      "build15_sha256": "1f3b9959cc04a4ef2cd71778df1a471f1e33f3c1747f5409067d59789d942f40"
+    },
+    {
+      "path": "engine_group.s",
+      "build15_sha256": "09d013c2ed6f4875b64a720fe6becca041c10ed86dfdb59b011c2ec2f499facf"
+    },
+    {
+      "path": "entry_reference/entry_ram.bin",
+      "build15_sha256": "7869a285ea61c2fef60b9ec86beaf45c6371ed80c86d826c77df971b2c33e9b9"
+    },
+    {
+      "path": "diskchange/base_patches.json",
+      "build15_sha256": "5ef70d9487978e3cdcecea4db935e38782e35834e977ea85a7b170d1b4423508"
+    },
+    {
+      "path": "disc_a_packing/engine_group.s",
+      "build15_sha256": "706f2a19cd3b53c8fabc2d8a1da29ca6d88379316aae42137ed9812497e7ec2d"
+    },
+    {
+      "path": "disc_a_packing/engine_group_layout.inc",
+      "build15_sha256": "7e6e8a08bef0aca0188ace7bb3ab715bb4def092146f24aeee3922fcde1aa6c8"
+    },
+    {
+      "path": "disc_a_packing/engine_base_patches.json",
+      "build15_sha256": "27ee17cfb01b5a4b254aee2f079cff880b3c506802b5df124a4ccf0ad3c1c6fe"
+    },
+    {
+      "path": "keyboard_skip/hotkeys_core.s",
+      "build15_sha256": "1894f70e0b555677abf65bf20339ce4776b1cc534f82ed8095c63cac1fd3a4f8"
+    },
+    {
+      "path": "invulnerability/invulnerability.s",
+      "build15_sha256": "92d689ec1b944e2190608b73fb1b38f409c59d0c3f510dda7c498f8199eef555"
+    },
+    {
+      "path": "invulnerability/patch_sites.json",
+      "build15_sha256": "a50aa2a00c5023726c96a10ddccf55ae1b99bf3703df82e1b4f43fb2e474debf"
+    },
+    {
+      "path": "docs/build_docs.py",
+      "build15_sha256": "2b9fec330de94cc639facc64d531057a428d3b4706409059866923f228b810d7"
+    },
+    {
+      "path": "docs/docs_viewer.s",
+      "build15_sha256": "c2e7c411e5b876e5d4afb1373f274ec0999cb9e3b3d8e56997be76372f142d22"
+    },
+    {
+      "path": "docs/docs_bootstrap.s",
+      "build15_sha256": "0000dbe27bff42c3f77a4e81ed9abaa8a8705dc927820cce85e87e65ff3e94f8"
+    },
+    {
+      "path": "docs/viewer_pages.json",
+      "build15_sha256": "65c384910b43dd1a9c751c988f2c345494ede511cf5fe5695902a11251fddb37"
+    }
+  ],
+  "baseline_images": {
+    "A": {
+      "image": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/build/rubicon_a_candidate.d64",
+      "sha256": "29aadf6b855c72844785e7552f266f84ce2aadbdef6f163c734453150980b6f2",
+      "tracks": 35,
+      "bytes": 174848,
+      "files": 5,
+      "used_blocks": 131,
+      "free_blocks": 533
+    },
+    "B": {
+      "image": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/build/rubicon_b_candidate.d64",
+      "sha256": "38fb978b32704fec31125e625e143b1645856e59cc409bfcf88528d8f767229f",
+      "tracks": 35,
+      "bytes": 174848,
+      "files": 51,
+      "used_blocks": 594,
+      "free_blocks": 70
+    }
+  },
+  "baseline_hotkeys": {
+    "segment": "s2_05_segment_01_1000_12fb.bin",
+    "start": 4859,
+    "end_exclusive": 5177,
+    "bytes": 318,
+    "sha256": "09f3c21223e5cde9becd19b80cade9295e9572dda70120063e18bd8a01dec662",
+    "symbols": {
+      "current_keys": 4861,
+      "d2_body_guard": 5119,
+      "d2_pit_guard": 5092,
+      "e2_grab_guard": 5133,
+      "e2_timer_guard": 5148,
+      "hotkeys_end": 5065,
+      "hotkeys_scan": 4864,
+      "hotkeys_start": 4859,
+      "invulnerability_end": 5177,
+      "invulnerability_filter": 5065,
+      "invulnerability_start": 5065,
+      "invulnerable_flag": 4859,
+      "pressed_edges": 4862,
+      "previous_keys": 4860,
+      "skip_pending": 4863
+    },
+    "purpose": "Edge-triggered LEFT ARROW/F1/F3 and flag-controlled hazard guards",
+    "additional_disk_files": 0
+  }
+}

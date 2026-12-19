@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "address": 7367,
+      "before": "20 20 01",
+      "after": "20 00 e2",
+      "reason": "Group logical02 into one ordinary Dali file 02-0 at 8000..C1F7. The E200 helper redirects the existing call's return frame through an IRQ-safe scatter copy and then resumes at original1CCA with the original stack depth and loader ABI. The helper restores temporary A000..C1F7 bytes after copying; IRQ vector FFFE/FFFF and title music remain untouched."
+    }
+  ]
+}

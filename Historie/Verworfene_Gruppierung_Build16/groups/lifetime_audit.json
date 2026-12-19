@@ -1,0 +1,290 @@
+{
+  "scope": "Original bytes plus read-only inspection of existing own Build15 snapshots; no new native execution.",
+  "sources": [
+    {
+      "filename": "s1_02_segment_03_0506_1000.bin",
+      "start": 1286,
+      "end_exclusive": 4096,
+      "sha256": "0b9c9d8c42fd7a87a3b3e8388958556cd12eddfa80ce221729433bccd52f2063"
+    },
+    {
+      "filename": "s2_06_segment_01_1800_1b3e.bin",
+      "start": 6144,
+      "end_exclusive": 6974,
+      "sha256": "6fe20292ce826e55ccb2fb1bc28f0b30a06aceb2d26da0d97094ff18d76d6a8e"
+    },
+    {
+      "filename": "s1_02_segment_01_fb00_fffe.bin",
+      "start": 64256,
+      "end_exclusive": 65534,
+      "sha256": "383a804f81f7b37e006d3c421aaa06aab4b9449457e1342f05a7e65efe937619"
+    },
+    {
+      "filename": "s2_06_segment_00_e000_ec73.bin",
+      "start": 57344,
+      "end_exclusive": 60531,
+      "sha256": "0c90d31456be81e85a201a1591896521ded45b340dd0303e38631036aeae105a"
+    }
+  ],
+  "wrapper_callsite": {
+    "source": {
+      "filename": "s2_06_segment_01_1800_1b3e.bin",
+      "start": 6144,
+      "end_exclusive": 6974,
+      "sha256": "6fe20292ce826e55ccb2fb1bc28f0b30a06aceb2d26da0d97094ff18d76d6a8e"
+    },
+    "address": 6328,
+    "expected": "20 20 01",
+    "proposal": "20 39 14",
+    "original_continuation": 6331,
+    "initial05_call": 6316,
+    "condition": "CFE9==0 for each new game",
+    "availability": "05-1 precedes first A1; persistent common region survives B1..E1.",
+    "requires_new_05_1_payload": true
+  },
+  "active_transition": {
+    "code_start": 6144,
+    "code_end_exclusive": 6974,
+    "irq_entries": [
+      6361,
+      6540,
+      6724
+    ],
+    "music_start": 57344,
+    "music_end_exclusive": 60531,
+    "fixed_render_support_start": 64256,
+    "music_callsite": 6743,
+    "i_during_x1": 0,
+    "original_sei_before_x2": 6333,
+    "x2_jmp_loader": 6358,
+    "x2_prepared_return": 1307
+  },
+  "mini_staging": {
+    "start": 5632,
+    "max_end_exclusive": 6031,
+    "life_start": "Inside A1/C1 file loading after transition$1800 initialized its own IRQ.",
+    "life_end": "Scatter after logical X1 completes; following A2/C2 naturally overwrites staging with IRQ disabled.",
+    "does_not_touch_active_transition_code_music_or_common_hotkeys": true
+  },
+  "transition_swap_ranges": [
+    {
+      "a_start": 7616,
+      "a_end_exclusive": 9280,
+      "b_start": 53248,
+      "b_end_exclusive": 54912
+    },
+    {
+      "a_start": 7040,
+      "a_end_exclusive": 7616,
+      "b_start": 52608,
+      "b_end_exclusive": 53184
+    },
+    {
+      "a_start": 9280,
+      "a_end_exclusive": 12352,
+      "b_start": 49152,
+      "b_end_exclusive": 52224
+    }
+  ],
+  "transition_low_gap": {
+    "start": 6974,
+    "end_exclusive": 7040,
+    "bytes": 66,
+    "known_code_or_swap_reads": false,
+    "reason": "New code ends RTS$1B3D; next asset starts$1B80. All three original swap intervals exclude this gap. Old level callback is replaced by common$0E43 before transition loading."
+  },
+  "music_bounded_control_flow": {
+    "instruction_count": 712,
+    "external_direct_calls": [],
+    "indirect_jumps": [],
+    "absolute_or_indexed_base_references_near_new_code_and_staging": [],
+    "external_data_bases_below_e000": [
+      54272,
+      54273,
+      54274,
+      54275,
+      54276,
+      54277,
+      54278,
+      54283,
+      54290,
+      54294,
+      54295,
+      54296
+    ],
+    "limit": "Static direct control-flow, not a complete proof of every self-modified data operand. Original sequence pointers shown at E201..E221 are formed from tables plus baseE000."
+  },
+  "common6000_must_not_be_filled_from_static05": [
+    {
+      "source": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/090_refill_rendered.vsf",
+      "sha256": "4393298c05b3e59d17e2c2c72200f8fadad0c707b640a73c1d78ec9564b5d186",
+      "common05_static_bytes_equal": false,
+      "differing_bytes": 1334,
+      "first_differences": [
+        24856,
+        24857,
+        24858,
+        24859,
+        24860,
+        24861,
+        24862,
+        24863,
+        24864,
+        24865,
+        24866,
+        24867
+      ],
+      "last_differences": [
+        26547,
+        26548,
+        26549,
+        26550,
+        26551,
+        26552,
+        26553,
+        26554,
+        26555,
+        26556,
+        26557,
+        26558
+      ]
+    },
+    {
+      "source": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/130_level2_held_arrow_no_reskip.vsf",
+      "sha256": "4d0c08d06bf963564f23f9b9a764f2bd37e671566219da394640fe05ecfab489",
+      "common05_static_bytes_equal": false,
+      "differing_bytes": 1334,
+      "first_differences": [
+        24856,
+        24857,
+        24858,
+        24859,
+        24860,
+        24861,
+        24862,
+        24863,
+        24864,
+        24865,
+        24866,
+        24867
+      ],
+      "last_differences": [
+        26547,
+        26548,
+        26549,
+        26550,
+        26551,
+        26552,
+        26553,
+        26554,
+        26555,
+        26556,
+        26557,
+        26558
+      ]
+    },
+    {
+      "source": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/170_level3_held_arrow_no_reskip.vsf",
+      "sha256": "8c800834ccb7c9b3ab998cf466adfc6f78f6247015b5cdaa0ee1dabceaf98bcf",
+      "common05_static_bytes_equal": false,
+      "differing_bytes": 1334,
+      "first_differences": [
+        24856,
+        24857,
+        24858,
+        24859,
+        24860,
+        24861,
+        24862,
+        24863,
+        24864,
+        24865,
+        24866,
+        24867
+      ],
+      "last_differences": [
+        26547,
+        26548,
+        26549,
+        26550,
+        26551,
+        26552,
+        26553,
+        26554,
+        26555,
+        26556,
+        26557,
+        26558
+      ]
+    },
+    {
+      "source": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/210_level4_held_arrow_no_reskip.vsf",
+      "sha256": "ee948f70a47d14e4dfa28e00d05274a8593c3ee4bf5072c6883f53a35ea66064",
+      "common05_static_bytes_equal": false,
+      "differing_bytes": 1334,
+      "first_differences": [
+        24856,
+        24857,
+        24858,
+        24859,
+        24860,
+        24861,
+        24862,
+        24863,
+        24864,
+        24865,
+        24866,
+        24867
+      ],
+      "last_differences": [
+        26547,
+        26548,
+        26549,
+        26550,
+        26551,
+        26552,
+        26553,
+        26554,
+        26555,
+        26556,
+        26557,
+        26558
+      ]
+    },
+    {
+      "source": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_hotkeys/hotkey_native15/250_level5_held_arrow_no_reskip.vsf",
+      "sha256": "d3008a1a63c28f1028a748e68e06b861cfebacf537f22de42ee33821c544c488",
+      "common05_static_bytes_equal": false,
+      "differing_bytes": 1368,
+      "first_differences": [
+        24856,
+        24857,
+        24858,
+        24859,
+        24860,
+        24861,
+        24862,
+        24863,
+        24864,
+        24865,
+        24866,
+        24867
+      ],
+      "last_differences": [
+        26548,
+        26549,
+        26550,
+        26551,
+        26552,
+        26553,
+        26554,
+        26555,
+        26556,
+        26557,
+        26558,
+        26559
+      ]
+    }
+  ],
+  "native_tests_performed": false
+}

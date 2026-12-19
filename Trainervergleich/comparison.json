@@ -1,0 +1,141 @@
+{
+  "status": "menu_comparison_complete_for_five_listed_releases",
+  "research_boundary": "Only trainer menus and release metadata. No protection articles or foreign crack implementation used. Search results included unwanted protection snippets; those pages were not opened.",
+  "foreign_game_code_compared": false,
+  "rows": [
+    {
+      "release_id": 159109,
+      "release_url": "https://csdb.dk/release/?id=159109",
+      "release_name": "Rubicon +4DGH",
+      "group": "Hokuto Force",
+      "year": 2017,
+      "medium": "Tape",
+      "menu_evidence": "159109_frame_03.png",
+      "menu_sha256": "9f955e1ac1873d59de566e146d2bab8e41038cf602d8775b3ae656ab676ccb1d",
+      "observed_options": [
+        "unlimited_lives",
+        "unlimited_energy",
+        "guaranteed_jetpack_in_level_1",
+        "level_skip_key_c"
+      ],
+      "observed_extras": [
+        "highscore_saver"
+      ],
+      "scope": "Options visually read from the published menu image. Their implementation was not examined and their full runtime behavior was not tested."
+    },
+    {
+      "release_id": 159134,
+      "release_url": "https://csdb.dk/release/?id=159134",
+      "release_name": "Rubicon +4DGHF",
+      "group": "Hokuto Force",
+      "year": 2017,
+      "menu_evidence": "159134_frame_03.png",
+      "menu_sha256": "ea8373cea66b32b0bd86fdc509bb27cd3958410f452c321153915e9d46d43009",
+      "observed_options": [
+        "unlimited_lives",
+        "unlimited_energy",
+        "guaranteed_jetpack_in_level_1",
+        "level_skip_key_c"
+      ],
+      "observed_extras": [
+        "highscore_saver"
+      ],
+      "scope": "Options visually read from the published menu image. Their implementation was not examined and their full runtime behavior was not tested."
+    },
+    {
+      "release_id": 164565,
+      "release_url": "https://csdb.dk/release/?id=164565",
+      "release_name": "Rubicon +4DGHF",
+      "group": "Hokuto Force",
+      "year": 2018,
+      "menu_evidence": "164565_frame_03.png",
+      "menu_sha256": "29afb34a99a79f3ca79f3be304304383d9de237d8e8b4596056b80bd26d4f55f",
+      "observed_options": [
+        "unlimited_lives",
+        "unlimited_energy",
+        "guaranteed_jetpack_in_level_1",
+        "level_skip_key_c"
+      ],
+      "observed_extras": [
+        "highscore_saver"
+      ],
+      "scope": "Options visually read from the published menu image. Their implementation was not examined and their full runtime behavior was not tested."
+    },
+    {
+      "release_id": 215972,
+      "release_url": "https://csdb.dk/release/?id=215972",
+      "release_name": "Rubicon +2F",
+      "group": "Genesis Project / North East Importers / Triumwyrat",
+      "year": 1991,
+      "medium": "Disk",
+      "menu_evidence": "215972_frame_05.png",
+      "observed_options": [
+        "unlimited_lives",
+        "unlimited_energy"
+      ],
+      "scope": "Both trainer questions observed in the running release using actual emulated SPACE and N keys. Only menu behavior and displayed text inspected; no game/crack implementation comparison.",
+      "runtime_menu_evidence": "215972_menu/trainer_question_2.png",
+      "runtime_menu_sha256": "624f8d7de6c2ae7b17977c116f95415134f730d99fab742206fad3c7c7b3bbb2"
+    },
+    {
+      "release_id": 6706,
+      "release_url": "https://csdb.dk/release/?id=6706",
+      "release_name": "Rubicon +2F",
+      "group": "Genesis Project / North East Importers",
+      "year": 1991,
+      "medium": "Disk",
+      "observed_options": [
+        "unlimited_lives",
+        "unlimited_energy"
+      ],
+      "scope": "Both trainer questions observed in the running release using actual emulated SPACE and N keys. Only menu behavior and displayed text inspected; no game/crack implementation comparison.",
+      "runtime_menu_evidence": "6706_menu/physical_keyboard/trainer_question_2.png",
+      "runtime_menu_sha256": "624f8d7de6c2ae7b17977c116f95415134f730d99fab742206fad3c7c7b3bbb2"
+    }
+  ],
+  "own_original_code_audits": [
+    "../integration/gameplay_telemetry/static_health/README.md",
+    "../integration/trainer_audit/static_weapons/README.md"
+  ],
+  "trainer_implemented": true,
+  "suggested_options": [
+    {
+      "name": "Unendliche Leben",
+      "basis": "Vorhandenes Originalflag $0504; unveränderte Lebensroutine und deren Prüfsumme nutzen.",
+      "status": "Implemented as an optional menu selection; native first-level effect confirmed"
+    },
+    {
+      "name": "Unendliche Energie",
+      "basis": "Schadensverarbeitung $0724..$0766 gezielt beeinflussen; $33 nicht global einfrieren, da als Pointer wiederverwendet. Direkte Todesursachen $37 gesondert behandeln.",
+      "status": "Implemented as an optional menu selection; native first-level effect confirmed"
+    },
+    {
+      "name": "Jetpack in Level 1 garantiert verfügbar",
+      "basis": "Belohnung beim Übergang aus Phase3 gezielt freigeben, natürliche Aufnahme und Flugsteuerung beibehalten; Zähler nicht dauerhaft auf0 einfrieren.",
+      "status": "Implemented as an optional menu selection; native first-level effect confirmed"
+    }
+  ],
+  "not_recommended_without_further_evidence": [
+    {
+      "name": "Unendliche Munition",
+      "reason": "Kein Munitionsvorrat in den untersuchten normalen/geladenen Schusspfaden gefunden."
+    },
+    {
+      "name": "Globales Dauerfeuer",
+      "reason": "Spätere Waffen laden bei gehaltenem Feuer und schießen beim Loslassen; globale Pulse würden diese Mechanik ändern."
+    }
+  ],
+  "verification_rule": "Full-playthrough claim remains pending; trainer effects must be tested separately from trainer-off progression.",
+  "own_trainer_native_results": {
+    "menu_all_off": "../integration_trainers/startup07_off/result.json",
+    "menu_all_on": "../integration_trainers/startup07_all/result.json",
+    "energy_hit": "../integration_trainers/energy_effect02/result.json",
+    "life_off_vs_on": "../integration_trainers/life_effect/result.json",
+    "jetpack_pickup": "../integration_trainers/jetpack_effect/summary.json"
+  },
+  "implementation": {
+    "source_directory": "../integration_trainers",
+    "default_flags": 0,
+    "runtime_scope": "All three options have a separate native first-level effect proof. Full-game validation remains in progress."
+  }
+}

@@ -1,0 +1,43 @@
+{"command": "break exec $08f0", "response": "BREAK: 1  C:$08f0  (Stop on exec)\n(C:$fd6e) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:eeb2  60          RTS            - A:9E X:01 Y:01 SP:f3 NV-B.I..    4111430\n(C:$eeb2) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;eeb2 9e 01 01 f3 2f 37 11110100 052 050    4111430\n(C:$eeb2) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:ee60  D0 F8       BNE $EE5A      - A:87 X:F1 Y:00 SP:f5 ..-..IZC    7645730\n(C:$ee60) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;ee60 87 f1 00 f5 2f 37 00100111 304 050    7645730\n(C:$ee60) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:f507  4A          LSR A          - A:00 X:59 Y:00 SP:f7 ..-...Z.   11123783\n(C:$f507) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;f507 00 59 00 f7 2f 37 00100010 287 062   11123783\n(C:$f507) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:ee5d  CD 00 DD    CMP $DD00      - A:07 X:B9 Y:00 SP:f5 ..-..I.C   14601761\n(C:$ee5d) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;ee5d 07 b9 00 f5 2f 37 00100101 269 062   14601761\n(C:$ee5d) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:ee6a  CD 00 DD    CMP $DD00      - A:47 X:25 Y:00 SP:f5 ..-..I..   18063109\n(C:$ee6a) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;ee6a 47 25 00 f5 2f 37 00100100 300 001   18063109\n(C:$ee6a) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:ee63  10 F5       BPL $EE5A      - A:0E X:CF Y:00 SP:f5 ..-..I.C   21541399\n(C:$ee63) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;ee63 0e cf 00 f5 2f 37 00100101 286 061   21541399\n(C:$ee63) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n#1 (Stop on  exec 08f0)  284/$11c,  27/$1b\n.C:08f0  20 E4 FF    JSR $FFE4      - A:00 X:81 Y:BF SP:fd ..-...Z.   23899959\n(C:$08f0) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;08f0 00 81 bf fd 2f 37 00100010 284 027   23899959\n(C:$08f0) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;08f0 00 81 bf fd 2f 37 00100010 284 027   23899959\n(C:$08f0) "}
+{"command": "dump \"/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/playthrough16_native/000_trainer_menu.vsf\"", "response": "(C:$08f0) "}
+{"command": "screenshot \"/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/playthrough16_native/000_trainer_menu.png\" 2", "response": "(C:$08f0) "}
+{"command": "delete 1", "response": "(C:$08f0) "}
+{"command": "m $09f2 $09f2", "response": ">C:09f2  00                                                   @\n(C:$09f3) "}
+{"command": "input_mask 0", "response": "{\"pressed_mask\": 0, \"changed_module\": \"JOYSTICK0\", \"all_other_snapshot_bytes_equal\": true, \"cpu_registers_and_time_equal\": true}"}
+{"command": "keyboard_keys", "response": "{\"keys\": [[7, 4]], \"all_other_snapshot_bytes_equal\": true, \"cpu_registers_and_time_equal\": true}"}
+{"command": "z $c350", "response": "Stepping through the next 50000 instruction(s).\n.C:edab  58          CLI            - A:2E X:00 Y:06 SP:ed ..-..I..   24060200\n(C:$edab) "}
+{"command": "keyboard_keys", "response": "{\"keys\": [], \"all_other_snapshot_bytes_equal\": true, \"cpu_registers_and_time_equal\": true}"}
+{"command": "break exec $1c71", "response": "BREAK: 1  C:$1c71  (Stop on exec)\n(C:$edab) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:02b1  B0 EE       BCS $02A1      - A:04 X:37 Y:00 SP:17 ..-B.IZC   27183002\n(C:$02b1) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;02b1 04 37 00 17 2f 35 00110111 292 014   27183002\n(C:$02b1) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n#1 (Stop on  exec 1c71)  307/$133,  33/$21\n.C:1c71  78          SEI            - A:1A X:0F Y:52 SP:1b ..-B.I.C   29424750\n(C:$1c71) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;1c71 1a 0f 52 1b 2f 35 00110101 307 033   29424750\n(C:$1c71) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;1c71 1a 0f 52 1b 2f 35 00110101 307 033   29424750\n(C:$1c71) "}
+{"command": "dump \"/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/playthrough16_native/010_original_game_entry.vsf\"", "response": "(C:$1c71) "}
+{"command": "screenshot \"/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/playthrough16_native/010_original_game_entry.png\" 2", "response": "(C:$1c71) "}
+{"command": "delete 1", "response": "(C:$1c71) "}
+{"command": "break exec $1dd4", "response": "BREAK: 1  C:$1dd4  (Stop on exec)\n(C:$1c71) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:0145  2C 00 DD    BIT $DD00      - A:FE X:37 Y:00 SP:0e N.-.....   32780004\n(C:$0145) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;0145 fe 37 00 0e 2f 35 10100000 213 033   32780004\n(C:$0145) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n#1 (Stop on  exec 1dd4)  128/$080,  18/$12\n.C:1dd4  4C 07 05    JMP $0507      - A:00 X:00 Y:00 SP:1b ..-...ZC   35270946\n(C:$1dd4) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;1dd4 00 00 00 1b 2f 35 00100011 128 018   35270946\n(C:$1dd4) "}
+{"command": "delete 1", "response": "(C:$1dd4) "}
+{"command": "z $f4240", "response": "Stepping through the next 1000000 instruction(s).\n.C:02ad  E5 71       SBC $71        - A:C4 X:02 Y:00 SP:10 N.-.....   38630691\n(C:$02ad) "}
+{"command": "r", "response": "  ADDR A  X  Y  SP 00 01 NV-BDIZC LIN CYC  STOPWATCH\n.;02ad c4 02 00 10 2f 35 10100000 105 036   38630691\n(C:$02ad) "}
+{"command": "dump \"/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/playthrough16_native/020_waiting_for_side_b.vsf\"", "response": "(C:$02ad) "}
+{"command": "screenshot \"/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/playthrough16_native/020_waiting_for_side_b.png\" 2", "response": "(C:$02ad) "}

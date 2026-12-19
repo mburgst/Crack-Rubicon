@@ -1,0 +1,15 @@
+{
+  "release": "Krill loader repository revision 194",
+  "source_url": "https://csdb.dk/getinternalfile.php/238373/loader-v194.zip",
+  "release_page": "https://csdb.dk/release/?id=226124&show=notes",
+  "fixes_url": "https://csdb.dk/release/?id=226124&show=goof",
+  "retrieved_date": "2026-11-28",
+  "archive_sha256": "c273980bb81eb5b16e6163869cec147fc76e27bdba6d03e8a3438b8251aa00f1",
+  "patches": [
+    "2022-12-26 Makefile portability (Krill)",
+    "2024-08-05 1541 cache TEMP relocation (Krill)",
+    "2024-11-13 1541 track-step branch (Krill)",
+    "2026-11-05 1571 side-change seek (Lord Crass)"
+  ],
+  "note": "No Rubicon protection or cracking material researched. These are generic loader maintenance fixes. Emulator integration is not yet verified."
+}

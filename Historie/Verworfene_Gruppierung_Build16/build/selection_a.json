@@ -1,0 +1,37 @@
+{
+  "disk_name": "RUBICON A",
+  "disk_id": "RU",
+  "scope": "Integration candidate; not yet a verified full crack",
+  "files": [
+    {
+      "name": "RUBICON",
+      "type": "PRG",
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/RUBICON.prg",
+      "sha256": "3f30e29f444095d38406f77f0ecf964e6e17174d26b90610817d181b757d7788"
+    },
+    {
+      "name": "BASE",
+      "type": "PRG",
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/BASE.lz",
+      "sha256": "056e6fd140a94beba552d00e631241b7accb36d01c35a17b339c6471f9362d76"
+    },
+    {
+      "name": "DOCS",
+      "type": "PRG",
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/docs/build/DOCS.prg",
+      "sha256": "b0cf8435d2705d0e0d4afcb1220ba997b4fc3e7a52e48535cb4cc68f1d5dc50a"
+    },
+    {
+      "name": "01-0",
+      "type": "PRG",
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/dali_capacity/packed_segments/s1_01_segment_00_5818_7f40.lz",
+      "sha256": "e54355644ef75926a1a1f1365571c9f689618633ad6b91f2c3ab0ecc064ea152"
+    },
+    {
+      "name": "02-0",
+      "type": "PRG",
+      "path": "/workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/build/ENGINE.lz",
+      "sha256": "3e96a6ef2d3f59a3062f3ffd1ea680569cba52e755084fed6c6140f2c690d62c"
+    }
+  ]
+}

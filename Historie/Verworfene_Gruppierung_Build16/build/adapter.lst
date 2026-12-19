@@ -1,0 +1,112 @@
+ca65 V2.18 - Debian 2.19-2
+Main file   : /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/adapter.s
+Current file: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/adapter.s
+
+000000r 1               .setcpu "6502"
+000000r 1               .include "trainer_config.inc"
+000000r 2               TRAINER_FLAGS = $03b9
+000000r 2               TRAINER_LIVES = $01
+000000r 2               TRAINER_JETPACK = $40
+000000r 2               TRAINER_ENERGY = $80
+000000r 2               
+000000r 1               .segment "CODE"
+000000r 1               .org $031c
+00031C  1               .export adapter, adapter_end, filename, remaining, retry_load, loaded_segment
+00031C  1               .export apply_trainers, patch_jetpack, energy_patch, energy_patch_end
+00031C  1               .export restore7e, restore7f, code_end, counts, trainer_flags
+00031C  1               
+00031C  1               ; X/Y are the original two ASCII selector characters. Every option loads
+00031C  1               ; the same normal visible PRGs. Trainer flags do not select duplicate files.
+00031C  1               adapter:
+00031C  1  8E 98 03         stx filename
+00031F  1  8C 99 03         sty filename+1
+000322  1  08               php
+000323  1  A5 7E            lda $7e
+000325  1  8D 88 03         sta restore7e+1
+000328  1  A5 7F            lda $7f
+00032A  1  8D 8C 03         sta restore7f+1
+00032D  1  8A               txa
+00032E  1  49 30            eor #$30
+000330  1  F0 05            beq base_ready
+000332  1  8A               txa
+000333  1  38               sec
+000334  1  E9 3D            sbc #$3d
+000336  1  0A               asl
+000337  1               base_ready:
+000337  1  8D 40 03         sta addbase+1
+00033A  1  98               tya
+00033B  1  38               sec
+00033C  1  E9 31            sbc #$31
+00033E  1  18               clc
+00033F  1               addbase:
+00033F  1  69 00            adc #0
+000341  1  AA               tax
+000342  1  BD 9E 03         lda counts,x
+000345  1  8D 9D 03         sta remaining
+000348  1  A9 30            lda #'0'
+00034A  1  8D 9B 03         sta filename+3
+00034D  1               retry_load:
+00034D  1                   ; Krill owns the serial bits through DDRA. Preserve the VIC bank.
+00034D  1  AD 00 DD         lda $dd00
+000350  1  29 03            and #$03
+000352  1  8D 00 DD         sta $dd00
+000355  1  A2 98            ldx #<filename
+000357  1  A0 03            ldy #>filename
+000359  1  20 23 01         jsr $0123
+00035C  1  B0 EF            bcs retry_load
+00035E  1               loaded_segment:
+00035E  1  EE 9B 03         inc filename+3
+000361  1  CE 9D 03         dec remaining
+000364  1  AD 9D 03         lda remaining
+000367  1  29 0F            and #$0f
+000369  1  D0 E2            bne retry_load
+00036B  1               apply_trainers:
+00036B  1                   ; At this point the low nibble is zero. Only logical02 retains $80,
+00036B  1                   ; only A2 retains $40; ordinary selectors retain zero. No new stack use.
+00036B  1  AD 9D 03         lda remaining
+00036E  1  2D B9 03         and TRAINER_FLAGS
+000371  1  F0 14            beq restore7e
+000373  1  10 0D            bpl patch_jetpack
+000375  1  A2 08            ldx #8
+000377  1               copy_energy:
+000377  1  BD B0 03         lda energy_patch,x
+00037A  1                   ; Logical02 is one contiguous engine group. Its $0506 segment is
+00037A  1                   ; staged at $b1ff and scattered only after this adapter returns.
+00037A  1  9D 2F B4         sta $b42f,x
+00037D  1  CA               dex
+00037E  1  10 F7            bpl copy_energy
+000380  1  30 05            bmi restore7e
+000382  1               patch_jetpack:
+000382  1  A9 DA            lda #$da
+000384  1  8D 3B 25         sta $253b
+000387  1               restore7e:
+000387  1  A9 00            lda #0
+000389  1  85 7E            sta $7e
+00038B  1               restore7f:
+00038B  1  A9 00            lda #0
+00038D  1  85 7F            sta $7f
+00038F  1  28               plp
+000390  1  A2 FF            ldx #$ff
+000392  1  A0 FF            ldy #$ff
+000394  1  A9 80            lda #$80
+000396  1  38               sec
+000397  1  60               rts
+000398  1               code_end:
+000398  1  30 31 2D 30  filename: .byte "01-0",0
+00039C  1  00           
+00039D  1  00           remaining: .byte 0
+00039E  1  01 81 05 02  counts: .byte 1,$81,5,2,2,2,1,2,4,$42,3,2,4,2,4,2,3,2
+0003A2  1  02 02 01 02  
+0003A6  1  04 42 03 02  
+0003B0  1  A9 00 85 35  energy_patch: .byte $a9,$00,$85,$35,$85,$36,$4c,$8f,$07
+0003B4  1  85 36 4C 8F  
+0003B8  1  07           
+0003B9  1               energy_patch_end:
+0003B9  1                   .res TRAINER_FLAGS-*,0
+0003B9  1  00           trainer_flags: .byte 0
+0003BA  1               adapter_end:
+0003BA  1               .assert TRAINER_ENERGY = $80, error, "Energy marker must be bit 7"
+0003BA  1               .assert TRAINER_JETPACK = $40, error, "Jetpack marker must be bit 6"
+0003BA  1               .assert energy_patch_end-energy_patch = 9, error, "Energy patch length changed"
+0003BA  1               .assert adapter_end <= $03ba, error, "Adapter overlaps original menu data"
+0003BA  1               

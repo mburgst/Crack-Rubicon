@@ -1,0 +1,98 @@
+{
+  "source_05_sha256": "b1f6e4efc50e97bf1f6bc3997db0f998e5494bcc94830ba2d80257d177049d3f",
+  "variants": [
+    {
+      "variant": "mini_only",
+      "wrapper_bytes": 100,
+      "wrapper_start": 5177,
+      "wrapper_end_exclusive": 5277,
+      "free_bytes_to_156e": 209,
+      "labels": {
+        "group_resume": 5267,
+        "group_wrapper": 5177,
+        "group_wrapper_end": 5277,
+        "groups_loaded": 5196,
+        "restore_selector": 5191,
+        "scatter_a_last": 5238,
+        "scatter_c_last": 5252
+      },
+      "flat_cpu_cases": 200,
+      "flat_cpu_passed": true,
+      "additional_stack_bytes": 0,
+      "zero_page_or_io_written_by_helper": false,
+      "min_helper_cycles": 55,
+      "max_helper_cycles": 5788,
+      "scope": "Helper+RTS-stub only, loader/IRQ/native game not executed. Existing two-byte return frame deliberately redirected.",
+      "expanded_05_file_bytes": 1183,
+      "packed_05_bytes": 1049,
+      "packed_05_blocks": 5,
+      "old_05_bytes": 955,
+      "old_05_blocks": 4,
+      "additional_disk_blocks_for_helper": 1,
+      "packed_05_sha256": "23a78345638015efb495fe3c4800044ab6917b3dcb448e123beffc13a3c06dfe",
+      "codec": {
+        "equal": true,
+        "actual_sha256": "5177b5c86c105acd696779a06cde5a7e339068c939fad7a937966989085968f7",
+        "cpu_instructions": 17520,
+        "cpu_cycles": 59480,
+        "lax_zp_count": 174,
+        "scope": "Generic Dali codec only; payload never executed; flat 64KiB RAM, no VIC/CIA/IRQ or bank switching validation."
+      }
+    },
+    {
+      "variant": "mini_and_map_gaps",
+      "wrapper_bytes": 163,
+      "wrapper_start": 5177,
+      "wrapper_end_exclusive": 5340,
+      "free_bytes_to_156e": 146,
+      "labels": {
+        "group_resume": 5302,
+        "group_wrapper": 5177,
+        "group_wrapper_end": 5340,
+        "groups_loaded": 5207,
+        "restore_selector": 5202,
+        "scatter_a_last": 5249,
+        "scatter_c_last": 5263
+      },
+      "flat_cpu_cases": 200,
+      "flat_cpu_passed": true,
+      "additional_stack_bytes": 0,
+      "zero_page_or_io_written_by_helper": false,
+      "min_helper_cycles": 465,
+      "max_helper_cycles": 6198,
+      "scope": "Helper+RTS-stub only, loader/IRQ/native game not executed. Existing two-byte return frame deliberately redirected.",
+      "expanded_05_file_bytes": 1246,
+      "packed_05_bytes": 1082,
+      "packed_05_blocks": 5,
+      "old_05_bytes": 955,
+      "old_05_blocks": 4,
+      "additional_disk_blocks_for_helper": 1,
+      "packed_05_sha256": "d52fa255111aecab4a485de9dac1a6ed0f2640efe3f8672722e7c4b2f2b4836a",
+      "codec": {
+        "equal": true,
+        "actual_sha256": "f560330ac1fb9072321921b5700f69c5e689482984281cb3d2a569c30e908e45",
+        "cpu_instructions": 18540,
+        "cpu_cycles": 62989,
+        "lax_zp_count": 184,
+        "scope": "Generic Dali codec only; payload never executed; flat 64KiB RAM, no VIC/CIA/IRQ or bank switching validation."
+      }
+    }
+  ],
+  "proposed_merged06_with_wrapper_call": {
+    "packed_bytes": 2245,
+    "packed_blocks": 9,
+    "codec": {
+      "equal": true,
+      "actual_sha256": "2f4793dc1b15193a76cf6a7eb35c300a32021968eba8f1b65157c5f7d68d4b50",
+      "cpu_instructions": 74084,
+      "cpu_cycles": 251983,
+      "lax_zp_count": 811,
+      "scope": "Generic Dali codec only; payload never executed; flat 64KiB RAM, no VIC/CIA/IRQ or bank switching validation."
+    },
+    "patch_address": 6328,
+    "before": "20 20 01",
+    "after": "20 39 14"
+  },
+  "integration_performed": false,
+  "native_tests_performed": false
+}

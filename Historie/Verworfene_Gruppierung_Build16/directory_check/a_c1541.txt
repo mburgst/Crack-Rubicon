@@ -1,0 +1,18 @@
+OPENCBM: opening dynamic library libopencbm.so failed!
+D64 disk image recognised: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/directory_check/rubicon_a_candidate.d64, 35 tracks.
+Unit 8 drive 0: D64 disk image attached: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/directory_check/rubicon_a_candidate.d64.
+0 "rubicon a       " ru 2a
+30   "rubicon"          prg 
+37   "base"             prg 
+8    "docs"             prg 
+18   "01-0"             prg 
+38   "02-0"             prg 
+533 blocks free.
+reading file `rubicon' from unit 8
+reading file `base' from unit 8
+reading file `docs' from unit 8
+reading file `01-0' from unit 8
+reading file `02-0' from unit 8
+validating in unit 8 ...
+00, OK,00,00
+Unit 8 drive 0: D64 disk image detached: /workspace/scratch/b82f5427cfde/rubicon_project/integration_grouped16/directory_check/rubicon_a_candidate.d64.
