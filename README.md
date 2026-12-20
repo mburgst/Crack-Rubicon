@@ -15,10 +15,24 @@ No other group's crack implementation and no protection tips from the internet w
 |------|---------|
 | `Disketten/Rubicon_Build17_Seite_A_35T.d64` | Disk A: start program, trainer menu, DOCS, game segments |
 | `Disketten/Rubicon_Build17_Seite_B_35T.d64` | Disk B (byte-identical to the build 15 disk B) |
+| `Disketten/Rubicon_Build17_1581.d81` | **One-disk version for 1581 drives:** both sides on one D81, no disk change (checksum in `Disketten/D81-SHA256SUMS`) |
 | `DOCS.prg` | The five-page short manual as a standalone program |
 
 **Start:** insert disk A, `LOAD"RUBICON",8,1` and `RUN`, joystick in port 2.
 At `INSERT SIDE B` insert disk B; the game continues by itself.
+With the D81 on a 1581 (or a 1581 emulation) there is no disk change: all files
+are on the same disk and the game simply continues.
+
+The D81 is an exact DOS-file repack of both D64 sides
+(`Nachbau/sources/project/directory_build/build_d81.py`); game files are unchanged.
+`qualify_d81.py` in the same folder ran it natively in VICE 3.10 on a 1581 and the
+D64 pair on a 1541, with level skips through all levels into the ending: 55 of the
+56 game segments were loaded (07-0 was not requested along the skip chain) and
+every one is byte-identical in both runs (`Nachweise/D81_Build17/final/`).
+
+Build 17 does not start on NTSC: in VICE (NTSC, 1541) the screen stays black during
+the first game load. Krill is configured without `NTSC_COMPATIBILITY`, and the
+resident at `$0123` leaves no room to enable it.
 
 ## Trainer and hotkeys
 
