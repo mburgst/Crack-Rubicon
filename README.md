@@ -9,6 +9,21 @@ Dali-packed files on two standard 35-track D64 images.
 
 No other group's crack implementation and no protection tips from the internet were used.
 
+## Build 18 (trainer menu)
+
+Build 18 replaces only the start program `RUBICON` on disk A: the trainer menu now
+uses the shared TrainerMenuKit (`C:\C64\Source\TrainerMenuKit`). The screen is built
+once and afterwards only the changed values and the cursor bar are updated in the
+border, so nothing is redrawn while you choose. Controls: UP/DOWN (joystick or
+cursor keys) select, LEFT/RIGHT or FIRE/SPACE change, RETURN starts from any line;
+1/2/3 toggle the trainers and D opens the manual directly. Bytes from `$1000` on
+(Krill resident, stage 2, installer), BASE, DOCS, every game file and disk B are
+unchanged from build 17. Images: `Disketten/Rubicon_Build18_*` (checksums in
+`Disketten/BUILD18-SHA256SUMS`); source and build script:
+`Nachbau/sources/project/integration_final18/` (`build18.py`, `test_build18.py`).
+The hidden VICE 3.10 test passes on PAL/1541, PAL/1581 (D81) and NTSC/1541 (menu
+only; the game load itself still does not run on NTSC, as in build 17).
+
 ## Disks
 
 | File | Content |

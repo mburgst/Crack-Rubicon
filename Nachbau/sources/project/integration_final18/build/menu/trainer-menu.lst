@@ -1,0 +1,949 @@
+
+; 64tass Turbo Assembler Macro V1.60.3243 listing file
+; 64tass.exe -q -b -o C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\trainer-menu.bin -l C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\trainer-menu.labels -L C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\trainer-menu.lst C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\main.asm
+; Mon Dec 21 19:12:10 2026
+
+;Offset	;Hex		;Monitor	;Source
+
+;******  Processing input file: C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\main.asm
+
+
+;******  Processing file: C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\config.inc
+
+=$4800					BASE = $4800
+=$0400					SCREEN = $0400
+=3					VICBANK_BITS = 3
+=$14					D018_VAL = $14
+=0					CHARSET_COPY = 0
+=$1000					CHARSET_ADDR = $1000
+=1					CURSOR_SPRITES = 1
+=$0340					SPRITE_ADDR = $0340
+=$0d					SPRITE_PTR = $0d
+=$f7					ZP = $f7
+=11					NUM_ITEMS = 11
+=$ff					MASTER_IDX = $ff
+=$0a					START_IDX = $0a
+=10					FIRST_SEL = 10
+=4					LABCOL = 4
+=35					VALCOL = 35
+=3					VALW = 3
+=$18					HELP_ROW = $18
+=1					TITLE_SHIMMER = 1
+=0					TITLE_ROW = 0
+=1					EXIT_BLANK = 1
+=0					TEST_HOOKS = 0
+=49					BAR_Y0 = 49
+=$60					BAR_MSB = $60
+=0					COL_BORDER = 0
+=0					COL_BG = 0
+=15					COL_LABEL = 15
+=1					COL_SEL = 1
+=11					COL_DIS = 11
+=7					COL_VON = 7
+=12					COL_VOFF = 12
+=1					COL_FLASH = 1
+=7					COL_HELP = 7
+=9					BAR_C1 = 9
+=8					BAR_C2 = 8
+=2					BAR_C3 = 2
+
+;******  Return to file: C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\main.asm
+
+
+;******  Processing file: C:/C64/Source/TrainerMenuKit/core/menu.asm
+
+=0					T_STATIC = 0
+=1					T_TOGGLE = 1
+=2					T_MASTER = 2
+=3					T_NUMBER = 3
+=4					T_CHOICE = 4
+=5					T_ACTION = 5
+=6					T_START  = 6
+=$01					B_UP     = $01
+=$02					B_DOWN   = $02
+=$04					B_LEFT   = $04
+=$08					B_RIGHT  = $08
+=$10					B_FIRE   = $10
+=$20					B_RETURN = $20
+=$0f					DIRMASK  = B_UP|B_DOWN|B_LEFT|B_RIGHT
+=18					REP_DELAY = 18
+=4					REP_RATE  = 4
+=6					FLASH_FRAMES = 6
+=36					DRAW_LIMIT = 36           ; last raster line at which another row may start
+=$f7					ZS = ZP          ; screen pointer
+=249					ZC = ZP+2        ; colour RAM pointer
+=251					ZT = ZP+4        ; source pointer
+=212					COLOFF = (($d800 - SCREEN) >> 8) & $ff
+.4800	4c 12 48	jmp $4812	tm_entry_cold   jmp tm_cold
+.4803	4c 22 48	jmp $4822	tm_entry_resume jmp tm_resume
+>4806	00				tm_result       .byte 0
+>4807	00 00 00 00 00 00 00 00		tm_values       .fill NUM_ITEMS, 0
+>480f	00 00 00
+=					SAVEREGS = [$d011,$d016,$d018,$d015,$d01b,$d01c,$d010,$d017,$d01d,$d020,$d021,$d025,$d026,$d027,$d028,$d029,$d02a,$d02b,$d02c,$d02d,$dc00,$dc02,$dc03,$dd02,$dd00]
+.4812					tm_cold
+.4812	a2 0a		ldx #$0a	        ldx #NUM_ITEMS-1
+.4814	bd f4 4e	lda $4ef4,x	-       lda it_def,x
+.4817	9d 07 48	sta $4807,x	        sta tm_values,x
+.481a	ca		dex		        dex
+.481b	10 f7		bpl $4814	        bpl -
+.481d	a9 0a		lda #$0a	        lda #FIRST_SEL
+.481f	8d 7b 4e	sta $4e7b	        sta sel
+.4822					tm_resume
+.4822	08		php		        php
+.4823	78		sei		        sei
+.4824	d8		cld		        cld
+.4825	a2 05		ldx #$05	        ldx #5
+.4827	b5 f7		lda $f7,x	-       lda ZP,x
+.4829	9d 87 4e	sta $4e87,x	        sta zpsave,x
+.482c	ca		dex		        dex
+.482d	10 f8		bpl $4827	        bpl -
+.482f	a5 01		lda $01		        lda $01
+.4831	8d a6 4e	sta $4ea6	        sta sv01
+.4834	a9 35		lda #$35	        lda #$35
+.4836	85 01		sta $01		        sta $01
+.4838	a2 18		ldx #$18	        ldx #len(SAVEREGS)-1
+.483a	bd 28 4c	lda $4c28,x	-       lda reg_lo,x
+.483d	8d 47 48	sta $4847	        sta _rd+1
+.4840	bd 41 4c	lda $4c41,x	        lda reg_hi,x
+.4843	8d 48 48	sta $4848	        sta _rd+2
+.4846	ad ff ff	lda $ffff	_rd     lda $ffff
+.4849	9d 8d 4e	sta $4e8d,x	        sta regsave,x
+.484c	ca		dex		        dex
+.484d	10 eb		bpl $483a	        bpl -
+.484f	20 1c 49	jsr $491c	        jsr wait_frame
+.4852	a9 0b		lda #$0b	        lda #$0b
+.4854	8d 11 d0	sta $d011	        sta $d011
+.4857	a9 00		lda #$00	        lda #0
+.4859	8d 15 d0	sta $d015	        sta $d015
+.485c	8d 03 dc	sta $dc03	        sta $dc03
+.485f	8d b6 4e	sta $4eb6	        sta exit_flag
+.4862	8d b4 4e	sta $4eb4	        sta flash_t
+.4865	ad 02 dd	lda $dd02	        lda $dd02
+.4868	09 03		ora #$03	        ora #3
+.486a	8d 02 dd	sta $dd02	        sta $dd02
+.486d	ad 00 dd	lda $dd00	        lda $dd00
+.4870	29 fc		and #$fc	        and #$fc
+.4872	09 03		ora #$03	        ora #VICBANK_BITS
+.4874	8d 00 dd	sta $dd00	        sta $dd00
+.4877	a9 14		lda #$14	        lda #D018_VAL
+.4879	8d 18 d0	sta $d018	        sta $d018
+.487c	a9 08		lda #$08	        lda #$08
+.487e	8d 16 d0	sta $d016	        sta $d016
+.4881	a9 00		lda #$00	        lda #COL_BORDER
+.4883	8d 20 d0	sta $d020	        sta $d020
+.4886	a9 00		lda #$00	        lda #COL_BG
+.4888	8d 21 d0	sta $d021	        sta $d021
+.488b	20 2e 49	jsr $492e	        jsr build_screen
+.488e	20 0d 4e	jsr $4e0d	        jsr init_sprites
+.4891	20 7d 4b	jsr $4b7d	        jsr read_input          ; anything held on entry is ignored
+.4894	ad a7 4e	lda $4ea7	        lda cur_s
+.4897	8d a8 4e	sta $4ea8	        sta prev_s
+.489a	ad aa 4e	lda $4eaa	        lda cur_k
+.489d	8d ab 4e	sta $4eab	        sta prev_k
+.48a0	a9 00		lda #$00	        lda #0
+.48a2	8d ae 4e	sta $4eae	        sta rep_cnt
+.48a5	20 1c 49	jsr $491c	        jsr wait_frame
+.48a8	a9 1b		lda #$1b	        lda #$1b
+.48aa	8d 11 d0	sta $d011	        sta $d011
+.48ad					tm_frame
+.48ad	20 1c 49	jsr $491c	        jsr wait_frame
+.48b0	20 f0 49	jsr $49f0	        jsr draw_dirty
+.48b3	20 bd 4d	jsr $4dbd	        jsr update_bar
+.48b6	20 5a 4e	jsr $4e5a	        jsr shimmer
+.48b9	20 5c 4b	jsr $4b5c	        jsr flash_tick
+.48bc	20 7d 4b	jsr $4b7d	        jsr read_input
+.48bf	20 5a 4c	jsr $4c5a	        jsr handle_input
+.48c2	ad b6 4e	lda $4eb6	        lda exit_flag
+.48c5	f0 e6		beq $48ad	        beq tm_frame
+.48c7					tm_exit
+.48c7	20 1c 49	jsr $491c	-       jsr wait_frame          ; wait until every control is released
+.48ca	20 7d 4b	jsr $4b7d	        jsr read_input
+.48cd	ad a7 4e	lda $4ea7	        lda cur_s
+.48d0	d0 f5		bne $48c7	        bne -
+.48d2	ad aa 4e	lda $4eaa	        lda cur_k
+.48d5	c9 ff		cmp #$ff	        cmp #$ff
+.48d7	d0 ee		bne $48c7	        bne -
+.48d9	20 1c 49	jsr $491c	        jsr wait_frame
+.48dc	a9 0b		lda #$0b	        lda #$0b
+.48de	8d 11 d0	sta $d011	        sta $d011
+.48e1	a9 00		lda #$00	        lda #0
+.48e3	8d 15 d0	sta $d015	        sta $d015
+.48e6	a2 18		ldx #$18	        ldx #len(SAVEREGS)-1
+.48e8	bd 28 4c	lda $4c28,x	-       lda reg_lo,x
+.48eb	8d f8 48	sta $48f8	        sta _wr+1
+.48ee	bd 41 4c	lda $4c41,x	        lda reg_hi,x
+.48f1	8d f9 48	sta $48f9	        sta _wr+2
+.48f4	bd 8d 4e	lda $4e8d,x	        lda regsave,x
+.48f7	8d ff ff	sta $ffff	_wr     sta $ffff
+.48fa	ca		dex		        dex
+.48fb	d0 eb		bne $48e8	        bne -
+.48fd	ad 8d 4e	lda $4e8d	        lda regsave
+.4900	29 ef		and #$ef	        and #$ef
+.4902	8d 11 d0	sta $d011	        sta $d011
+.4905	20 a9 51	jsr $51a9	        jsr apply_results
+.4908	a2 05		ldx #$05	        ldx #5
+.490a	bd 87 4e	lda $4e87,x	-       lda zpsave,x
+.490d	95 f7		sta $f7,x	        sta ZP,x
+.490f	ca		dex		        dex
+.4910	10 f8		bpl $490a	        bpl -
+.4912	ad a6 4e	lda $4ea6	        lda sv01
+.4915	85 01		sta $01		        sta $01
+.4917	28		plp		        plp
+.4918	ad 06 48	lda $4806	        lda tm_result
+.491b	60		rts		        rts
+.491c					wait_frame
+.491c	ad 11 d0	lda $d011	-       lda $d011
+.491f	10 fb		bpl $491c	        bpl -
+.4921	ad 11 d0	lda $d011	-       lda $d011
+.4924	30 fb		bmi $4921	        bmi -
+.4926	ad 12 d0	lda $d012	-       lda $d012
+.4929	c9 fb		cmp #$fb	        cmp #$fb
+.492b	90 f9		bcc $4926	        bcc -
+.492d	60		rts		        rts
+.492e					build_screen
+.492e	a2 00		ldx #$00	        ldx #0
+.4930	a9 20		lda #$20	-       lda #$20
+.4932	9d 00 04	sta $0400,x	        sta SCREEN,x
+.4935	9d 00 05	sta $0500,x	        sta SCREEN+$100,x
+.4938	9d 00 06	sta $0600,x	        sta SCREEN+$200,x
+.493b	9d e8 06	sta $06e8,x	        sta SCREEN+$2e8,x
+.493e	a9 00		lda #$00	        lda #COL_BG
+.4940	9d 00 d8	sta $d800,x	        sta $d800,x
+.4943	9d 00 d9	sta $d900,x	        sta $d900,x
+.4946	9d 00 da	sta $da00,x	        sta $da00,x
+.4949	9d e8 da	sta $dae8,x	        sta $dae8,x
+.494c	e8		inx		        inx
+.494d	d0 e1		bne $4930	        bne -
+.494f	20 69 49	jsr $4969	        jsr draw_runs
+.4952	a2 0a		ldx #$0a	        ldx #NUM_ITEMS-1
+.4954	a9 01		lda #$01	        lda #1
+.4956	9d 7c 4e	sta $4e7c,x	-       sta it_dirty,x
+.4959	ca		dex		        dex
+.495a	10 fa		bpl $4956	        bpl -
+.495c	8d b5 4e	sta $4eb5	        sta help_dirty
+.495f	20 f0 49	jsr $49f0	        jsr draw_dirty
+.4962	20 b0 4d	jsr $4db0	        jsr bar_target
+.4965	8d ba 4e	sta $4eba	        sta bar_y
+.4968	60		rts		        rts
+.4969					draw_runs
+.4969	a9 0a		lda #$0a	        lda #<runs
+.496b	85 fb		sta $fb		        sta ZT
+.496d	a9 50		lda #$50	        lda #>runs
+.496f	85 fc		sta $fc		        sta ZT+1
+.4971	a0 00		ldy #$00	_run    ldy #0
+.4973	b1 fb		lda ($fb),y	        lda (ZT),y
+.4975	c9 ff		cmp #$ff	        cmp #$ff
+.4977	f0 61		beq $49da	        beq _done
+.4979	8d af 4e	sta $4eaf	        sta tmp
+.497c	c8		iny		        iny
+.497d	b1 fb		lda ($fb),y	        lda (ZT),y
+.497f	ac af 4e	ldy $4eaf	        ldy tmp
+.4982	20 db 49	jsr $49db	        jsr rowptr
+.4985	a0 02		ldy #$02	        ldy #2
+.4987	b1 fb		lda ($fb),y	        lda (ZT),y
+.4989	8d b1 4e	sta $4eb1	        sta tmpcol
+.498c	a5 fb		lda $fb		        lda ZT
+.498e	18		clc		        clc
+.498f	69 03		adc #$03	        adc #3
+.4991	85 fb		sta $fb		        sta ZT
+.4993	90 02		bcc $4997	        bcc +
+.4995	e6 fc		inc $fc		        inc ZT+1
+.4997	a0 00		ldy #$00	+       ldy #0
+.4999	b1 fb		lda ($fb),y	        lda (ZT),y
+.499b	c9 fe		cmp #$fe	        cmp #$fe                ; $fe,char,count = repeated character
+.499d	d0 1e		bne $49bd	        bne _str
+.499f	c8		iny		        iny
+.49a0	b1 fb		lda ($fb),y	        lda (ZT),y
+.49a2	8d af 4e	sta $4eaf	        sta tmp
+.49a5	c8		iny		        iny
+.49a6	b1 fb		lda ($fb),y	        lda (ZT),y
+.49a8	aa		tax		        tax
+.49a9	a0 00		ldy #$00	        ldy #0
+.49ab	ad af 4e	lda $4eaf	-       lda tmp
+.49ae	91 f7		sta ($f7),y	        sta (ZS),y
+.49b0	ad b1 4e	lda $4eb1	        lda tmpcol
+.49b3	91 f9		sta ($f9),y	        sta (ZC),y
+.49b5	c8		iny		        iny
+.49b6	ca		dex		        dex
+.49b7	d0 f2		bne $49ab	        bne -
+.49b9	a0 03		ldy #$03	        ldy #3
+.49bb	d0 11		bne $49ce	        bne _adv
+.49bd					_str
+.49bd	b1 fb		lda ($fb),y	-       lda (ZT),y
+.49bf	c9 ff		cmp #$ff	        cmp #$ff
+.49c1	f0 0a		beq $49cd	        beq +
+.49c3	91 f7		sta ($f7),y	        sta (ZS),y
+.49c5	ad b1 4e	lda $4eb1	        lda tmpcol
+.49c8	91 f9		sta ($f9),y	        sta (ZC),y
+.49ca	c8		iny		        iny
+.49cb	d0 f0		bne $49bd	        bne -
+.49cd	c8		iny		+       iny
+.49ce	98		tya		_adv    tya
+.49cf	18		clc		        clc
+.49d0	65 fb		adc $fb		        adc ZT
+.49d2	85 fb		sta $fb		        sta ZT
+.49d4	90 9b		bcc $4971	        bcc _run
+.49d6	e6 fc		inc $fc		        inc ZT+1
+.49d8	d0 97		bne $4971	        bne _run
+.49da	60		rts		_done   rts
+.49db	18		clc		rowptr  clc
+.49dc	79 2b 4f	adc $4f2b,y	        adc scr_lo,y
+.49df	85 f7		sta $f7		        sta ZS
+.49e1	85 f9		sta $f9		        sta ZC
+.49e3	b9 44 4f	lda $4f44,y	        lda scr_hi,y
+.49e6	69 00		adc #$00	        adc #0
+.49e8	85 f8		sta $f8		        sta ZS+1
+.49ea	18		clc		        clc
+.49eb	69 d4		adc #$d4	        adc #COLOFF
+.49ed	85 fa		sta $fa		        sta ZC+1
+.49ef	60		rts		        rts
+.49f0					draw_dirty
+.49f0	a2 0a		ldx #$0a	        ldx #NUM_ITEMS-1
+.49f2	bd 7c 4e	lda $4e7c,x	-       lda it_dirty,x
+.49f5	f0 13		beq $4a0a	        beq +
+.49f7	20 20 4a	jsr $4a20	        jsr in_time
+.49fa	b0 23		bcs $4a1f	        bcs _late
+.49fc	a9 00		lda #$00	        lda #0
+.49fe	9d 7c 4e	sta $4e7c,x	        sta it_dirty,x
+.4a01	8e b2 4e	stx $4eb2	        stx cur
+.4a04	20 34 4a	jsr $4a34	        jsr draw_item
+.4a07	ae b2 4e	ldx $4eb2	        ldx cur
+.4a0a	ca		dex		+       dex
+.4a0b	10 e5		bpl $49f2	        bpl -
+.4a0d	ad b5 4e	lda $4eb5	        lda help_dirty
+.4a10	f0 0d		beq $4a1f	        beq _late
+.4a12	20 20 4a	jsr $4a20	        jsr in_time
+.4a15	b0 08		bcs $4a1f	        bcs _late
+.4a17	a9 00		lda #$00	        lda #0
+.4a19	8d b5 4e	sta $4eb5	        sta help_dirty
+.4a1c	20 1f 4b	jsr $4b1f	        jsr draw_help
+.4a1f	60		rts		_late   rts
+.4a20	ad 11 d0	lda $d011	in_time lda $d011
+.4a23	30 0d		bmi $4a32	        bmi +
+.4a25	ad 12 d0	lda $d012	        lda $d012
+.4a28	c9 24		cmp #$24	        cmp #DRAW_LIMIT
+.4a2a	90 06		bcc $4a32	        bcc +
+.4a2c	c9 fb		cmp #$fb	        cmp #$fb
+.4a2e	b0 02		bcs $4a32	        bcs +
+.4a30	38		sec		        sec                     ; DRAW_LIMIT..250: too late for this frame
+.4a31	60		rts		        rts
+.4a32	18		clc		+       clc
+.4a33	60		rts		        rts
+.4a34					draw_item
+.4a34	bd bd 4e	lda $4ebd,x	        lda it_type,x
+.4a37	d0 01		bne $4a3a	        bne +
+.4a39	60		rts		        rts
+.4a3a	20 6f 4b	jsr $4b6f	+       jsr is_disabled
+.4a3d	f0 04		beq $4a43	        beq +
+.4a3f	a9 0b		lda #$0b	        lda #COL_DIS
+.4a41	d0 09		bne $4a4c	        bne _lab
+.4a43	a9 0f		lda #$0f	+       lda #COL_LABEL
+.4a45	ec 7b 4e	cpx $4e7b	        cpx sel
+.4a48	d0 02		bne $4a4c	        bne _lab
+.4a4a	a9 01		lda #$01	        lda #COL_SEL
+.4a4c	8d b1 4e	sta $4eb1	_lab    sta tmpcol
+.4a4f	bc c8 4e	ldy $4ec8,x	        ldy it_row,x
+.4a52	a9 04		lda #$04	        lda #LABCOL
+.4a54	20 db 49	jsr $49db	        jsr rowptr
+.4a57	bc d3 4e	ldy $4ed3,x	        ldy it_len,x
+.4a5a	88		dey		        dey
+.4a5b	ad b1 4e	lda $4eb1	        lda tmpcol
+.4a5e	91 f9		sta ($f9),y	-       sta (ZC),y
+.4a60	88		dey		        dey
+.4a61	10 fb		bpl $4a5e	        bpl -
+.4a63	bd bd 4e	lda $4ebd,x	        lda it_type,x
+.4a66	c9 05		cmp #$05	        cmp #T_ACTION
+.4a68	90 01		bcc $4a6b	        bcc +
+.4a6a	60		rts		        rts
+.4a6b	ad b1 4e	lda $4eb1	+       lda tmpcol              ; value colour
+.4a6e	c9 0b		cmp #$0b	        cmp #COL_DIS
+.4a70	f0 20		beq $4a92	        beq _vcol
+.4a72	ec b3 4e	cpx $4eb3	        cpx flash_item
+.4a75	d0 09		bne $4a80	        bne +
+.4a77	ad b4 4e	lda $4eb4	        lda flash_t
+.4a7a	f0 04		beq $4a80	        beq +
+.4a7c	a9 01		lda #$01	        lda #COL_FLASH
+.4a7e	d0 12		bne $4a92	        bne _vcol
+.4a80	bd bd 4e	lda $4ebd,x	+       lda it_type,x
+.4a83	c9 03		cmp #$03	        cmp #T_NUMBER
+.4a85	b0 09		bcs $4a90	        bcs _von
+.4a87	bd 07 48	lda $4807,x	        lda tm_values,x
+.4a8a	d0 04		bne $4a90	        bne _von
+.4a8c	a9 0c		lda #$0c	        lda #COL_VOFF
+.4a8e	d0 02		bne $4a92	        bne _vcol
+.4a90	a9 07		lda #$07	_von    lda #COL_VON
+.4a92	8d b1 4e	sta $4eb1	_vcol   sta tmpcol
+.4a95	bc c8 4e	ldy $4ec8,x	        ldy it_row,x
+.4a98	a9 23		lda #$23	        lda #VALCOL
+.4a9a	20 db 49	jsr $49db	        jsr rowptr
+.4a9d	a0 02		ldy #$02	        ldy #VALW-1
+.4a9f	ad b1 4e	lda $4eb1	        lda tmpcol
+.4aa2	91 f9		sta ($f9),y	-       sta (ZC),y
+.4aa4	88		dey		        dey
+.4aa5	10 fb		bpl $4aa2	        bpl -
+.4aa7	bd bd 4e	lda $4ebd,x	        lda it_type,x
+.4aaa	c9 03		cmp #$03	        cmp #T_NUMBER
+.4aac	f0 1c		beq $4aca	        beq _num
+.4aae	bd 15 4f	lda $4f15,x	        lda it_vbase,x
+.4ab1	18		clc		        clc
+.4ab2	7d 07 48	adc $4807,x	        adc tm_values,x
+.4ab5	a8		tay		        tay
+.4ab6	b9 5d 4f	lda $4f5d,y	        lda str_lo,y
+.4ab9	85 fb		sta $fb		        sta ZT
+.4abb	b9 5f 4f	lda $4f5f,y	        lda str_hi,y
+.4abe	85 fc		sta $fc		        sta ZT+1
+.4ac0	a0 02		ldy #$02	        ldy #VALW-1
+.4ac2	b1 fb		lda ($fb),y	-       lda (ZT),y
+.4ac4	91 f7		sta ($f7),y	        sta (ZS),y
+.4ac6	88		dey		        dey
+.4ac7	10 f9		bpl $4ac2	        bpl -
+.4ac9	60		rts		        rts
+.4aca	a0 02		ldy #$02	_num    ldy #VALW-1
+.4acc	a9 20		lda #$20	        lda #$20
+.4ace	91 f7		sta ($f7),y	-       sta (ZS),y
+.4ad0	88		dey		        dey
+.4ad1	10 fb		bpl $4ace	        bpl -
+.4ad3	bd 07 48	lda $4807,x	        lda tm_values,x
+.4ad6	20 e7 4a	jsr $4ae7	        jsr num_digits
+.4ad9	a0 02		ldy #$02	        ldy #VALW-1
+.4adb	a2 02		ldx #$02	        ldx #2
+.4add	bd b7 4e	lda $4eb7,x	-       lda digbuf,x
+.4ae0	91 f7		sta ($f7),y	        sta (ZS),y
+.4ae2	88		dey		        dey
+.4ae3	ca		dex		        dex
+.4ae4	10 f7		bpl $4add	        bpl -
+.4ae6	60		rts		        rts
+.4ae7					num_digits
+.4ae7	a0 2f		ldy #$2f	        ldy #$2f
+.4ae9	38		sec		        sec
+.4aea	c8		iny		-       iny
+.4aeb	e9 64		sbc #$64	        sbc #100
+.4aed	b0 fb		bcs $4aea	        bcs -
+.4aef	69 64		adc #$64	        adc #100
+.4af1	8c b7 4e	sty $4eb7	        sty digbuf
+.4af4	a0 2f		ldy #$2f	        ldy #$2f
+.4af6	38		sec		        sec
+.4af7	c8		iny		-       iny
+.4af8	e9 0a		sbc #$0a	        sbc #10
+.4afa	b0 fb		bcs $4af7	        bcs -
+.4afc	69 0a		adc #$0a	        adc #10
+.4afe	8c b8 4e	sty $4eb8	        sty digbuf+1
+.4b01	09 30		ora #$30	        ora #$30
+.4b03	8d b9 4e	sta $4eb9	        sta digbuf+2
+.4b06	ad b7 4e	lda $4eb7	        lda digbuf
+.4b09	c9 30		cmp #$30	        cmp #$30
+.4b0b	d0 11		bne $4b1e	        bne +
+.4b0d	a9 20		lda #$20	        lda #$20
+.4b0f	8d b7 4e	sta $4eb7	        sta digbuf
+.4b12	ad b8 4e	lda $4eb8	        lda digbuf+1
+.4b15	c9 30		cmp #$30	        cmp #$30
+.4b17	d0 05		bne $4b1e	        bne +
+.4b19	a9 20		lda #$20	        lda #$20
+.4b1b	8d b8 4e	sta $4eb8	        sta digbuf+1
+.4b1e	60		rts		+       rts
+.4b1f					draw_help
+.4b1f	a0 18		ldy #$18	        ldy #HELP_ROW
+.4b21	a9 00		lda #$00	        lda #0
+.4b23	20 db 49	jsr $49db	        jsr rowptr
+.4b26	a0 27		ldy #$27	        ldy #39
+.4b28	a9 20		lda #$20	        lda #$20
+.4b2a	91 f7		sta ($f7),y	-       sta (ZS),y
+.4b2c	88		dey		        dey
+.4b2d	10 fb		bpl $4b2a	        bpl -
+.4b2f	ae 7b 4e	ldx $4e7b	        ldx sel
+.4b32	bd 72 4f	lda $4f72,x	        lda help_hi,x
+.4b35	f0 24		beq $4b5b	        beq +
+.4b37	85 fc		sta $fc		        sta ZT+1
+.4b39	bd 67 4f	lda $4f67,x	        lda help_lo,x
+.4b3c	85 fb		sta $fb		        sta ZT
+.4b3e	a0 00		ldy #$00	        ldy #0
+.4b40	b1 fb		lda ($fb),y	        lda (ZT),y              ; first byte: start column (>= 1)
+.4b42	38		sec		        sec
+.4b43	e9 01		sbc #$01	        sbc #1
+.4b45	a0 18		ldy #$18	        ldy #HELP_ROW
+.4b47	20 db 49	jsr $49db	        jsr rowptr
+.4b4a	a0 01		ldy #$01	        ldy #1
+.4b4c	b1 fb		lda ($fb),y	-       lda (ZT),y
+.4b4e	c9 ff		cmp #$ff	        cmp #$ff
+.4b50	f0 09		beq $4b5b	        beq +
+.4b52	91 f7		sta ($f7),y	        sta (ZS),y
+.4b54	a9 07		lda #$07	        lda #COL_HELP
+.4b56	91 f9		sta ($f9),y	        sta (ZC),y
+.4b58	c8		iny		        iny
+.4b59	d0 f1		bne $4b4c	        bne -
+.4b5b					+
+.4b5b	60		rts		        rts
+.4b5c					flash_tick
+.4b5c	ad b4 4e	lda $4eb4	        lda flash_t
+.4b5f	f0 0d		beq $4b6e	        beq +
+.4b61	ce b4 4e	dec $4eb4	        dec flash_t
+.4b64	d0 08		bne $4b6e	        bne +
+.4b66	ae b3 4e	ldx $4eb3	        ldx flash_item
+.4b69	a9 01		lda #$01	        lda #1
+.4b6b	9d 7c 4e	sta $4e7c,x	        sta it_dirty,x
+.4b6e	60		rts		+       rts
+.4b6f					is_disabled
+.4b6f	a9 00		lda #$00	        lda #0
+.4b71	60		rts		        rts
+.4b72					selectable
+.4b72	bd bd 4e	lda $4ebd,x	        lda it_type,x
+.4b75	f0 05		beq $4b7c	        beq +
+.4b77	20 6f 4b	jsr $4b6f	        jsr is_disabled
+.4b7a	49 01		eor #$01	        eor #1
+.4b7c	60		rts		+       rts
+.4b7d					read_input
+.4b7d	a9 ff		lda #$ff	        lda #$ff                ; port A drives all rows high: no key reaches
+.4b7f	8d 02 dc	sta $dc02	        sta $dc02               ; $dc01, so it shows joystick 1 only
+.4b82	8d 00 dc	sta $dc00	        sta $dc00
+.4b85	8d aa 4e	sta $4eaa	        sta cur_k
+.4b88	ad 00 dc	lda $dc00	        lda $dc00               ; joystick 2 pulls port A pins low
+.4b8b	2d 01 dc	and $dc01	        and $dc01
+.4b8e	49 ff		eor #$ff	        eor #$ff
+.4b90	29 1f		and #$1f	        and #$1f
+.4b92	8d a7 4e	sta $4ea7	        sta cur_s
+.4b95	a9 00		lda #$00	        lda #0
+.4b97	8d ac 4e	sta $4eac	        sta shift
+.4b9a	ad a7 4e	lda $4ea7	        lda cur_s               ; a held joystick ghosts the matrix
+.4b9d	d0 46		bne $4be5	        bne _keys_done
+.4b9f	a0 00		ldy #$00	        ldy #0
+.4ba1	b9 20 4c	lda $4c20,y	_row    lda rowsel,y
+.4ba4	8d 00 dc	sta $dc00	        sta $dc00
+.4ba7	ad 01 dc	lda $dc01	        lda $dc01
+.4baa	49 ff		eor #$ff	        eor #$ff
+.4bac	f0 2d		beq $4bdb	        beq _next
+.4bae	8d af 4e	sta $4eaf	        sta tmp
+.4bb1	98		tya		        tya
+.4bb2	0a		asl a		        asl
+.4bb3	0a		asl a		        asl
+.4bb4	0a		asl a		        asl
+.4bb5	8d ad 4e	sta $4ead	        sta code
+.4bb8	a2 08		ldx #$08	        ldx #8
+.4bba	4e af 4e	lsr $4eaf	-       lsr tmp
+.4bbd	90 16		bcc $4bd5	        bcc _nob
+.4bbf	ad ad 4e	lda $4ead	        lda code
+.4bc2	c9 0f		cmp #$0f	        cmp #$0f
+.4bc4	f0 0a		beq $4bd0	        beq _sh
+.4bc6	c9 34		cmp #$34	        cmp #$34
+.4bc8	f0 06		beq $4bd0	        beq _sh
+.4bca	8d aa 4e	sta $4eaa	        sta cur_k
+.4bcd	4c d5 4b	jmp $4bd5	        jmp _nob
+.4bd0	a9 01		lda #$01	_sh     lda #1
+.4bd2	8d ac 4e	sta $4eac	        sta shift
+.4bd5	ee ad 4e	inc $4ead	_nob    inc code
+.4bd8	ca		dex		        dex
+.4bd9	d0 df		bne $4bba	        bne -
+.4bdb	c8		iny		_next   iny
+.4bdc	c0 08		cpy #$08	        cpy #8
+.4bde	d0 c1		bne $4ba1	        bne _row
+.4be0	a9 ff		lda #$ff	        lda #$ff
+.4be2	8d 00 dc	sta $dc00	        sta $dc00
+.4be5					_keys_done
+.4be5	ad aa 4e	lda $4eaa	        lda cur_k               ; translate navigation keys
+.4be8	c9 07		cmp #$07	        cmp #$07                ; CRSR down / up
+.4bea	d0 0b		bne $4bf7	        bne +
+.4bec	a9 02		lda #$02	        lda #B_DOWN
+.4bee	ae ac 4e	ldx $4eac	        ldx shift
+.4bf1	f0 21		beq $4c14	        beq _nav
+.4bf3	a9 01		lda #$01	        lda #B_UP
+.4bf5	d0 1d		bne $4c14	        bne _nav
+.4bf7	c9 02		cmp #$02	+       cmp #$02                ; CRSR right / left
+.4bf9	d0 0b		bne $4c06	        bne +
+.4bfb	a9 08		lda #$08	        lda #B_RIGHT
+.4bfd	ae ac 4e	ldx $4eac	        ldx shift
+.4c00	f0 12		beq $4c14	        beq _nav
+.4c02	a9 04		lda #$04	        lda #B_LEFT
+.4c04	d0 0e		bne $4c14	        bne _nav
+.4c06	c9 3c		cmp #$3c	+       cmp #$3c                ; space
+.4c08	d0 04		bne $4c0e	        bne +
+.4c0a	a9 10		lda #$10	        lda #B_FIRE
+.4c0c	d0 06		bne $4c14	        bne _nav
+.4c0e	c9 01		cmp #$01	+       cmp #$01                ; return
+.4c10	d0 0d		bne $4c1f	        bne +
+.4c12	a9 20		lda #$20	        lda #B_RETURN
+.4c14	0d a7 4e	ora $4ea7	_nav    ora cur_s
+.4c17	8d a7 4e	sta $4ea7	        sta cur_s
+.4c1a	a9 ff		lda #$ff	        lda #$ff
+.4c1c	8d aa 4e	sta $4eaa	        sta cur_k
+.4c1f	60		rts		+       rts
+>4c20	fe fd fb f7 ef df bf 7f		rowsel  .byte $fe,$fd,$fb,$f7,$ef,$df,$bf,$7f
+>4c28	11 16 18 15 1b 1c 10 17		reg_lo  .byte <SAVEREGS
+>4c30	1d 20 21 25 26 27 28 29 2a 2b 2c 2d 00 02 03 02
+>4c40	00
+>4c41	d0 d0 d0 d0 d0 d0 d0 d0		reg_hi  .byte >SAVEREGS
+>4c49	d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 dc dc dc dd
+>4c59	dd
+.4c5a					handle_input
+.4c5a	ad a8 4e	lda $4ea8	        lda prev_s
+.4c5d	49 ff		eor #$ff	        eor #$ff
+.4c5f	2d a7 4e	and $4ea7	        and cur_s
+.4c62	8d a9 4e	sta $4ea9	        sta new_s
+.4c65	ad a7 4e	lda $4ea7	        lda cur_s
+.4c68	cd a8 4e	cmp $4ea8	        cmp prev_s
+.4c6b	d0 21		bne $4c8e	        bne _rr
+.4c6d	29 0f		and #$0f	        and #DIRMASK
+.4c6f	f0 1d		beq $4c8e	        beq _rr
+.4c71	ee ae 4e	inc $4eae	        inc rep_cnt
+.4c74	ad ae 4e	lda $4eae	        lda rep_cnt
+.4c77	c9 12		cmp #$12	        cmp #REP_DELAY
+.4c79	90 18		bcc $4c93	        bcc _rd
+.4c7b	a9 0e		lda #$0e	        lda #REP_DELAY-REP_RATE
+.4c7d	8d ae 4e	sta $4eae	        sta rep_cnt
+.4c80	ad a7 4e	lda $4ea7	        lda cur_s
+.4c83	29 0f		and #$0f	        and #DIRMASK
+.4c85	0d a9 4e	ora $4ea9	        ora new_s
+.4c88	8d a9 4e	sta $4ea9	        sta new_s
+.4c8b	4c 93 4c	jmp $4c93	        jmp _rd
+.4c8e	a9 00		lda #$00	_rr     lda #0
+.4c90	8d ae 4e	sta $4eae	        sta rep_cnt
+.4c93	ad a7 4e	lda $4ea7	_rd     lda cur_s
+.4c96	8d a8 4e	sta $4ea8	        sta prev_s
+.4c99	ad aa 4e	lda $4eaa	        lda cur_k               ; hotkey on a fresh press
+.4c9c	cd ab 4e	cmp $4eab	        cmp prev_k
+.4c9f	8d ab 4e	sta $4eab	        sta prev_k
+.4ca2	f0 1b		beq $4cbf	        beq _nohot
+.4ca4	c9 ff		cmp #$ff	        cmp #$ff
+.4ca6	f0 17		beq $4cbf	        beq _nohot
+.4ca8	a2 0a		ldx #$0a	        ldx #NUM_ITEMS-1
+.4caa	dd ff 4e	cmp $4eff,x	-       cmp it_key,x
+.4cad	f0 05		beq $4cb4	        beq +
+.4caf	ca		dex		        dex
+.4cb0	10 f8		bpl $4caa	        bpl -
+.4cb2	30 0b		bmi $4cbf	        bmi _nohot
+.4cb4	20 72 4b	jsr $4b72	+       jsr selectable
+.4cb7	f0 06		beq $4cbf	        beq _nohot
+.4cb9	20 45 4d	jsr $4d45	        jsr set_sel
+.4cbc	4c 09 4d	jmp $4d09	        jmp activate
+.4cbf	ad a9 4e	lda $4ea9	_nohot  lda new_s
+.4cc2	29 20		and #$20	        and #B_RETURN
+.4cc4	f0 05		beq $4ccb	        beq +
+.4cc6	a2 0a		ldx #$0a	        ldx #START_IDX
+.4cc8	4c 15 4d	jmp $4d15	        jmp do_exit
+.4ccb	ad a9 4e	lda $4ea9	+       lda new_s
+.4cce	29 10		and #$10	        and #B_FIRE
+.4cd0	f0 06		beq $4cd8	        beq +
+.4cd2	ae 7b 4e	ldx $4e7b	        ldx sel
+.4cd5	4c 09 4d	jmp $4d09	        jmp activate
+.4cd8	ad a9 4e	lda $4ea9	+       lda new_s
+.4cdb	29 01		and #$01	        and #B_UP
+.4cdd	f0 05		beq $4ce4	        beq +
+.4cdf	a9 ff		lda #$ff	        lda #$ff
+.4ce1	4c 21 4d	jmp $4d21	        jmp move_sel
+.4ce4	ad a9 4e	lda $4ea9	+       lda new_s
+.4ce7	29 02		and #$02	        and #B_DOWN
+.4ce9	f0 05		beq $4cf0	        beq +
+.4ceb	a9 01		lda #$01	        lda #1
+.4ced	4c 21 4d	jmp $4d21	        jmp move_sel
+.4cf0	ad a9 4e	lda $4ea9	+       lda new_s
+.4cf3	29 04		and #$04	        and #B_LEFT
+.4cf5	f0 05		beq $4cfc	        beq +
+.4cf7	a9 ff		lda #$ff	        lda #$ff
+.4cf9	4c 5c 4d	jmp $4d5c	        jmp change
+.4cfc	ad a9 4e	lda $4ea9	+       lda new_s
+.4cff	29 08		and #$08	        and #B_RIGHT
+.4d01	f0 05		beq $4d08	        beq +
+.4d03	a9 01		lda #$01	        lda #1
+.4d05	4c 5c 4d	jmp $4d5c	        jmp change
+.4d08	60		rts		+       rts
+.4d09					activate
+.4d09	bd bd 4e	lda $4ebd,x	        lda it_type,x
+.4d0c	c9 05		cmp #$05	        cmp #T_ACTION
+.4d0e	b0 05		bcs $4d15	        bcs do_exit
+.4d10	a9 01		lda #$01	        lda #1
+.4d12	4c 5c 4d	jmp $4d5c	        jmp change
+.4d15	bd 0a 4f	lda $4f0a,x	do_exit lda it_ret,x
+.4d18	8d 06 48	sta $4806	        sta tm_result
+.4d1b	a9 01		lda #$01	        lda #1
+.4d1d	8d b6 4e	sta $4eb6	        sta exit_flag
+.4d20	60		rts		        rts
+.4d21					move_sel
+.4d21	8d b0 4e	sta $4eb0	        sta tmpdir
+.4d24	ae 7b 4e	ldx $4e7b	        ldx sel
+.4d27	a0 0b		ldy #$0b	        ldy #NUM_ITEMS
+.4d29	8a		txa		_mv     txa
+.4d2a	18		clc		        clc
+.4d2b	6d b0 4e	adc $4eb0	        adc tmpdir
+.4d2e	aa		tax		        tax
+.4d2f	e0 0b		cpx #$0b	        cpx #NUM_ITEMS
+.4d31	90 09		bcc $4d3c	        bcc +
+.4d33	a2 00		ldx #$00	        ldx #0
+.4d35	ad b0 4e	lda $4eb0	        lda tmpdir
+.4d38	10 02		bpl $4d3c	        bpl +
+.4d3a	a2 0a		ldx #$0a	        ldx #NUM_ITEMS-1
+.4d3c	20 72 4b	jsr $4b72	+       jsr selectable
+.4d3f	d0 04		bne $4d45	        bne set_sel
+.4d41	88		dey		        dey
+.4d42	d0 e5		bne $4d29	        bne _mv
+.4d44	60		rts		        rts
+.4d45	ec 7b 4e	cpx $4e7b	set_sel cpx sel
+.4d48	f0 11		beq $4d5b	        beq +
+.4d4a	a9 01		lda #$01	        lda #1
+.4d4c	ac 7b 4e	ldy $4e7b	        ldy sel
+.4d4f	99 7c 4e	sta $4e7c,y	        sta it_dirty,y
+.4d52	8e 7b 4e	stx $4e7b	        stx sel
+.4d55	9d 7c 4e	sta $4e7c,x	        sta it_dirty,x
+.4d58	8d b5 4e	sta $4eb5	        sta help_dirty
+.4d5b	60		rts		+       rts
+.4d5c	8d b0 4e	sta $4eb0	change  sta tmpdir
+.4d5f	ae 7b 4e	ldx $4e7b	        ldx sel
+.4d62	bd bd 4e	lda $4ebd,x	        lda it_type,x
+.4d65	c9 05		cmp #$05	        cmp #T_ACTION
+.4d67	b0 46		bcs $4daf	        bcs _cdone
+.4d69	c9 03		cmp #$03	        cmp #T_NUMBER
+.4d6b	b0 08		bcs $4d75	        bcs _numch
+.4d6d	bd 07 48	lda $4807,x	        lda tm_values,x
+.4d70	49 01		eor #$01	        eor #1
+.4d72	4c 9f 4d	jmp $4d9f	        jmp _cst
+.4d75	ad b0 4e	lda $4eb0	_numch  lda tmpdir
+.4d78	30 13		bmi $4d8d	        bmi _dec
+.4d7a	bd 07 48	lda $4807,x	        lda tm_values,x
+.4d7d	dd e9 4e	cmp $4ee9,x	        cmp it_max,x
+.4d80	90 06		bcc $4d88	        bcc +
+.4d82	bd de 4e	lda $4ede,x	        lda it_min,x
+.4d85	4c 9f 4d	jmp $4d9f	        jmp _cst
+.4d88	69 01		adc #$01	+       adc #1
+.4d8a	4c 9f 4d	jmp $4d9f	        jmp _cst
+.4d8d	bd 07 48	lda $4807,x	_dec    lda tm_values,x
+.4d90	dd de 4e	cmp $4ede,x	        cmp it_min,x
+.4d93	f0 07		beq $4d9c	        beq +
+.4d95	90 05		bcc $4d9c	        bcc +
+.4d97	e9 01		sbc #$01	        sbc #1
+.4d99	4c 9f 4d	jmp $4d9f	        jmp _cst
+.4d9c	bd e9 4e	lda $4ee9,x	+       lda it_max,x
+.4d9f	9d 07 48	sta $4807,x	_cst    sta tm_values,x
+.4da2	a9 01		lda #$01	        lda #1
+.4da4	9d 7c 4e	sta $4e7c,x	        sta it_dirty,x
+.4da7	8e b3 4e	stx $4eb3	        stx flash_item
+.4daa	a9 06		lda #$06	        lda #FLASH_FRAMES
+.4dac	8d b4 4e	sta $4eb4	        sta flash_t
+.4daf	60		rts		_cdone  rts
+.4db0					bar_target
+.4db0	ae 7b 4e	ldx $4e7b	        ldx sel
+.4db3	bd c8 4e	lda $4ec8,x	        lda it_row,x
+.4db6	0a		asl a		        asl
+.4db7	0a		asl a		        asl
+.4db8	0a		asl a		        asl
+.4db9	18		clc		        clc
+.4dba	69 31		adc #$31	        adc #BAR_Y0
+.4dbc	60		rts		        rts
+.4dbd					update_bar
+.4dbd	20 b0 4d	jsr $4db0	        jsr bar_target
+.4dc0	8d af 4e	sta $4eaf	        sta tmp
+.4dc3	ad ba 4e	lda $4eba	        lda bar_y
+.4dc6	cd af 4e	cmp $4eaf	        cmp tmp
+.4dc9	f0 29		beq $4df4	        beq _set
+.4dcb	90 16		bcc $4de3	        bcc _down
+.4dcd	ed af 4e	sbc $4eaf	        sbc tmp
+.4dd0	4a		lsr a		        lsr
+.4dd1	69 00		adc #$00	        adc #0
+.4dd3	8d b0 4e	sta $4eb0	        sta tmpdir
+.4dd6	ad ba 4e	lda $4eba	        lda bar_y
+.4dd9	38		sec		        sec
+.4dda	ed b0 4e	sbc $4eb0	        sbc tmpdir
+.4ddd	8d ba 4e	sta $4eba	        sta bar_y
+.4de0	4c f4 4d	jmp $4df4	        jmp _set
+.4de3	ad af 4e	lda $4eaf	_down   lda tmp
+.4de6	38		sec		        sec
+.4de7	ed ba 4e	sbc $4eba	        sbc bar_y
+.4dea	4a		lsr a		        lsr
+.4deb	69 00		adc #$00	        adc #0
+.4ded	18		clc		        clc
+.4dee	6d ba 4e	adc $4eba	        adc bar_y
+.4df1	8d ba 4e	sta $4eba	        sta bar_y
+.4df4	ad ba 4e	lda $4eba	_set    lda bar_y
+.4df7	8d 01 d0	sta $d001	        sta $d001
+.4dfa	8d 03 d0	sta $d003	        sta $d003
+.4dfd	8d 05 d0	sta $d005	        sta $d005
+.4e00	8d 07 d0	sta $d007	        sta $d007
+.4e03	8d 09 d0	sta $d009	        sta $d009
+.4e06	8d 0b d0	sta $d00b	        sta $d00b
+.4e09	8d 0d d0	sta $d00d	        sta $d00d
+.4e0c	60		rts		        rts
+.4e0d					init_sprites
+.4e0d	a2 3f		ldx #$3f	        ldx #63
+.4e0f	bd 52 51	lda $5152,x	-       lda bar_shape,x
+.4e12	9d 40 03	sta $0340,x	        sta SPRITE_ADDR,x
+.4e15	ca		dex		        dex
+.4e16	10 f7		bpl $4e0f	        bpl -
+.4e18	a2 06		ldx #$06	        ldx #6
+.4e1a	a9 0d		lda #$0d	-       lda #SPRITE_PTR
+.4e1c	9d f8 07	sta $07f8,x	        sta SCREEN+$3f8,x
+.4e1f	a9 08		lda #$08	        lda #BAR_C2
+.4e21	9d 27 d0	sta $d027,x	        sta $d027,x
+.4e24	bd 92 51	lda $5192,x	        lda bar_x,x
+.4e27	48		pha		        pha
+.4e28	8a		txa		        txa
+.4e29	0a		asl a		        asl
+.4e2a	a8		tay		        tay
+.4e2b	68		pla		        pla
+.4e2c	99 00 d0	sta $d000,y	        sta $d000,y
+.4e2f	ca		dex		        dex
+.4e30	10 e8		bpl $4e1a	        bpl -
+.4e32	a9 09		lda #$09	        lda #BAR_C1
+.4e34	8d 25 d0	sta $d025	        sta $d025
+.4e37	a9 02		lda #$02	        lda #BAR_C3
+.4e39	8d 26 d0	sta $d026	        sta $d026
+.4e3c	a9 60		lda #$60	        lda #BAR_MSB
+.4e3e	8d 10 d0	sta $d010	        sta $d010
+.4e41	a9 7f		lda #$7f	        lda #$7f
+.4e43	8d 1c d0	sta $d01c	        sta $d01c
+.4e46	8d 1d d0	sta $d01d	        sta $d01d
+.4e49	8d 1b d0	sta $d01b	        sta $d01b
+.4e4c	a9 00		lda #$00	        lda #0
+.4e4e	8d 17 d0	sta $d017	        sta $d017
+.4e51	20 bd 4d	jsr $4dbd	        jsr update_bar
+.4e54	a9 7f		lda #$7f	        lda #$7f
+.4e56	8d 15 d0	sta $d015	        sta $d015
+.4e59	60		rts		        rts
+.4e5a	ce bb 4e	dec $4ebb	shimmer dec sh_cnt
+.4e5d	10 1b		bpl $4e7a	        bpl +
+.4e5f	a9 02		lda #$02	        lda #2
+.4e61	8d bb 4e	sta $4ebb	        sta sh_cnt
+.4e64	ee bc 4e	inc $4ebc	        inc sh_phase
+.4e67	a2 27		ldx #$27	        ldx #39
+.4e69	8a		txa		-       txa
+.4e6a	18		clc		        clc
+.4e6b	6d bc 4e	adc $4ebc	        adc sh_phase
+.4e6e	29 0f		and #$0f	        and #15
+.4e70	a8		tay		        tay
+.4e71	b9 99 51	lda $5199,y	        lda sh_tab,y
+.4e74	9d 00 d8	sta $d800,x	        sta $d800+TITLE_ROW*40,x
+.4e77	ca		dex		        dex
+.4e78	10 ef		bpl $4e69	        bpl -
+.4e7a	60		rts		+       rts
+>4e7b	0a				sel        .byte FIRST_SEL
+>4e7c	00 00 00 00 00 00 00 00		it_dirty   .fill NUM_ITEMS, 0
+>4e84	00 00 00
+>4e87	00 00 00 00 00 00		zpsave     .fill 6, 0
+>4e8d	00 00 00 00 00 00 00 00		regsave    .fill len(SAVEREGS), 0
+>4e95	00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>4ea5	00
+>4ea6	00				sv01       .byte 0
+>4ea7	00				cur_s      .byte 0
+>4ea8	00				prev_s     .byte 0
+>4ea9	00				new_s      .byte 0
+>4eaa	00				cur_k      .byte 0
+>4eab	00				prev_k     .byte 0
+>4eac	00				shift      .byte 0
+>4ead	00				code       .byte 0
+>4eae	00				rep_cnt    .byte 0
+>4eaf	00				tmp        .byte 0
+>4eb0	00				tmpdir     .byte 0
+>4eb1	00				tmpcol     .byte 0
+>4eb2	00				cur        .byte 0
+>4eb3	ff				flash_item .byte $ff
+>4eb4	00				flash_t    .byte 0
+>4eb5	00				help_dirty .byte 0
+>4eb6	00				exit_flag  .byte 0
+>4eb7	00 00 00			digbuf     .fill 3, 0
+>4eba	00				bar_y      .byte 0
+>4ebb	00				sh_cnt     .byte 0
+>4ebc	00				sh_phase   .byte 0
+
+;******  Return to file: C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\main.asm
+
+
+;******  Processing file: C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\data.asm
+
+>4ebd	01 01 01 00 00 00 00 00		it_type   .byte $01,$01,$01,$00,$00,$00,$00,$00,$05,$00,$06
+>4ec5	05 00 06
+>4ec8	04 05 06 07 08 09 0a 0b		it_row    .byte $04,$05,$06,$07,$08,$09,$0a,$0b,$0c,$0d,$0e
+>4ed0	0c 0d 0e
+>4ed3	0f 10 15 0b 0e 11 15 01		it_len    .byte $0f,$10,$15,$0b,$0e,$11,$15,$01,$09,$01,$0a
+>4edb	09 01 0a
+>4ede	00 00 00 00 00 00 00 00		it_min    .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+>4ee6	00 00 00
+>4ee9	01 01 01 00 00 00 00 00		it_max    .byte $01,$01,$01,$00,$00,$00,$00,$00,$00,$00,$00
+>4ef1	00 00 00
+>4ef4	00 00 00 00 00 00 00 00		it_def    .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+>4efc	00 00 00
+>4eff	38 3b 08 fe fe fe fe fe		it_key    .byte $38,$3b,$08,$fe,$fe,$fe,$fe,$fe,$12,$fe,$fe
+>4f07	12 fe fe
+>4f0a	00 00 00 00 00 00 00 00		it_ret    .byte $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$00
+>4f12	01 00 00
+>4f15	00 00 00 00 00 00 00 00		it_vbase  .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+>4f1d	00 00 00
+>4f20	00 00 00 00 00 00 00 00		it_gated  .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+>4f28	00 00 00
+>4f2b	00 28 50 78 a0 c8 f0 18		scr_lo    .byte <(SCREEN+0),<(SCREEN+40),<(SCREEN+80),<(SCREEN+120),<(SCREEN+160),<(SCREEN+200),<(SCREEN+240),<(SCREEN+280),<(SCREEN+320),<(SCREEN+360),<(SCREEN+400),<(SCREEN+440),<(SCREEN+480),<(SCREEN+520),<(SCREEN+560),<(SCREEN+600),<(SCREEN+640),<(SCREEN+680),<(SCREEN+720),<(SCREEN+760),<(SCREEN+800),<(SCREEN+840),<(SCREEN+880),<(SCREEN+920),<(SCREEN+960)
+>4f33	40 68 90 b8 e0 08 30 58 80 a8 d0 f8 20 48 70 98
+>4f43	c0
+>4f44	04 04 04 04 04 04 04 05		scr_hi    .byte >(SCREEN+0),>(SCREEN+40),>(SCREEN+80),>(SCREEN+120),>(SCREEN+160),>(SCREEN+200),>(SCREEN+240),>(SCREEN+280),>(SCREEN+320),>(SCREEN+360),>(SCREEN+400),>(SCREEN+440),>(SCREEN+480),>(SCREEN+520),>(SCREEN+560),>(SCREEN+600),>(SCREEN+640),>(SCREEN+680),>(SCREEN+720),>(SCREEN+760),>(SCREEN+800),>(SCREEN+840),>(SCREEN+880),>(SCREEN+920),>(SCREEN+960)
+>4f4c	05 05 05 05 05 06 06 06 06 06 06 06 07 07 07 07
+>4f5c	07
+>4f5d	61 64				str_lo    .byte <str0,<str1
+>4f5f	4f 4f				str_hi    .byte >str0,>str1
+>4f61	0f 06 06			str0     .byte $0f,$06,$06
+>4f64	20 0f 0e			str1     .byte $20,$0f,$0e
+>4f67	7d 9b bd 00 00 00 00 00		help_lo   .byte <help0,<help1,<help2,0,0,0,0,0,<help8,0,<help10
+>4f6f	de 00 f6
+>4f72	4f 4f 4f 00 00 00 00 00		help_hi   .byte >help0,>help1,>help2,0,0,0,0,0,>help8,0,>help10
+>4f7a	4f 00 4f
+>4f7d	06 14 08 05 20 0c 09 06		help0    .byte 6,$14,$08,$05,$20,$0c,$09,$06,$05,$20,$03,$0f,$15,$0e,$14,$05,$12,$20,$0e,$05,$16,$05,$12,$20,$04,$12,$0f,$10,$13,$ff
+>4f85	05 20 03 0f 15 0e 14 05 12 20 0e 05 16 05 12 20
+>4f95	04 12 0f 10 13 ff
+>4f9b	04 05 0e 05 12 07 19 20		help1    .byte 4,$05,$0e,$05,$12,$07,$19,$20,$04,$0f,$05,$13,$20,$0e,$0f,$14,$20,$13,$14,$0f,$10,$20,$01,$0c,$0c,$20,$08,$01,$1a,$01,$12,$04,$13,$ff
+>4fa3	04 0f 05 13 20 0e 0f 14 20 13 14 0f 10 20 01 0c
+>4fb3	0c 20 08 01 1a 01 12 04 13 ff
+>4fbd	04 03 0f 0c 0c 05 03 14		help2    .byte 4,$03,$0f,$0c,$0c,$05,$03,$14,$20,$14,$08,$05,$20,$0a,$05,$14,$10,$01,$03,$0b,$20,$09,$0e,$20,$14,$08,$05,$20,$07,$01,$0d,$05,$ff
+>4fc5	20 14 08 05 20 0a 05 14 10 01 03 0b 20 09 0e 20
+>4fd5	14 08 05 20 07 01 0d 05 ff
+>4fde	09 06 09 16 05 2d 10 01		help8    .byte 9,$06,$09,$16,$05,$2d,$10,$01,$07,$05,$20,$13,$08,$0f,$12,$14,$20,$0d,$01,$0e,$15,$01,$0c,$ff
+>4fe6	07 05 20 13 08 0f 12 14 20 0d 01 0e 15 01 0c ff
+>4ff6	0b 0a 0f 19 13 14 09 03		help10    .byte 11,$0a,$0f,$19,$13,$14,$09,$03,$0b,$20,$09,$0e,$20,$10,$0f,$12,$14,$20,$32,$ff
+>4ffe	0b 20 09 0e 20 10 0f 12 14 20 32 ff
+.500a					runs
+>500a	04 04 0f 15 0e 0c 09 0d		    .byte 4,4,15,$15,$0e,$0c,$09,$0d,$09,$14,$05,$04,$20,$0c,$09,$16,$05,$13,$ff
+>5012	09 14 05 04 20 0c 09 16 05 13 ff
+>501d	04 14 0b fe 2e 0e		    .byte 4,20,11,$fe,46,14
+>5023	04 01 08 31 ff			    .byte 4,1,8,$31,$ff
+>5028	05 04 0f 15 0e 0c 09 0d		    .byte 5,4,15,$15,$0e,$0c,$09,$0d,$09,$14,$05,$04,$20,$05,$0e,$05,$12,$07,$19,$ff
+>5030	09 14 05 04 20 05 0e 05 12 07 19 ff
+>503c	05 15 0b fe 2e 0d		    .byte 5,21,11,$fe,46,13
+>5042	05 01 08 32 ff			    .byte 5,1,8,$32,$ff
+>5047	06 04 0f 0c 05 16 05 0c		    .byte 6,4,15,$0c,$05,$16,$05,$0c,$20,$31,$20,$0a,$05,$14,$10,$01,$03,$0b,$20,$02,$0f,$0e,$15,$13,$ff
+>504f	20 31 20 0a 05 14 10 01 03 0b 20 02 0f 0e 15 13
+>505f	ff
+>5060	06 1a 0b fe 2e 08		    .byte 6,26,11,$fe,46,8
+>5066	06 01 08 33 ff			    .byte 6,1,8,$33,$ff
+>506b	07 02 08 40 40 40 40 40		    .byte 7,2,8,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$20,$04,$15,$12,$09,$0e,$07,$20,$10,$0c,$01,$19,$20,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$ff
+>5073	40 40 40 40 40 40 20 04 15 12 09 0e 07 20 10 0c
+>5083	01 19 20 40 40 40 40 40 40 40 40 40 40 40 40 ff
+>5093	08 04 0f 1f 20 20 20 0c		    .byte 8,4,15,$1f,$20,$20,$20,$0c,$05,$16,$05,$0c,$20,$13,$0b,$09,$10,$ff
+>509b	05 16 05 0c 20 13 0b 09 10 ff
+>50a5	09 04 0f 06 31 20 20 12		    .byte 9,4,15,$06,$31,$20,$20,$12,$05,$06,$09,$0c,$0c,$20,$05,$0e,$05,$12,$07,$19,$ff
+>50ad	05 06 09 0c 0c 20 05 0e 05 12 07 19 ff
+>50ba	0a 04 0f 06 33 20 20 09		    .byte 10,4,15,$06,$33,$20,$20,$09,$0e,$16,$09,$0e,$03,$09,$02,$0c,$05,$20,$0f,$0e,$2f,$0f,$06,$06,$ff
+>50c2	0e 16 09 0e 03 09 02 0c 05 20 0f 0e 2f 0f 06 06
+>50d2	ff
+>50d3	0c 04 0f 07 01 0d 05 20		    .byte 12,4,15,$07,$01,$0d,$05,$20,$04,$0f,$03,$13,$ff
+>50db	04 0f 03 13 ff
+>50e0	0c 01 08 04 ff			    .byte 12,1,8,$04,$ff
+>50e5	0e 04 0f 13 14 01 12 14		    .byte 14,4,15,$13,$14,$01,$12,$14,$20,$07,$01,$0d,$05,$ff
+>50ed	20 07 01 0d 05 ff
+>50f3	00 0d 07 12 20 15 20 02		    .byte 0,13,7,$12,$20,$15,$20,$02,$20,$09,$20,$03,$20,$0f,$20,$0e,$ff
+>50fb	20 09 20 03 20 0f 20 0e ff
+>5104	01 0b 0f 02 15 09 0c 04		    .byte 1,11,15,$02,$15,$09,$0c,$04,$20,$31,$38,$20,$2d,$20,$14,$12,$01,$09,$0e,$05,$12,$ff
+>510c	20 31 38 20 2d 20 14 12 01 09 0e 05 12 ff
+>511a	02 00 09 fe 40 28		    .byte 2,0,9,$fe,64,40
+>5120	16 00 09 fe 40 28		    .byte 22,0,9,$fe,64,40
+>5126	17 00 0c 15 10 2f 04 0f		    .byte 23,0,12,$15,$10,$2f,$04,$0f,$17,$0e,$20,$13,$05,$0c,$05,$03,$14,$20,$20,$0c,$05,$06,$14,$2f,$12,$09,$07,$08,$14,$20,$03,$08,$01,$0e,$07,$05,$20,$20,$06,$09,$12,$05,$ff
+>512e	17 0e 20 13 05 0c 05 03 14 20 20 0c 05 06 14 2f
+>513e	12 09 07 08 14 20 03 08 01 0e 07 05 20 20 06 09
+>514e	12 05 ff
+>5151	ff				    .byte $ff
+>5152	aa aa aa 55 55 55 55 55		bar_shape .byte $aa,$aa,$aa,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$aa,$aa,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+>515a	55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55
+>516a	55 55 55 aa aa aa 00 00 00 00 00 00 00 00 00 00
+>517a	00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>518a	00 00 00 00 00 00 00 00
+>5192	18 48 78 a8 d8 08 38		bar_x     .byte $18,$48,$78,$a8,$d8,$08,$38
+>5199	09 09 08 08 07 07 01 01		sh_tab    .byte $09,$09,$08,$08,$07,$07,$01,$01,$01,$01,$07,$07,$08,$08,$09,$09
+>51a1	01 01 07 07 08 08 09 09
+.51a9					apply_results
+.51a9	60		rts		    rts
+
+;******  Return to file: C:\C64\Source\Crack_Rubicon\Nachbau\sources\project\integration_final18\build\menu\main.asm
+
+.51aa					tm_end
+
+;******  End of listing
