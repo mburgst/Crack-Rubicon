@@ -12,7 +12,7 @@ No other group's crack implementation and no protection tips from the internet w
 ## Build 18 (trainer menu)
 
 Build 18 replaces only the start program `RUBICON` on disk A: the trainer menu now
-uses the shared TrainerMenuKit (`C:\C64\Source\TrainerMenuKit`). The screen is built
+uses the shared [TrainerMenuKit](https://github.com/mburgst/TrainerMenuKit). The screen is built
 once and afterwards only the changed values and the cursor bar are updated in the
 border, so nothing is redrawn while you choose. Controls: UP/DOWN (joystick or
 cursor keys) select, LEFT/RIGHT or FIRE/SPACE change, RETURN starts from any line;
