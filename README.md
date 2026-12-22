@@ -9,6 +9,22 @@ Dali-packed files on two standard 35-track D64 images.
 
 No other group's crack implementation and no protection tips from the internet were used.
 
+## Build 19 (start level and in-game switches)
+
+Images: `Disketten/Rubicon_Build19_*` (checksums in `Disketten/BUILD19-SHA256SUMS`).
+
+- Menu key 4: start level 1-5. Starting at a side B level from the D64 pair asks for
+  side B first. Level 1 behaves as before.
+- In the game: **F5** switches unlimited lives, **F7** unlimited energy. The border
+  flashes green (now on) or red (now off). The left arrow, F1 and F3 keys are unchanged.
+- Source, build and test: `Nachbau/sources/project/integration_final19/` (`build19.py`,
+  `test_build19.py`, `run_tests.py`). Compared with build 17/18 it changes the start
+  program and the files 05-1, 06-1, 02-3, D2-0 and E2-0.
+- Tested in hidden VICE 3.10 on PAL: every start level on a 1541 (D64 pair) and on a
+  1581 (D81), both keys on and off, further play and the next level with the switches kept.
+  The menu alone also passes on NTSC; the game itself still does not run there.
+- Not tested: real hardware, the ending from a level 5 start, a new game after game over.
+
 ## Build 18 (trainer menu)
 
 Build 18 replaces only the start program `RUBICON` on disk A: the trainer menu now
