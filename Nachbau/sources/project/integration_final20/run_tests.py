@@ -1,4 +1,4 @@
-"""All build 19 checks, three VICE at a time."""
+"""All build 20 checks, three VICE at a time."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess, sys
@@ -6,7 +6,7 @@ JOBS = [('menu', 'pal'), ('menu', 'ntsc')] + [(k, str(n)) for n in range(1, 6) f
 
 
 def job(a):
-    r = subprocess.run([sys.executable, str(Path(__file__).with_name('test_build19.py')), *a], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(Path(__file__).with_name('test_build20.py')), *a], capture_output=True, text=True)
     return r.returncode, r.stdout + (r.stderr[-600:] if r.returncode else '')
 
 

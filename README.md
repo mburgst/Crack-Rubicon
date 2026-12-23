@@ -9,6 +9,27 @@ Dali-packed files on two standard 35-track D64 images.
 
 No other group's crack implementation and no protection tips from the internet were used.
 
+![Trainer menu of the Rubicon crack](docs/trainer-menu.png)
+
+## Build 20 (current version: new game guide)
+
+Images: `Disketten/Rubicon_Build20_*` (checksums in `Disketten/BUILD20-SHA256SUMS`).
+
+- Menu key **D** opens a six-page guide: mission, controls, status panel, start menu, trainer keys
+  including F5/F7, disks and loading. SPACE/B, the cursor keys or joystick port 2 turn the page,
+  RETURN or fire goes back to the menu with all choices kept. `LOAD"DOCS",8,1` and `RUN` shows the
+  same guide without the game. (`DOCS.prg` in the main folder is still the older build 17 guide.)
+- Only the files RUBICON and DOCS on disk A differ from build 19; disk B is identical.
+- Start program, trainer code and guide are now KickAssembler sources; before the text changes they
+  gave exactly the build 19 disks and the old DOCS file.
+- Source, build and test: `Nachbau/sources/project/integration_final20/` (`build20.py`,
+  `test_build20.py`, `run_tests.py`). Needs Java and KickAssembler 5; set `KICKASS` to the path of
+  `KickAss.jar` if needed.
+- Tested in hidden VICE 3.10: menu and all guide pages on PAL and NTSC; on PAL also every start level
+  on a 1541 (D64 pair) and a 1581 (D81), both keys on and off, further play and the next level.
+  The game itself does not run on NTSC.
+- Not tested: real hardware, the ending from a level 5 start, a new game after game over.
+
 ## Build 19 (start level and in-game switches)
 
 Images: `Disketten/Rubicon_Build19_*` (checksums in `Disketten/BUILD19-SHA256SUMS`).
@@ -17,8 +38,7 @@ Images: `Disketten/Rubicon_Build19_*` (checksums in `Disketten/BUILD19-SHA256SUM
   side B first. Level 1 behaves as before.
 - In the game: **F5** switches unlimited lives, **F7** unlimited energy. The border
   flashes green (now on) or red (now off). The left arrow, F1 and F3 keys are unchanged.
-- Source, build and test: `Nachbau/sources/project/integration_final19/` (`build19.py`,
-  `test_build19.py`, `run_tests.py`). Compared with build 17/18 it changes the start
+- Its source is in the Git history; build 20 continues it. Compared with build 17/18 it changes the start
   program and the files 05-1, 06-1, 02-3, D2-0 and E2-0.
 - Tested in hidden VICE 3.10 on PAL: every start level on a 1541 (D64 pair) and on a
   1581 (D81), both keys on and off, further play and the next level with the switches kept.
