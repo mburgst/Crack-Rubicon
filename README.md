@@ -1,141 +1,114 @@
-# Rubicon – Build 17 (C64 crack)
+# Rubicon – PAL and NTSC (C64 crack, build 22)
 
 A from-scratch crack of **Rubicon** (21st Century Entertainment, 1991) for the
-Commodore 64. It is built from the archived PAL images of both disk sides from the
-C64 Preservation Project 10th Anniversary Collection. The original loading path and
-the protection checks (CIA/timer, loader-byte and checksum dependencies) are replaced.
-The game loads with Krill's IRQ loader, and all 56 game segments are stored as normal,
-Dali-packed files on two standard 35-track D64 images.
-
-No other group's crack implementation and no protection tips from the internet were used.
+Commodore 64, built from the archived PAL images of the C64 Preservation Project 10th Anniversary
+Collection. The original loading path and the protection checks (CIA/timer, loader-byte and checksum
+dependencies) are replaced. All 56 game segments are normal, Dali-packed files, loaded by Krill's
+IRQ loader. No other group's crack and no protection tips from the internet were used.
 
 ![Trainer menu of the Rubicon crack](docs/trainer-menu.png)
 
-## Build 20 (current version: new game guide)
+## Features
 
-Images: `Disketten/Rubicon_Build20_*` (checksums in `Disketten/BUILD20-SHA256SUMS`).
-
-- Menu key **D** opens a six-page guide: mission, controls, status panel, start menu, trainer keys
-  including F5/F7, disks and loading. SPACE/B, the cursor keys or joystick port 2 turn the page,
-  RETURN or fire goes back to the menu with all choices kept. `LOAD"DOCS",8,1` and `RUN` shows the
-  same guide without the game. (`DOCS.prg` in the main folder is still the older build 17 guide.)
-- Only the files RUBICON and DOCS on disk A differ from build 19; disk B is identical.
-- Start program, trainer code and guide are now KickAssembler sources; before the text changes they
-  gave exactly the build 19 disks and the old DOCS file.
-- Source, build and test: `Nachbau/sources/project/integration_final20/` (`build20.py`,
-  `test_build20.py`, `run_tests.py`). Needs Java and KickAssembler 5; set `KICKASS` to the path of
-  `KickAss.jar` if needed.
-- Tested in hidden VICE 3.10: menu and all guide pages on PAL and NTSC; on PAL also every start level
-  on a 1541 (D64 pair) and a 1581 (D81), both keys on and off, further play and the next level.
-  The game itself does not run on NTSC.
-- Not tested: real hardware, the ending from a level 5 start, a new game after game over.
-
-## Build 19 (start level and in-game switches)
-
-Images: `Disketten/Rubicon_Build19_*` (checksums in `Disketten/BUILD19-SHA256SUMS`).
-
-- Menu key 4: start level 1-5. Starting at a side B level from the D64 pair asks for
-  side B first. Level 1 behaves as before.
-- In the game: **F5** switches unlimited lives, **F7** unlimited energy. The border
-  flashes green (now on) or red (now off). The left arrow, F1 and F3 keys are unchanged.
-- Its source is in the Git history; build 20 continues it. Compared with build 17/18 it changes the start
-  program and the files 05-1, 06-1, 02-3, D2-0 and E2-0.
-- Tested in hidden VICE 3.10 on PAL: every start level on a 1541 (D64 pair) and on a
-  1581 (D81), both keys on and off, further play and the next level with the switches kept.
-  The menu alone also passes on NTSC; the game itself still does not run there.
-- Not tested: real hardware, the ending from a level 5 start, a new game after game over.
-
-## Build 18 (trainer menu)
-
-Build 18 replaces only the start program `RUBICON` on disk A: the trainer menu now
-uses the shared [TrainerMenuKit](https://github.com/mburgst/TrainerMenuKit). The screen is built
-once and afterwards only the changed values and the cursor bar are updated in the
-border, so nothing is redrawn while you choose. Controls: UP/DOWN (joystick or
-cursor keys) select, LEFT/RIGHT or FIRE/SPACE change, RETURN starts from any line;
-1/2/3 toggle the trainers and D opens the manual directly. Bytes from `$1000` on
-(Krill resident, stage 2, installer), BASE, DOCS, every game file and disk B are
-unchanged from build 17. Images: `Disketten/Rubicon_Build18_*` (checksums in
-`Disketten/BUILD18-SHA256SUMS`); source and build script:
-`Nachbau/sources/project/integration_final18/` (`build18.py`, `test_build18.py`).
-The hidden VICE 3.10 test passes on PAL/1541, PAL/1581 (D81) and NTSC/1541 (menu
-only; the game load itself still does not run on NTSC, as in build 17).
+- **Runs on PAL and NTSC** from the same disks, on a 1541 (two D64 sides) or a 1581 (one D81, no disk
+  change). NTSC plays at 60 Hz, about 20 % faster than PAL; the speed is not adjusted.
+- **Trainers** in the menu and as keys during play, start level 1-5, level skip.
+- **High scores are saved on the disk**, only for games without trainers, and can be reset.
+- **Guide** in the menu with seven pages, also as a program of its own (`LOAD"DOCS",8,1`, `RUN`).
+- **Pause and music keys**; the original game only has RUN/STOP.
+- The explosion near the end of level 5 no longer flickers.
 
 ## Disks
 
-| File | Content |
+| File in `Disketten/` | Content |
 |------|---------|
-| `Disketten/Rubicon_Build17_Seite_A_35T.d64` | Disk A: start program, trainer menu, DOCS, game segments |
-| `Disketten/Rubicon_Build17_Seite_B_35T.d64` | Disk B (byte-identical to the build 15 disk B) |
-| `Disketten/Rubicon_Build17_1581.d81` | **One-disk version for 1581 drives:** both sides on one D81, no disk change (checksum in `Disketten/D81-SHA256SUMS`) |
-| `DOCS.prg` | The five-page short manual as a standalone program |
+| `Rubicon_Build22_1581.d81` | One disk for a 1581 or an emulated 1581 |
+| `Rubicon_Build22_Seite_A_35T.d64` | Side A for a 1541: menu, guide, first part of the game |
+| `Rubicon_Build22_Seite_B_35T.d64` | Side B: levels and high scores |
+| `BUILD22-SHA256SUMS` | Checksums |
+| `Rubicon_Build17_Seite_*.d64` | Older version without NTSC; the build scripts take the unchanged files from it |
 
-**Start:** insert disk A, `LOAD"RUBICON",8,1` and `RUN`, joystick in port 2.
-At `INSERT SIDE B` insert disk B; the game continues by itself.
-With the D81 on a 1581 (or a 1581 emulation) there is no disk change: all files
-are on the same disk and the game simply continues.
+`LOAD"RUBICON",8,1` and `RUN`, joystick in port 2. With the D64 pair insert side B when the game asks;
+it goes on by itself.
 
-The D81 is an exact DOS-file repack of both D64 sides
-(`Nachbau/sources/project/directory_build/build_d81.py`); game files are unchanged.
-`qualify_d81.py` in the same folder ran it natively in VICE 3.10 on a 1581 and the
-D64 pair on a 1541, with level skips through all levels into the ending: 55 of the
-56 game segments were loaded (07-0 was not requested along the skip chain) and
-every one is byte-identical in both runs (`Nachweise/D81_Build17/final/`).
+## Keys
 
-Build 17 does not start on NTSC: in VICE (NTSC, 1541) the screen stays black during
-the first game load. Krill is configured without `NTSC_COMPATIBILITY`, and the
-resident at `$0123` leaves no room to enable it.
+| Trainer menu | |
+|---|---|
+| 1, 2, 3 | unlimited lives, unlimited energy, level 1 jetpack (all off at the start) |
+| 4 | start level 1-5 |
+| 5 | reset the high scores |
+| D | guide: left/right, cursor keys, SPACE or stick turn the page; RETURN, D, RUN/STOP or fire leave |
 
-## Trainer and hotkeys
+| During play | |
+|---|---|
+| ← (top left) | skip the level; the last level leads to the ending |
+| F1 | refill energy |
+| F3 | invincible on/off, stays on in the next level |
+| F5 | unlimited lives on/off |
+| F7 | unlimited energy on/off |
+| P or RUN/STOP | pause; P again or fire goes on |
+| M | music on/off, the sound effects stay |
 
-- Start menu: 1/2/3 toggle infinite lives, infinite energy and the level 1 jetpack
-  bonus (all OFF at start). D opens the manual.
-- ← (left arrow, top left): level skip; the last level leads to the ending.
-- F1: refill energy once.
-- F3: toggle invulnerability; it persists across level changes.
+F3, F5 and F7 flash the border: green is on, red is off. P and M are not trainers.
 
-The full description with file list, memory ranges, protection changes and test scope
-is in [`README_EN.txt`](README_EN.txt) (German original: `README_DE.txt`).
+A menu trainer, another start level or a trainer key pressed during play means no high score entry for
+that game. If the border turns yellow after the name entry, the list was not saved, for example because
+the disk is write-protected; the game goes on.
 
-## Rebuilding
+## Compared with other releases
 
-The `Nachbau/` (rebuild) folder recreates both build 17 D64 images byte for byte from
-the included decoded game segments, the stored initial state and the sources.
+Only trainer menus and release notes were compared (`Trainervergleich/`), no foreign code was read.
 
-Requirements: Python 3, a C compiler, make, perl, awk, cc65 and ACME. The Dali, Krill
-and py65 sources are included with their licenses. VICE/c1541 is optional.
+| | This version | Hokuto Force 2017/2018 | Genesis Project 1991 |
+|---|---|---|---|
+| Unlimited lives, unlimited energy | yes | yes | yes |
+| Level 1 jetpack | yes | yes | no |
+| Level skip | yes | yes | no |
+| Start level 1-5, invincibility, energy refill | yes | not in the menu | no |
+| Switch trainers during play | yes | not in the menu | no |
+| High scores saved | yes | yes | no |
+| No high score entry after using trainers, reset | yes | not mentioned | no |
+
+## Tests
+
+Hidden VICE 3.10, PAL and NTSC, 1541 and 1581: menu, guide, every start level, all keys, level change,
+high scores (save, read back, no entry with trainers, reset, write protection) and a new game after game
+over. The ending with name entry and next game was run from a level 5 start on a 1581. With build 21,
+which has the same NTSC code, 35 saved positions of a complete PAL playthrough with all end bosses were
+also continued on NTSC for about 1000 pictures each without a lost picture.
+
+Not tested: real hardware, and one uninterrupted playthrough on NTSC.
+
+## Building
+
+`Nachbau/sources/project/integration_final22/` holds the source, build and tests:
 
 ```sh
-cd Nachbau
-python3 verify_package.py
-python3 rebuild.py --work /absolute/new/work/folder
+python build22.py       # disks in build/
+python run_tests.py     # all checks in hidden VICE
 ```
 
-Tool paths can be set with `--ca65`, `--ld65`, `--ar65`, `--acme` and `--c1541`;
-`--help` lists all options. The work folder must be new and outside the repository.
-Details: `Nachbau/README_EN.txt` and `Nachbau/THIRD_PARTY_NOTICES_EN.md`.
+It needs Python 3, Java, KickAssembler 5, cc65, Perl, Dali, c1541 and
+[TrainerMenuKit](https://github.com/mburgst/TrainerMenuKit). `paths.py` lists the tool paths and the
+environment variables to set them; `KICKASS`, `CC65_BIN` and `PERL` work the same way. `STATUS.md` in that
+folder describes how the parts work.
+
+`Nachbau/rebuild.py` recreates the two build 17 images byte for byte from the decoded game segments; see
+`Nachbau/README_EN.txt`. The memory map, file list and protection changes are in
+[`README_EN.txt`](README_EN.txt).
 
 ## Repository layout
 
-The folder names are German because the package manifests, checksums and rebuild
-scripts reference them; renaming would break byte-exact verification.
+| Path | Contents |
+|------|----------|
+| `Disketten/` | disks |
+| `Nachbau/` | sources, game segments, third-party components, build scripts |
+| `Trainervergleich/` | screenshots and notes on the trainer menus of other releases |
+| `Originale/` | origin and hashes of the original images; the images are not included |
 
-| Path | Meaning | Contents |
-|------|---------|----------|
-| `Disketten/` | disks | Released build 17 images |
-| `Nachbau/` | rebuild | Sources, inputs, third-party components and scripts for the byte-exact rebuild |
-| `Nachweise/Freigabe/` | evidence / approval | Acceptance and test reports for build 17 |
-| `Historie/Verworfene_Gruppierung_Build16/` | history / dropped grouping | Dropped file-grouping attempt from build 16 |
-| `Trainervergleich/` | trainer comparison | Comparison with trainer menus of other releases (screenshots and notes only) |
-| `Originale/` | originals | Provenance and hashes of the original images (images not included) |
-| `MANIFEST.json`, `SHA256SUMS`, `PATH_MAP.json` | | Package manifest, checksums and evidence path mapping |
-
-A few historical notes (`*_DE.txt` in `Historie/` and `Nachweise/`) remain in German.
-
-## Not included in this repository
-
-The original disk images (G64/NBZ), the build 13 archive and the large evidence
-workspace under `Nachweise/workspace` (VICE recordings, about 200 MB) are kept locally.
-`SHA256SUMS` and `MANIFEST.json` therefore also list files that are missing here.
+Builds 18 to 20, the test reports of build 17 and the dropped build 16 were removed from the current tree;
+they are still in the Git history.
 
 ## Credits
 

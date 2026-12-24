@@ -1,7 +1,0 @@
-al 0014B6 .group_resume
-al 001439 .group_wrapper
-al 0014DC .group_wrapper_end
-al 001457 .groups_loaded
-al 001452 .restore_selector
-al 001481 .scatter_a_last
-al 00148F .scatter_c_last

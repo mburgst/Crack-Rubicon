@@ -1,4 +1,0 @@
-al 00E01C .after_base
-al 00E099 .before_game
-al 00E09C .load_error
-al 00E000 .start
