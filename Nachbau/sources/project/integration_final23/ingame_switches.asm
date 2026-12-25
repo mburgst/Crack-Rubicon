@@ -1,12 +1,11 @@
 // Rubicon build 19: keys F5/F7 switch unlimited lives/energy during play, and the
-// start level chosen in the menu. Imported last by hotkeys.asm.
+// music at its original speed on NTSC. The start level is set in level_screen.asm.
 // Reached by JMP from the key scan like the F1/F3 code: no JSR, no stack use.
 // from the other parts: pressed_edges, switches_done
 
 .label UNLIMITED_LIVES = $0504  // the game's own flag, tested at $0934; $9f = on
 .label ENERGY_CODE = $0736      // same nine bytes as the menu option patches
-.label LEVEL_INDEX = $cfe9
-.label LEVEL_DIGIT = $1ad2      // sprite digit of the "level" screen
+.label MUSIC_COUNT = $0b13      // unused since the JMP at $0b10
 
 switches_start:
 flash_count: .byte 0
@@ -49,21 +48,7 @@ flash:
 energy_change:                  // $a4,$35,$f0,$55,$a4,$33,$88,$d0,$07 is the original
         .byte $a4^$a9, $35^$00, $f0^$85, $55^$35, $a4^$85, $33^$36, $88^$4c, $d0^$8f, $07^$07
 
-// Called at $18af of the level screen (06-1) instead of LDA $cfe9, right after
-// 05-1 was loaded for a new game. Later level changes pass through unchanged.
-start_level_hook:
-        lsr level_pending
-        bcc level_ready
-        lda TRAINER_FLAGS
-        and #TRAINER_LEVEL
-        beq level_ready
-        lsr
-        sta LEVEL_INDEX
-        clc
-        adc #$54
-        sta LEVEL_DIGIT
-level_ready:
-        lda LEVEL_INDEX
-        rts
+game_music:
+        MusicSpeed($af03, MUSIC_COUNT)
 switches_end:
 .errorif switches_end > $156e, "switches overlap original A2 overlay"

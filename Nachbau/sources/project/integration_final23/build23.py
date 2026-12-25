@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Rubicon build 22: PAL and NTSC.
+"""Build Rubicon build 23: PAL and NTSC.
 
 Changed files against build 17: DOCS, RUBICON (menu), 05-1 (hotkey code after the original data) and
 06-1 (one displaced LDA $cfe9 in the level screen). Every other file on both
@@ -77,9 +77,14 @@ def game_files():
     jobs = {'05-1': 's2_05_segment_01_1000_12fb', '06-1': 's2_06_segment_01_1800_1b3e',
             '02-3': 's1_02_segment_03_0506_1000', 'A2-0': 's2_10_segment_00_156e_3000',
             'B2-0': 's2_12_segment_00_1642_3000', 'C2-0': 's2_14_segment_00_15ed_3000', 'D2-0': 's2_16_segment_00_16f7_3000',
-            '03-4': 's2_03_segment_04_1000_1ad3', 'E2-0': 's2_18_segment_00_1823_3000', 'E2-1': 's2_18_segment_01_e000_ec73'}
+            '03-4': 's2_03_segment_04_1000_1ad3', 'E2-0': 's2_18_segment_00_1823_3000', 'E2-1': 's2_18_segment_01_e000_ec73', '08-1': 's2_08_segment_01_4000_be68'}
     fill, fill_lab = assemble(HERE / 'level5_fill.asm', BUILD / 'level5_fill.bin')
+    platform, platform_lab = assemble(HERE / 'level4_platform.asm', BUILD / 'level4_platform.bin')
     title, title_lab = assemble(HERE / 'highscore_title.asm', BUILD / 'highscore_title.bin')
+    (BUILD / 'hotkeys_layout.asm').write_text(f".label LEVEL_PENDING = ${lab['level_pending']:04x}\n.label KEY_MASK = ${lab['key_mask']:04x}\n")
+    screen, screen_lab = assemble(HERE / 'level_screen.asm', BUILD / 'level_screen.bin')
+    ending, ending_lab = assemble(HERE / 'ending_music.asm', BUILD / 'ending_music.bin')
+    lab['start_level_hook'] = screen_lab['start_level_hook']
     def job(item):
         name, stem = item
         start = int(stem.split('_')[-2], 16)
@@ -102,19 +107,31 @@ def game_files():
         for address, before, after in NTSC.get(name, ()):
             patch(new, start, address, before, bytes.fromhex(after))
         if name == '02-3':
-            patch(new, start, 0x0b10, 'a9604c9507', b'\x4c' + word('frame_guard') + b'\xea\xea')
+            patch(new, start, 0x0b10, 'a9604c9507', b'\x4c' + word('frame_guard') + b'\x06\xea')    # $0b13: MUSIC_COUNT
+            patch(new, start, 0x07ee, '2003af', b'\x20' + word('game_music'))
             patch(new, start, 0x0afd, 'ad00dc2910', b'\x20' + word('resume_check') + b'\xea\xea')
         if name == 'E2-1':                         # ldy # stays (its operand is the width), then jmp fill_start
             patch(new, start, 0xe7d2, 'a9ff99', b'\x4c' + fill_lab['fill_start'].to_bytes(2, 'little'))
         if name == '03-4':
             patch(new, start, 0x103b, 'a9f98505', b'\x4c' + title_lab['highscore_start'].to_bytes(2, 'little') + b'\xea')
             patch(new, start, 0x1a71, '4c1d11', b'\x4c' + title_lab['highscore_save'].to_bytes(2, 'little'))
+            for address in (0x1477, 0x16aa, 0x1870):
+                patch(new, start, address, '20d0e1', b'\x20' + title_lab['title_music'].to_bytes(2, 'little'))
+            patch(new, start, 0x19c7, '2010ef', b'\x20' + title_lab['name_music'].to_bytes(2, 'little'))
             new += title
+        if name == '08-1':
+            patch(new, start, 0x6059, '2000e0', b'\x20' + ending_lab['ending_music'].to_bytes(2, 'little'))
+            new += ending
         first = start
         if name == 'E2-0':
             first, new = fill_lab['fill_start'], fill + new
+        if name == 'D2-0':
+            patch(new, start, 0x1f70, 'a5fdc9ecb020c9a8901c', b'\x20' + platform_lab['platform_gone'].to_bytes(2, 'little') + bytes.fromhex('b021eaeaeaeaea'))
+            first, new = platform_lab['platform_gone'], platform + new
         if name == '06-1':
             patch(new, start, 0x18af, 'ade9cf', b'\x20' + word('start_level_hook'))
+            patch(new, start, 0x1a57, '2000e0', b'\x20' + screen_lab['level_music'].to_bytes(2, 'little'))
+            new += screen
         assert pack(name + '_17', start, bytes(raw)) == read17(name), name + ': build 17 file not reproduced'
         return name, pack(name, first, bytes(new)), dict(file=name, start=f'${first:04x}', bytes=len(new), sha256=sha(bytes(new)))
     with ThreadPoolExecutor(4) as pool:
@@ -160,8 +177,8 @@ def main():
     log = run([DALI, '--sfx', '0x080d', '--01', '0x37', '--cli', '-o', BUILD / 'RUBICON.prg',
                BUILD / 'RUBICON_unpacked.prg'])
     (BUILD / 'boot_pack.log').write_text(log)
-    side_a = BUILD / 'Rubicon_Build22_Seite_A_35T.d64'
-    side_b = BUILD / 'Rubicon_Build22_Seite_B_35T.d64'
+    side_a = BUILD / 'Rubicon_Build23_Seite_A_35T.d64'
+    side_b = BUILD / 'Rubicon_Build23_Seite_B_35T.d64'
     shutil.copyfile(SIDE_A17, side_a)
     shutil.copyfile(SIDE_B17, side_b)
     run([C1541, '-attach', side_a, '-delete', 'rubicon', '-write', BUILD / 'RUBICON.prg', 'rubicon',
@@ -179,12 +196,12 @@ def main():
     assert names[0] == 'rubicon', names
     run([C1541, '-attach', side_a, '-read', 'rubicon', BUILD / 'RUBICON.readback.prg'])
     assert (BUILD / 'RUBICON.readback.prg').read_bytes() == (BUILD / 'RUBICON.prg').read_bytes()
-    d81 = BUILD / 'Rubicon_Build22_1581.d81'
+    d81 = BUILD / 'Rubicon_Build23_1581.d81'
     d81.unlink(missing_ok=True)
     run([sys.executable, HERE.parent / 'directory_build/build_d81.py', '--side-a', side_a,
          '--side-b', side_b, '--out', d81])
     result = {
-        'build': 22, 'change': 'PAL and NTSC, high scores saved on disk, keys P and M, new guide reader', 'changed_files': records, 'hotkey_labels': {k: f'${v:04x}' for k, v in lab.items()},
+        'build': 23, 'change': 'original music speed on NTSC, menu keys T, R and F1', 'changed_files': records, 'hotkey_labels': {k: f'${v:04x}' for k, v in lab.items()},
         'menu': json.loads((BUILD / 'menu/report.json').read_text()) | {'labels': None},
         'boot_unpacked_bytes': len(boot), 
         'labels': {k: f'${v:04x}' for k, v in labels.items()},

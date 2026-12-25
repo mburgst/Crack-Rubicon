@@ -1,8 +1,9 @@
-// Rubicon build 22: high scores on disk. Appended to the title program 03-4 at $1ad3.
+// Rubicon build 23: high scores on disk. Appended to the title program 03-4 at $1ad3.
 // Hooks: $103b (start of the title, before the score is compared with the list) and
 // $1a71 (name entered, new entry is in the list). Both run with interrupts off and a blank screen.
 .encoding "petscii_upper"
 #import "inputs/trainer_config.asm"
+#import "music_speed.asm"
 .label HIGHSCORES = $03ba       // 30 entries, 7 letters + 4 digits, rank 30 first
 .const HIGHSCORE_SIZE = 330
 .label UNLIMITED_LIVES = $0504
@@ -34,7 +35,9 @@ highscore_start:
         bne !-
 compare:
         lda TRAINER_FLAGS       // any trainer in the last game: no entry
-        and #$ff-TRAINER_LIVES  // $0504 says whether lives are unlimited now
+        and #$ff-TRAINER_NTSC
+        cmp #TRAINERS_OFF
+        beq clean
         ora UNLIMITED_LIVES
         beq clean
         lda TRAINER_FLAGS
@@ -58,6 +61,12 @@ highscore_save:
         ora #TRAINER_USED
         sta TRAINER_FLAGS
         jmp $0506               // load the title again
+
+title_music:
+        MusicSpeed($e1d0, title_count)
+title_count: .byte 6
+name_music:                     // the name entry
+        MusicSpeed($ef10, title_count)
 
 load:   lda $dd00               // as in the adapter
         and #$03

@@ -8,30 +8,40 @@
  "theme": "gold",
  "title": [
   "R U B I C O N",
-  "BUILD 22 - TRAINER"
+  "BUILD 23 - TRAINER"
  ],
  "footer": "UP/DOWN SELECT  LEFT/RIGHT CHANGE  FIRE",
  "items": [
+  {
+   "type": "master",
+   "id": "master",
+   "text": "TRAINERS",
+   "key": "T",
+   "help": "OFF: ORIGINAL GAME, NO TRAINER KEYS"
+  },
   {
    "type": "toggle",
    "id": "lives",
    "text": "UNLIMITED LIVES",
    "key": "1",
-   "help": "THE LIFE COUNTER NEVER DROPS"
+   "help": "THE LIFE COUNTER NEVER DROPS",
+   "gated": true
   },
   {
    "type": "toggle",
    "id": "energy",
    "text": "UNLIMITED ENERGY",
    "key": "2",
-   "help": "ENERGY DOES NOT STOP ALL HAZARDS"
+   "help": "ENERGY DOES NOT STOP ALL HAZARDS",
+   "gated": true
   },
   {
    "type": "toggle",
    "id": "jetpack",
    "text": "LEVEL 1 JETPACK BONUS",
    "key": "3",
-   "help": "COLLECT THE JETPACK IN THE GAME"
+   "help": "COLLECT THE JETPACK IN THE GAME",
+   "gated": true
   },
   {
    "type": "number",
@@ -42,18 +52,19 @@
     1,
     5
    ],
-   "help": "THE FIVE LEVELS OF THE GAME"
+   "help": "THE FIVE LEVELS OF THE GAME",
+   "gated": true
   },
   {
    "type": "toggle",
    "id": "reset",
    "text": "RESET HIGH SCORES",
-   "key": "5",
+   "key": "R",
    "help": "PUTS THE ORIGINAL LIST BACK ON DISK"
   },
   {
    "type": "separator",
-   "text": "DURING PLAY"
+   "text": "DURING PLAY, TRAINERS ON"
   },
   {
    "type": "text",
@@ -99,7 +110,8 @@
    "text": "START GAME",
    "return": 0,
    "cursor": true,
-   "help": "JOYSTICK IN PORT 2"
+   "help": "JOYSTICK IN PORT 2",
+   "key": "F1"
   }
  ]
 }

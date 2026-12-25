@@ -67,13 +67,14 @@ docs_page_2:
 
 docs_page_3:
     Title("RUBICON - START MENU")
+    Line("T  TRAINERS ON/OFF. OFF: THE ORIGINAL")
+    Line("   GAME WITHOUT TRAINER KEYS.")
     Line("1  UNLIMITED LIVES")
     Line("2  UNLIMITED ENERGY")
     Line("3  LEVEL 1 JETPACK BONUS")
     Line("4  START LEVEL 1-5")
-    Line("5  RESET HIGH SCORES")
-    Line("")
-    Line("ALL TRAINERS START SWITCHED OFF.")
+    Line("R  RESET HIGH SCORES")
+    Line("F1 START THE GAME")
     Line("")
     Line("UNLIMITED ENERGY DOES NOT HELP AGAINST")
     Line("PITS AND CAPTURE. F3 IN THE GAME DOES.")
@@ -97,7 +98,8 @@ docs_page_4:
     Line("F3 STAYS ON IN THE NEXT LEVEL. A NEW")
     Line("GAME STARTS WITH F3 OFF.")
     Line("")
-    Line("THE KEYS DO NOT WORK DURING A PAUSE.")
+    Line("THE KEYS NEED T ON IN THE START MENU.")
+    Line("THEY DO NOT WORK DURING A PAUSE.")
     .byte $fe
 
 docs_page_5:
@@ -114,7 +116,7 @@ docs_page_5:
     Line("WAS NOT SAVED. CHECK THE WRITE")
     Line("PROTECTION OF THE DISK.")
     Line("")
-    Line("MENU KEY 5 PUTS THE ORIGINAL LIST BACK")
+    Line("MENU KEY R PUTS THE ORIGINAL LIST BACK")
     Line("WHEN THE GAME STARTS.")
     .byte $fe
 
@@ -131,5 +133,6 @@ docs_page_6:
     Line("NEEDED. THE 1581 DISK HAS BOTH SIDES.")
     Line("")
     Line("RUNS ON PAL AND NTSC. NTSC MACHINES")
-    Line("PLAY ABOUT 20 PERCENT FASTER.")
+    Line("PLAY ABOUT 20 PERCENT FASTER, WITH THE")
+    Line("MUSIC AT ITS ORIGINAL SPEED.")
     .byte $fe

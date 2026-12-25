@@ -25,6 +25,17 @@ after_base:
     lda #$9f
     sta $0504
 lives_ready:
+    // Lives are done, bit 0 now tells the music which system this is.
+    lsr TRAINER_FLAGS
+!:  lda $d012                   // low byte of the last raster line: PAL $37, NTSC $05 or $06
+!w: cmp $d012
+    beq !w-
+    bmi !-
+    cmp #$20                    // C = 1 on PAL
+    rol TRAINER_FLAGS
+    lda TRAINER_FLAGS
+    eor #TRAINER_NTSC
+    sta TRAINER_FLAGS
     // Restore the original game's starting ZP and its small stack area.
     ldx #$fd
 zp_loop:

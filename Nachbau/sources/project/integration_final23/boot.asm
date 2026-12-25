@@ -1,5 +1,5 @@
 .encoding "petscii_upper"
-// Rubicon build 22 start program: build 17 boot with the TrainerMenuKit menu.
+// Rubicon build 23 start program: build 17 boot with the TrainerMenuKit menu.
 // $1000: image of $0120-$03b9 (JMP, Krill resident, adapter.asm), $1400: stage2.asm,
 // $2400: Krill installer. The loader is built with NTSC_COMPATIBILITY and runs on both.
 #import "inputs/trainer_config.asm"
@@ -88,6 +88,9 @@ menu_result:
     cmp #TM_RET_DOCS
     beq menu_open_docs
 start_game:
+    lda #TRAINERS_OFF
+    ldx TM_VAL_MASTER
+    beq trainers_done
     lda #0
     ldx TM_VAL_LIVES
     beq !+
@@ -105,6 +108,7 @@ start_game:
     sbc #1
     asl
     ora menu_flags
+trainers_done:
     ora #TITLE_PENDING
     ldx TM_VAL_RESET
     beq !+

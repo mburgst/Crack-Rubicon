@@ -1,7 +1,7 @@
 """transplant.py checkpoint.vsf level seconds [pal]   real play states on NTSC
 
 Takes a saved PAL state of the complete build 17 playthrough, moves RAM, colour RAM, VIC registers
-and CPU registers into an NTSC machine that runs the same level of build 22, keeps the build 22
+and CPU registers into an NTSC machine that runs the same level of build 23, keeps the build 22
 code, and then plays on at random with the counters of longrun.py. Both machines are stopped at
 the start of the $f1 interrupt.
 """
@@ -16,7 +16,7 @@ OVERLAY = {2: (0x1642, 'B2-0'), 3: (0x15ed, 'C2-0'), 4: (0x16f7, 'D2-0'), 5: (0x
 
 
 def patched_ranges(level):
-    """Addresses where build 22 differs from build 17 in the files that are in memory."""
+    """Addresses where build 23 differs from build 17 in the files that are in memory."""
     out = [(0x0120, 0x03ba), (0x12fb, OVERLAY[level][0])] + [(0xe7d2, 0xe7d5)] * (level == 5)
     for name in ('02-3', '05-1', OVERLAY[level][1]):
         a, b = (BUILD / f'{name}_17.prg').read_bytes(), (BUILD / f'{name}.prg').read_bytes()

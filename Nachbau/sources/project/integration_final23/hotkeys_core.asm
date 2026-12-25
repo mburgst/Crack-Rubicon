@@ -14,13 +14,13 @@
 //   each level: holding LEFT ARROW must not produce repeated level skips.
 //
 // Matrix: top-left LEFT ARROW row7/bit1 (NOT cursor-left row0/bit2).
-// P row5/bit1: pause. M row4/bit4: music (build 22).
+// P row5/bit1: pause. M row4/bit4: music.
 // F1 row0/bit4; F3 row0/bit5; F5 row0/bit6; F7 row0/bit3. Keys are active low on CIA1 PB.
 
 
 // from the other parts: flash_count, toggle_switches
 
-.label MUSIC_CALL = $07ee        // JSR $af03 in the $f1 interrupt
+.label MUSIC_CALL = $07ee        // JSR game_music in the $f1 interrupt, original JSR $af03
 
 hotkeys_start:
 invulnerable_flag: .byte 0
@@ -50,7 +50,7 @@ hotkeys_scan:
         and #$78                // F1, F3, and build 19: F5 (bit 6), F7 (bit 3)
         ora current_keys
         sta current_keys
-        lda #$df                // build 22: P (row5/bit1) becomes bit 2
+        lda #$df                // build 23: P (row5/bit1) becomes bit 2
         sta $dc00
         lda $dc01
         and #$02
@@ -88,6 +88,8 @@ no_m:   lda current_keys
         tax
         eor previous_keys
         and current_keys
+        .byte $29               // AND #: all keys, or only P and M with the trainers off
+key_mask: .byte $ff
         sta pressed_edges
         stx previous_keys
         lda #$7f
@@ -127,7 +129,7 @@ no_music:
         lda pressed_edges
         and #$7a                // not P and M
         beq !+
-        lda TRAINER_FLAGS       // build 22: this game gets no high score entry
+        lda TRAINER_FLAGS       // build 23: this game gets no high score entry
         ora #TRAINER_USED
         sta TRAINER_FLAGS
         lda pressed_edges

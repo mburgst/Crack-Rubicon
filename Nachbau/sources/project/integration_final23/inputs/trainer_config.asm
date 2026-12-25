@@ -1,7 +1,10 @@
 .label TRAINER_FLAGS = $03b9
 .const TRAINER_LIVES = $01
+.const TRAINER_NTSC = $01     // stage2 puts the lives into the game's own flag $0504, then bit 0 means NTSC
 .const TRAINER_LEVEL = $0e    // start level 0..4 in bits 1..3
+.const TRAINERS_OFF = $0e     // instead of a level: trainers off in the menu, no trainer keys in the game
 .const TRAINER_JETPACK = $40
 .const TRAINER_ENERGY = $80
 .const TRAINER_USED = $10     // a trainer was used in this game; at the start: reset the high scores
 .const TITLE_PENDING = $20    // first title after the start: load or reset the high scores
+.const KEYS_NO_TRAINER = $84  // P and M in the key scan

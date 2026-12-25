@@ -6,8 +6,8 @@
 3 fresh start with RESET HIGH SCORES: original list back on the disk
 """
 import shutil, sys, time
-from test_build22 import *
-from build22 import C1541, run
+from test_build23 import *
+from build23 import C1541, run
 
 ORIGINAL_LIST = (HERE.parents[2] / 'inputs/entry_reference/entry_ram.bin').read_bytes()[0x3ba:0x504]
 SAVED = {n: int(a, 16) for n, a in re.findall(r'(\w+)=\$(\w+)', (BUILD / 'highscore_saver.sym').read_text())}['save_result']
@@ -17,8 +17,8 @@ def main(kind, machine, only='123'):
     global expected
     g = Game(f'highscores-{kind}-{machine}'); l = labels()
     a = g.folder / ('disk.d81' if kind == 'd81' else 'side-a.d64'); b = a if kind == 'd81' else g.folder / 'side-b.d64'
-    shutil.copyfile(BUILD / ('Rubicon_Build22_1581.d81' if kind == 'd81' else 'Rubicon_Build22_Seite_A_35T.d64'), a)
-    if a != b: shutil.copyfile(BUILD / 'Rubicon_Build22_Seite_B_35T.d64', b)
+    shutil.copyfile(BUILD / ('Rubicon_Build23_1581.d81' if kind == 'd81' else 'Rubicon_Build23_Seite_A_35T.d64'), a)
+    if a != b: shutil.copyfile(BUILD / 'Rubicon_Build23_Seite_B_35T.d64', b)
     port = 6700 + 2*(kind == 'd64') + (machine == 'ntsc')
     cli = ['-remotemonitor', '-remotemonitoraddress', f'ip4://127.0.0.1:{port}', '-drive8type', '1581' if kind == 'd81' else '1541',
            '-drive8truedrive', '+autostart-handle-tde', '-8', str(a)]
@@ -37,7 +37,8 @@ def main(kind, machine, only='123'):
         with v:
             v.autostart(a); v.resume_until(l['tm_frame'], timeout=120)
             s = g.s = Session(v, l, g.folder); s.device(0); s.frame(25)
-            if step == 3: s.key('5'); v.screenshot(g.folder / '3-menu.png')
+            if step == 2: s.key('T')                    # step 1 runs with the trainers off
+            if step == 3: s.key('R'); v.screenshot(g.folder / '3-menu.png')
             s.key('RETURN', exits=True); v.resume_until(l['copy_done'], timeout=180)
             title = v.checkpoint(0x103b, stop=False); g.s.device(37)
             for n in range(100):                        # intro, side B prompt, until the title program runs

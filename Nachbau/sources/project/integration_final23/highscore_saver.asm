@@ -1,4 +1,4 @@
-// Rubicon build 22: file HS, loaded to $8000 for one save. Overwrites the file HI with the list,
+// Rubicon build 23: file HS, loaded to $8000 for one save. Overwrites the file HI with the list,
 // using the save plug-in of the loader. HI is a complete ZX0 stream with all bytes as literals, so the
 // loader can read it back like every other file.
 .encoding "petscii_upper"

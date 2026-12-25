@@ -17,12 +17,12 @@ def main(machine, kind='d81'):
     g = vice(folder.name, machine); disk = g.disk; port = 6720 + (machine == 'ntsc')
     if kind == 'd64':
         g.disk = folder / 'a.d64'; disk = folder / 'b.d64'
-        for side, target in (('A', g.disk), ('B', disk)): shutil.copyfile(BUILD / f'Rubicon_Build22_Seite_{side}_35T.d64', target)
+        for side, target in (('A', g.disk), ('B', disk)): shutil.copyfile(BUILD / f'Rubicon_Build23_Seite_{side}_35T.d64', target)
         g.v = HiddenViceBinary(VICE, folder / 'vice.log', machine=machine, warp=True, extra_cli=['-remotemonitor',
             '-remotemonitoraddress', f'ip4://127.0.0.1:{port}', '-drive8type', '1541', '-drive8truedrive', '+autostart-handle-tde', '-8', str(g.disk)])
     before = disk.read_bytes(); disk.chmod(stat.S_IREAD)
     with g.v as v:
-        to_game(g, 1, keys=['5']); g.s.device(37); start = v.checkpoint(0x1ad3, stop=False)
+        to_game(g, 1, keys=['R']); g.s.device(37); start = v.checkpoint(0x1ad3, stop=False)
         for n in range(120):
             v.joystick(1, 255 ^ 16*(n & 1)); g.run(200000)
             if kind == 'd64' and n == 80: v.request(0xaa); t.swap(disk, port); v.registers(); v.events.clear()
