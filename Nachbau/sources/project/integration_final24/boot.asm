@@ -1,11 +1,12 @@
 .encoding "petscii_upper"
-// Rubicon build 23 start program: build 17 boot with the TrainerMenuKit menu.
+// Rubicon build 24 start program: build 17 boot with the TrainerMenuKit menu.
 // $1000: image of $0120-$03b9 (JMP, Krill resident, adapter.asm), $1400: stage2.asm,
 // $2400: Krill installer. The loader is built with NTSC_COMPATIBILITY and runs on both.
 #import "inputs/trainer_config.asm"
 #import "build/docs/docs_layout.asm"
 #import "build/adapter_layout.asm"
 #import "build/menu/trainer-menu-symbols.asm"
+.const TOO_MANY_DEVICES = $fc    // Krill: another device on the bus is in the way
 .const LOW_IMAGE_SIZE = 666   // JMP + Krill resident + adapter
 * = $0801
     .word basic_end
@@ -75,9 +76,30 @@ copy_done:
     lda menu_flags
     sta TRAINER_FLAGS
     jmp $e000
+// The loader could not be installed: say why. A = error of the loader.
 boot_error:
+    pha
+    lda #$37
+    sta $01
+    lda #0
     sta $d020
-    jmp boot_error
+    sta $d021
+    lda #1
+    sta $0286
+    lda #$93
+    jsr $ffd2
+    lda #$1b
+    sta $d011
+    pla
+    ldx #<drive_text
+    ldy #>drive_text
+    cmp #TOO_MANY_DEVICES
+    bne !+
+    ldx #<devices_text
+    ldy #>devices_text
+!:  jsr print_string
+boot_stopped:
+    jmp boot_stopped
 
 // Every option is OFF after a fresh LOAD (TM_COLD). The menu returns with
 // A = 0 for START and A = 1 for DOCS; after DOCS it resumes with the same
@@ -237,6 +259,22 @@ docs_filename:
 docs_loading_text:
     .byte 13
     .text "  LOADING GAME DOCS..."
+    .byte 0
+drive_text:
+    .byte 13
+    .text " THIS DRIVE CANNOT RUN THE FAST LOADER."
+    .byte 13
+    .text " RUBICON NEEDS A 1541, 1571 OR 1581, OR"
+    .byte 13
+    .text " A DEVICE THAT EMULATES ONE COMPLETELY."
+    .byte 0
+devices_text:
+    .byte 13
+    .text "  ANOTHER DEVICE IS IN THE WAY."
+    .byte 13, 13
+    .text "  SWITCH OFF THE OTHER DRIVES AND"
+    .byte 13
+    .text "  PRINTERS, THEN LOAD RUBICON AGAIN."
     .byte 0
 docs_error_text:
     .byte 13

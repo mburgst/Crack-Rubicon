@@ -17,7 +17,7 @@ def main(machine, kind='d81'):
     g = vice(folder.name, machine); disk = g.disk; port = 6720 + (machine == 'ntsc')
     if kind == 'd64':
         g.disk = folder / 'a.d64'; disk = folder / 'b.d64'
-        for side, target in (('A', g.disk), ('B', disk)): shutil.copyfile(BUILD / f'Rubicon_Build23_Seite_{side}_35T.d64', target)
+        for side, target in (('A', g.disk), ('B', disk)): shutil.copyfile(BUILD / f'Rubicon_Build24_Seite_{side}_35T.d64', target)
         g.v = HiddenViceBinary(VICE, folder / 'vice.log', machine=machine, warp=True, extra_cli=['-remotemonitor',
             '-remotemonitoraddress', f'ip4://127.0.0.1:{port}', '-drive8type', '1541', '-drive8truedrive', '+autostart-handle-tde', '-8', str(g.disk)])
     before = disk.read_bytes(); disk.chmod(stat.S_IREAD)

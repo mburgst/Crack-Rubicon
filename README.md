@@ -1,4 +1,4 @@
-# Rubicon – PAL and NTSC (C64 crack, build 23)
+# Rubicon – PAL and NTSC (C64 crack, build 24)
 
 A from-scratch crack of **Rubicon** (21st Century Entertainment, 1991) for the
 Commodore 64, built from the archived PAL images of the C64 Preservation Project 10th Anniversary
@@ -19,20 +19,24 @@ IRQ loader. No other group's crack and no protection tips from the internet were
 - **High scores are saved on the disk**, only for games without trainers, and can be reset.
 - **Guide** in the menu with seven pages, also as a program of its own (`LOAD"DOCS",8,1`, `RUN`).
 - **Pause and music keys**; the original game only has RUN/STOP.
+- **Clear message** if the drive cannot run the fast loader or another device on the bus is in the way.
 - The explosion near the end of level 5 no longer flickers.
 
 ## Disks
 
 | File in `Disketten/` | Content |
 |------|---------|
-| `Rubicon_Build23_1581.d81` | One disk for a 1581 or an emulated 1581 |
-| `Rubicon_Build23_Seite_A_35T.d64` | Side A for a 1541: menu, guide, first part of the game |
-| `Rubicon_Build23_Seite_B_35T.d64` | Side B: levels and high scores |
-| `BUILD23-SHA256SUMS` | Checksums |
+| `Rubicon_Build24_1581.d81` | One disk for a 1581 or an emulated 1581 |
+| `Rubicon_Build24_Seite_A_35T.d64` | Side A for a 1541: menu, guide, first part of the game |
+| `Rubicon_Build24_Seite_B_35T.d64` | Side B: levels and high scores |
+| `BUILD24-SHA256SUMS` | Checksums |
 | `Rubicon_Build17_Seite_*.d64` | Older version without NTSC; the build scripts take the unchanged files from it |
 
 `LOAD"RUBICON",8,1` and `RUN`, joystick in port 2. With the D64 pair insert side B when the game asks;
-it goes on by itself.
+it goes on by itself. Another drive number works too, for example `LOAD"RUBICON",9,1`.
+
+It needs a 1541, 1541-II, 1571 or 1581, or a device that emulates one completely, because the fast loader
+runs in the drive. A second drive may stay switched on.
 
 ## Keys
 
@@ -87,9 +91,11 @@ so a picture cannot simply be repeated, and there is no memory left to save that
 
 All in hidden VICE 3.10:
 
-- 40 checks on PAL and NTSC, 1541 and 1581: menu, guide, trainers off, every start level, all keys, level
+- 41 checks on PAL and NTSC, 1541 and 1581: menu, guide, trainers off, every start level, all keys, level
   change, music speed, high scores (save, read back, no entry with trainers, reset, write protection),
   ending, name entry and a new game after game over.
+- Other setups, two levels each: drive 9, two drives on the bus, 1541-II, 1571, C64C, an old NTSC C64
+  (6567R56A), PAL-N, a REU, and level 1 on a C128 in C64 mode.
 - Four whole games in one go, three on NTSC (1581 and 1541) and one on PAL (1541): a program plays all
   five levels with the joystick and invincibility (F3), no level skip, through the ending back to the title.
   No picture was lost during play.
@@ -98,10 +104,10 @@ Not tested: real hardware.
 
 ## Building
 
-`Nachbau/sources/project/integration_final23/` holds the source, build and tests:
+`Nachbau/sources/project/integration_final24/` holds the source, build and tests:
 
 ```sh
-python build23.py       # disks in build/
+python build24.py       # disks in build/
 python run_tests.py     # all checks in hidden VICE
 python playthrough.py ntsc d81 1    # one whole game, levels 1-5 and ending
 ```

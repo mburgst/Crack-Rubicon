@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hidden-VICE check of Rubicon build 23: keys F5/F7 in play and the start level.
+"""Hidden-VICE check of Rubicon build 24: keys F5/F7 in play and the start level.
 
-test_build23.py d81|d64 1..5 [pal|ntsc] | menu pal|ntsc     one case
+test_build24.py d81|d64 1..5 [pal|ntsc] | menu pal|ntsc     one case
 Real CIA keys and joystick, true-drive loads, side B changed during the game's
 own INSERT SIDE B prompt. Every case runs on PAL and NTSC.
 """
@@ -56,7 +56,7 @@ class Game:
         self.s.device(37)
         for n in range(tries):
             self.v.joystick(1, 255 ^ 16); self.run(100000); self.v.joystick(1, 255); self.run(300000)
-            if self.v.checkpoint_info(cp)['hits'] > before: break
+            if self.v.checkpoint_info(cp)['hits'] > before + (address == PLAY): break    # one hit alone: GET READY still waits for fire
         self.s.device(0); self.v.delete_checkpoint(cp)
         return n < tries-1
     def run(self, n):
@@ -94,9 +94,9 @@ def case(kind, level, machine='pal'):
     g = Game(f'{machine}-{kind}-level{level}'); g.machine = machine; l = labels()
     drive = '1581' if kind == 'd81' else '1541'
     image = g.folder / ('disk.d81' if kind == 'd81' else 'side-a.d64')
-    shutil.copyfile(BUILD / ('Rubicon_Build23_1581.d81' if kind == 'd81' else 'Rubicon_Build23_Seite_A_35T.d64'), image)
+    shutil.copyfile(BUILD / ('Rubicon_Build24_1581.d81' if kind == 'd81' else 'Rubicon_Build24_Seite_A_35T.d64'), image)
     side_b = g.folder / 'side-b.d64'
-    shutil.copyfile(BUILD / 'Rubicon_Build23_Seite_B_35T.d64', side_b)
+    shutil.copyfile(BUILD / 'Rubicon_Build24_Seite_B_35T.d64', side_b)
     port = 6640 + level + 10*(machine == 'ntsc')
     cli = ['-drive8type', drive, '-drive8truedrive', '+autostart-handle-tde', '-8', str(image)]
     if kind == 'd64': cli = ['-remotemonitor', '-remotemonitoraddress', f'ip4://127.0.0.1:{port}'] + cli
@@ -190,7 +190,7 @@ def case(kind, level, machine='pal'):
 
 def menu(machine):
     g = Game('menu-' + machine); l = labels()
-    image = g.folder / 'side-a.d64'; shutil.copyfile(BUILD / 'Rubicon_Build23_Seite_A_35T.d64', image)
+    image = g.folder / 'side-a.d64'; shutil.copyfile(BUILD / 'Rubicon_Build24_Seite_A_35T.d64', image)
     v = g.v = HiddenViceBinary(VICE, g.folder / 'vice.log', machine=machine, warp=True, extra_cli=[
         '-drive8type', '1541', '-drive8truedrive', '+autostart-handle-tde', '-8', str(image)])
     with v:
@@ -240,7 +240,7 @@ def menu(machine):
 def trainers_off(machine):
     """T off after choosing everything: original game, no trainer key works, P and M do."""
     g = Game('off-' + machine); g.machine = machine; l = labels()
-    image = g.folder / 'disk.d81'; shutil.copyfile(BUILD / 'Rubicon_Build23_1581.d81', image)
+    image = g.folder / 'disk.d81'; shutil.copyfile(BUILD / 'Rubicon_Build24_1581.d81', image)
     v = g.v = HiddenViceBinary(VICE, g.folder / 'vice.log', machine=machine, warp=True, extra_cli=[
         '-drive8type', '1581', '-drive8truedrive', '+autostart-handle-tde', '-8', str(image)])
     with v:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Rubicon build 23: PAL and NTSC.
+"""Build Rubicon build 24: PAL and NTSC.
 
 Changed files against build 17: DOCS, RUBICON (menu), 05-1 (hotkey code after the original data) and
 06-1 (one displaced LDA $cfe9 in the level screen). Every other file on both
@@ -177,8 +177,8 @@ def main():
     log = run([DALI, '--sfx', '0x080d', '--01', '0x37', '--cli', '-o', BUILD / 'RUBICON.prg',
                BUILD / 'RUBICON_unpacked.prg'])
     (BUILD / 'boot_pack.log').write_text(log)
-    side_a = BUILD / 'Rubicon_Build23_Seite_A_35T.d64'
-    side_b = BUILD / 'Rubicon_Build23_Seite_B_35T.d64'
+    side_a = BUILD / 'Rubicon_Build24_Seite_A_35T.d64'
+    side_b = BUILD / 'Rubicon_Build24_Seite_B_35T.d64'
     shutil.copyfile(SIDE_A17, side_a)
     shutil.copyfile(SIDE_B17, side_b)
     run([C1541, '-attach', side_a, '-delete', 'rubicon', '-write', BUILD / 'RUBICON.prg', 'rubicon',
@@ -196,12 +196,12 @@ def main():
     assert names[0] == 'rubicon', names
     run([C1541, '-attach', side_a, '-read', 'rubicon', BUILD / 'RUBICON.readback.prg'])
     assert (BUILD / 'RUBICON.readback.prg').read_bytes() == (BUILD / 'RUBICON.prg').read_bytes()
-    d81 = BUILD / 'Rubicon_Build23_1581.d81'
+    d81 = BUILD / 'Rubicon_Build24_1581.d81'
     d81.unlink(missing_ok=True)
     run([sys.executable, HERE.parent / 'directory_build/build_d81.py', '--side-a', side_a,
          '--side-b', side_b, '--out', d81])
     result = {
-        'build': 23, 'change': 'original music speed on NTSC, menu keys T, R and F1', 'changed_files': records, 'hotkey_labels': {k: f'${v:04x}' for k, v in lab.items()},
+        'build': 24, 'change': 'messages for unsupported drives', 'changed_files': records, 'hotkey_labels': {k: f'${v:04x}' for k, v in lab.items()},
         'menu': json.loads((BUILD / 'menu/report.json').read_text()) | {'labels': None},
         'boot_unpacked_bytes': len(boot), 
         'labels': {k: f'${v:04x}' for k, v in labels.items()},

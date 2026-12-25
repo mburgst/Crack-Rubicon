@@ -1,12 +1,12 @@
 """Hidden-VICE check of DOCS as a program of its own, turned by the port 2 stick: test_docs.py pal|ntsc"""
 import struct, sys
-import test_build23 as t
+import test_build24 as t
 from pathlib import Path
 
 machine = sys.argv[1]
 folder = t.BUILD / 'test' / ('docs-' + machine); folder.mkdir(parents=True, exist_ok=True)
 with t.HiddenViceBinary(t.VICE, folder / 'vice.log', machine=machine, extra_cli=[
-        '-drive8type', '1541', '-drive8truedrive', '+autostart-handle-tde', '-8', str(t.BUILD / 'Rubicon_Build23_Seite_A_35T.d64')]) as v:
+        '-drive8type', '1541', '-drive8truedrive', '+autostart-handle-tde', '-8', str(t.BUILD / 'Rubicon_Build24_Seite_A_35T.d64')]) as v:
     def device(ident):
         n = b'JoyPort2Device'; v.request(0x52, bytes([1, len(n)]) + n + b'\4' + struct.pack('<I', ident))
 

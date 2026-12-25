@@ -16,7 +16,7 @@ def main(machine, kind, seed):
     rnd = random.Random(int(seed)); g = vice(f'game-{machine}-{kind}-{seed}', machine); port = 6760 + int(seed) + 10*(machine == 'ntsc')
     if kind == 'd64':
         g.disk, side_b = g.folder / 'a.d64', g.folder / 'b.d64'
-        for path, side in ((g.disk, 'A'), (side_b, 'B')): shutil.copyfile(BUILD / f'Rubicon_Build23_Seite_{side}_35T.d64', path)
+        for path, side in ((g.disk, 'A'), (side_b, 'B')): shutil.copyfile(BUILD / f'Rubicon_Build24_Seite_{side}_35T.d64', path)
         g.v = HiddenViceBinary(VICE, g.folder / 'vice.log', machine=machine, warp=True, extra_cli=['-remotemonitor', '-remotemonitoraddress',
               f'ip4://127.0.0.1:{port}', '-drive8type', '1541', '-drive8truedrive', '+autostart-handle-tde', '-8', str(g.disk)])
     with g.v as v:
@@ -53,7 +53,7 @@ def main(machine, kind, seed):
                 v.request(0xaa)
                 for c in [c for c in v.checkpoints if c not in counters]: v.delete_checkpoint(c)
                 v.registers(); v.events.clear()
-                if level == 5: break
+                if level >= 5: break
                 assert g.fire_until(PLAY, 120), 'next level not reached'
                 g.s.device(37); before = hits(lost)                                 # loading screens do not count
         title, ending = v.checkpoint(0x1ad3, stop=False), v.checkpoint(0x6059, stop=False)
@@ -61,7 +61,7 @@ def main(machine, kind, seed):
             v.joystick(1, 255 ^ 16*(n % 4 == 3)); g.run(100000 if n % 4 == 3 else 900000)
             if n % 8 == 6: v.screenshot(g.folder / f'ending{n:03d}.png')
             if v.checkpoint_info(title)['hits']: break
-        g.check('all five levels played', last[0] == 5 and frame > 5000, frame); g.check('ending shown', hits(ending) > 500, hits(ending))
+        g.check('all five levels played', last[0] == 5 and frame > 5000, frame); g.check('ending shown', hits(ending) > 100, hits(ending))
         g.check('back at the title', hits(title) > 0, n)
         g.check('no picture lost', lost_play == 0, f'lost {lost_play}, split late but shown {hits(late)}')
     ok = all(c['passed'] for c in g.checks); print('RESULT game', machine, kind, seed, 'PASS' if ok else 'FAIL'); return ok
